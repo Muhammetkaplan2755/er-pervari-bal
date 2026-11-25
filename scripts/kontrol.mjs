@@ -1,7 +1,9 @@
 /* Kurulum kontrolü: npm run kontrol
    .env.local / .env.development.local (ya da ortam) içindeki anahtarlarla
    Supabase, iyzico ve WhatsApp bağlantılarını dener; hiçbir anahtarı ekrana
-   yazmaz, hiçbir şeyi değiştirmez, mesaj GÖNDERMEZ. */
+   yazmaz, hiçbir şeyi değiştirmez, mesaj GÖNDERMEZ.
+   Yayından önce:  npm run kontrol -- --canli            (yayın şartları zorunlu sayılır)
+   Yayından sonra: npm run kontrol -- --site https://alanadi.com   (canlı siteyi dışarıdan dener) */
 import { existsSync, readFileSync } from 'node:fs'
 import { createHmac, randomBytes } from 'node:crypto'
 
@@ -13,6 +15,9 @@ for (const f of ['.env', '.env.local', '.env.development.local']) {
   }
 }
 const E = process.env
+const ARGS = process.argv.slice(2)
+const CANLI = ARGS.includes('--canli')
+const SITE_ARG = ARGS.includes('--site') ? (ARGS[ARGS.indexOf('--site') + 1] || '').replace(/\/$/, '') : ''
 let fails = 0
 const ok = (msg) => console.log(`  ✓ ${msg}`)
 const bad = (msg) => { fails += 1; console.log(`  ✗ ${msg}`) }
@@ -154,9 +159,73 @@ if (!E.TELEGRAM_BOT_TOKEN) {
   }
 }
 
-/* ---------- yayın ---------- */
-console.log('\nYayın')
+/* ---------- veritabanı güncellemeleri (supabase/migrations) ---------- */
+if (sbUrl && E.SUPABASE_SERVICE_ROLE_KEY) {
+  console.log('\nVeritabanı güncellemeleri (supabase/migrations)')
+  const svc = sbHeaders(E.SUPABASE_SERVICE_ROLE_KEY)
+  const MIGRATIONS = [
+    ['20261124_01_odeme_eslestirme', 'orders?select=provider_token&limit=0'],
+    ['20261125_01_stok', 'inventory?select=qty&limit=0'],
+    ['20261125_02_iade', 'orders?select=refunded&limit=0'],
+    ['20261125_03_kargo', 'orders?select=carrier&limit=0'],
+    ['20261126_01_roller_kayit', 'audit_log?select=id&limit=0'],
+  ]
+  try {
+    for (const [name, path] of MIGRATIONS) {
+      const r = await get(`${sbUrl}/rest/v1/${path}`, svc)
+      check(r.status === 200, `${name} çalıştırılmış`, `${name}.sql çalıştırılmamış — Supabase › SQL Editor`)
+    }
+    const b = await get(`${sbUrl}/storage/v1/bucket/yedekler`, svc)
+    check(b.status === 200 && b.body?.public === false, '20261125_04_yedek çalıştırılmış (gizli yedek deposu)', '20261125_04_yedek.sql çalıştırılmamış ya da yedek deposu herkese açık')
+  } catch (e) {
+    bad(`veritabanı kontrol edilemedi: ${e.message}`)
+  }
+}
+
+/* ---------- yayın şartları (--canli ile zorunlu) ---------- */
+console.log(`\nYayın şartları${CANLI ? '' : ' (bilgi; yayından önce: npm run kontrol -- --canli)'}`)
+const siteFile = readFileSync('src/data/site.js', 'utf8').match(/SITE_URL\s*=\s*'([^']*)'/)?.[1] || ''
+const siteUrl = (E.SITE_URL || siteFile).replace(/\/$/, '')
+check(/^https:\/\/[^/]+\.[a-z]{2,}$/i.test(siteUrl), `site adresi: ${siteUrl}`, 'SITE_URL yok — Netlify ortam değişkeni SITE_URL=https://alanadi.com (canonical, sitemap, ürün feed\'leri için)', !CANLI)
+const teyit = (readFileSync('src/data/legal.js', 'utf8').match(/^export const SELLER = \{[\s\S]*?^\}/m)?.[0].match(/\[TEYİT/g) || []).length
+check(teyit === 0, 'satıcı bilgileri dolu (src/data/legal.js)', `satıcı bilgilerinde ${teyit} TEYİT alanı boş (unvan, vergi no, e-posta…) — yasal sayfalar ve sözleşme için ZORUNLU`, !CANLI)
+if (E.VITE_KART_ODEME === '1') {
+  const live = /^https:\/\/api\.iyzipay\.com\/?$/.test(E.IYZICO_BASE_URL || '')
+  check(live, 'iyzico CANLI ortam', 'kart ödemesi açık ama iyzico DENEME ortamında — canlıda IYZICO_BASE_URL=https://api.iyzipay.com ve canlı anahtarlar', !CANLI)
+}
+check(/:\S{4,}/.test(E.CALLMEBOT || '') || E.WHATSAPP_TOKEN || (E.TELEGRAM_BOT_TOKEN && E.TELEGRAM_CHAT_IDS),'sipariş bildirimi kanalı tanımlı', 'hiçbir bildirim kanalı yok (CallMeBot / WhatsApp / Telegram) — sipariş gelince haber gelmez', !CANLI)
 check(E.NETLIFY_BUILD_HOOK, 'NETLIFY_BUILD_HOOK tanımlı (panel "Siteye yayınla")', 'NETLIFY_BUILD_HOOK yok — "Siteye yayınla" düğmesi çalışmaz (yerelde normal)', true)
+
+/* ---------- canlı site (--site https://alanadi.com) ---------- */
+if (SITE_ARG) {
+  console.log(`\nCanlı site: ${SITE_ARG}`)
+  try {
+    const home = await fetch(SITE_ARG, { redirect: 'follow' })
+    const html = await home.text()
+    check(home.status === 200, 'ana sayfa açılıyor', `ana sayfa HTTP ${home.status}`)
+    check(html.includes(`<link rel="canonical" href="${SITE_ARG}`), 'canonical adres alan adıyla yazılmış', 'canonical yok ya da farklı adres — SITE_URL ayarlanıp yeniden yayınlanmalı')
+    const h = home.headers
+    check(/default-src 'self'/.test(h.get('content-security-policy') || ''), 'güvenlik başlığı (CSP) var', 'CSP başlığı yok — public/_headers yayınlanmamış')
+    check(h.get('strict-transport-security'), 'HTTPS zorunlu (HSTS)', 'HSTS başlığı yok')
+    const http = await fetch(SITE_ARG.replace(/^https:/, 'http:'), { redirect: 'manual' })
+    check([301, 302, 307, 308].includes(http.status) && (http.headers.get('location') || '').startsWith('https://'), 'http → https yönleniyor', `http adresi https'e yönlenmiyor (HTTP ${http.status})`)
+    const sm = await fetch(`${SITE_ARG}/sitemap.xml`)
+    check(sm.status === 200 && (await sm.text()).includes(SITE_ARG), 'sitemap.xml hazır', 'sitemap.xml yok ya da alan adı yanlış')
+    const rb = await (await fetch(`${SITE_ARG}/robots.txt`)).text()
+    check(rb.includes(`Sitemap: ${SITE_ARG}/sitemap.xml`), 'robots.txt site haritasını gösteriyor', 'robots.txt içinde Sitemap satırı yok')
+    const nf = await fetch(`${SITE_ARG}/olmayan-sayfa-${randomBytes(3).toString('hex')}`)
+    check(nf.status === 404, 'bilinmeyen sayfa 404 dönüyor', `bilinmeyen sayfa HTTP ${nf.status} (404 olmalı)`)
+    const adm = await fetch(`${SITE_ARG}/yonetim`)
+    check(adm.status === 200, 'yönetici paneli sayfası açılıyor', `/yonetim HTTP ${adm.status}`)
+    // Sipariş ucu çalışıyor ve başka siteden gelen isteği reddediyor mu (hiçbir şey kaydedilmez):
+    const fn = await fetch(`${SITE_ARG}/api/siparis`, { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://baska-site.example' }, body: '{}' })
+    check(fn.status === 403, 'sipariş fonksiyonu çalışıyor ve yabancı siteyi reddediyor', `/api/siparis beklenmeyen yanıt (HTTP ${fn.status}; 403 olmalı) — Netlify Functions yayınlanmış mı?`)
+    const pay = await fetch(`${SITE_ARG}/api/odeme-baslat`)
+    check(pay.status === 405, 'ödeme fonksiyonu yayında', `/api/odeme-baslat HTTP ${pay.status} (405 olmalı)`)
+  } catch (e) {
+    bad(`canlı siteye bağlanılamadı: ${e.message}`)
+  }
+}
 
 console.log(fails ? `\n${fails} sorun var.\n` : '\nHer şey yolunda.\n')
 process.exitCode = fails ? 1 : 0

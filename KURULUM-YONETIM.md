@@ -106,6 +106,8 @@ WhatsApp'ta otomatik mesaj göndermenin resmi ve hesap kapatılma riski olmayan 
 
 ## 3. Netlify (barındırma) ve ortam değişkenleri
 
+> Güncel ve tam liste (Telegram, CallMeBot, SITE_URL dahil) ve adım adım yayın sırası: **YAYIN.md**.
+
 1. Siteyi Netlify'a bağlayın. Build komutu `npm run build`, yayın klasörü `dist`.
 2. **Site configuration → Build & deploy → Build hooks → Add build hook** ile bir adres oluşturun. Panelin "Siteye yayınla" düğmesi bu adresi kullanır. Adres **GİZLİ**dir.
 3. **Site configuration → Environment variables** bölümüne aşağıdakileri girin. Gizli olanlar asla `VITE_` ile başlamaz.

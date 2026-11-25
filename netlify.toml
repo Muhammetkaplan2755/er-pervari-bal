@@ -1,0 +1,16 @@
+# Netlify ayarı (panelde ayrıca bir şey seçmeye gerek yok). Rehber: YAYIN.md
+# Yönlendirmeler public/_redirects, güvenlik başlıkları public/_headers dosyasında.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Netlify, ortam değişkenlerinin değerleri yayın dosyalarında görünürse build'i durdurur (gizli anahtar sızıntısı).
+  # Bunlar zaten herkese açık olması gereken değerler (tarayıcıda çalışan panel ve sayfa adresleri);
+  # gizli anahtarlar (service_role, iyzico, CallMeBot, Telegram) bu listede YOK, taranmaya devam eder.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY,VITE_KART_ODEME,SUPABASE_URL,SITE_URL,PUBLIC_ORIGIN,IYZICO_BASE_URL,RETENTION_DAYS"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
