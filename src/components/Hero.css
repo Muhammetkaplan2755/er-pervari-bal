@@ -31,7 +31,8 @@
   width: min(78%, 114svh);
   overflow: hidden;
 }
-.hero__stage img, .hero__stage canvas {
+.hero__stage--full { width: 100%; inset-inline: 0; }
+.hero__stage img, .hero__stage canvas, .hero__stage video {
   position: absolute;
   inset: 0;
   display: block;

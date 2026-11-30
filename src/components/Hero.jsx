@@ -3,6 +3,8 @@ import { counter } from '../data/content.js'
 import { useI18n } from '../i18n/I18nContext.jsx'
 import { ArrowRight, Cell, Instagram, SHOP } from './icons.jsx'
 import ShopFilm from './hero-film/ShopFilm.jsx'
+import HeroVideo from './hero-film/HeroVideo.jsx'
+import { HERO_VIDEO } from '../data/site.js'
 import { heroScroll } from '../motion/heroState.js'
 import { useScrollScene } from '../motion/scroll.js'
 import './Hero.css'
@@ -30,7 +32,7 @@ export default function Hero() {
     <div className="hero-pin" ref={pin}>
     <section className="hero" id="top" ref={hero}>
       <div className="hero__media">
-        <ShopFilm />
+        {HERO_VIDEO ? <HeroVideo video={HERO_VIDEO} /> : <ShopFilm />}
         <div className="hero__scrim" aria-hidden="true" />
         <div className="hero__amber" aria-hidden="true" />
       </div>

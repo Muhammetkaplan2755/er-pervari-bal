@@ -1,9 +1,7 @@
 import { compare, traits } from '../data/content.js'
-import { filmUi } from '../data/film.js'
 import { useI18n } from '../i18n/I18nContext.jsx'
 import { photo } from './photo.js'
 import './Karakovan.css'
-import HoneyPour from './HoneyPour.jsx'
 
 
 export default function Karakovan() {
@@ -53,13 +51,6 @@ export default function Karakovan() {
               ))}
             </tbody>
           </table>
-        </div>
-      </div>
-      <div className="kk__pour">
-        <HoneyPour />
-        <div className="kk__pour-copy">
-          <p>{pick(filmUi.label)}</p>
-          <a className="btn btn--ink kk__cta" href="#siparis">{t('nav.order')}</a>
         </div>
       </div>
     </section>

@@ -4,3 +4,7 @@
 export const SITE_URL = ''
 
 export const BRAND = 'Er Pervari Bal'
+
+/* Giriş videosu (scripts/film/video.mjs üretir). null iken girişte dükkân fotoğraflarından yapılan geçici film oynar.
+   Örnek: { desktop: '/film/giris/giris-1920.mp4', mobile: '/film/giris/giris-720.mp4', poster: '/film/giris/poster.webp' } */
+export const HERO_VIDEO = null
