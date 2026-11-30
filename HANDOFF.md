@@ -219,3 +219,8 @@ Caveman reviewer iki tur çalıştı; bulgular düzeltildi.
 - Giriş filmi: `src/components/hero-film/ShopFilm.*` — cephe → kapı → iç mekân → petek duvarı → gerçek petekten çizim kavanoza bal (yalnızca CSS transform/opacity; three.js yok). Kareler `scripts/film/shop.py` (çöp kutusu/elektrik panosu rötuşla silindi) → `public/film/shop/`.
 - Arı imleci `BeeCursor.jsx` (yalnızca fare, yazı üstünde soluk), yükleme ekranı `Loader.jsx` + `loaderMarkup.js` (vite `beeLoader` eklentisi index.html'e gömer) + `public/loader-boot.js` (oturumda bir kez, en çok 2.5 sn).
 - FPS ölçümü tarayıcı paneli gizli olduğu için yapılamadı; gerçek cihazda kontrol edilmeli.
+
+## Vitrin sahnesi (2026-11-30)
+- Arka plan `scripts/photos/sahne-kaynak.webp`: sahibin kendi yapay zekâyla ürettiği görsel; sahibi bu arka plan için "yapay zekâ/stok yok" kuralını kaldırdı (ürünlerin kendisi yine gerçek fotoğraf).
+- `scripts/photos/sahne-bos.py` kavanozu siler (rembg maskesi + yerel LaMa), `scripts/photos/sahne-urun.py` her ürün kesimini tahtaya yerleştirir → `public/images/vitrin-sahne/<id>.webp`. `ProductStage` önce bunu kullanır; yoksa çizim çayıra düşer (hediye kutuları).
+- Fıstık ve karakovanda kavanozun yerinde hafif iz kalabiliyor; yarınki gerçek çekim gelince bu görseller değişecek.

@@ -13,6 +13,17 @@ export default function ProductStage({ id, alt, priority = false, photo }) {
   const cutout = `/images/vitrin/${encodeURIComponent(id)}.webp`
   const framed = failed === cutout || failed === original
   const drawing = framed && (!original || failed === original)
+  // Sahne: ürünün gerçek fotoğrafı, sahibin ürettiği çayır/tahta arka planında (scripts/photos/sahne-urun.py).
+  const scene = `/images/vitrin-sahne/${encodeURIComponent(id)}.webp`
+  if (failed !== scene && !failed) {
+    return (
+      <div className="product-stage product-stage--scene">
+        <img className="product-stage__scene" src={scene} width="1036" height="1554" alt={alt}
+          loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async"
+          onError={() => setFailed(scene)} />
+      </div>
+    )
+  }
   return (
     <div className="product-stage">
       <Meadow />
