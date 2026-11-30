@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react'
-import { CATEGORIES, catalog, formatTL } from '../data/catalog.js'
+import { CATEGORIES, catalog, formatTL, priced } from '../data/catalog.js'
 import { productInfo } from '../data/productInfo.js'
 import { useI18n } from '../i18n/I18nContext.jsx'
 import { productHref } from '../router.js'
-import ProductArt from './ProductArt.jsx'
-import { imgAttrs, photosOf } from './productPhotos.js'
+import ProductStage from './vitrin/ProductStage.jsx'
+import { photosOf } from './productPhotos.js'
 import './Products.css'
 
 /* "Explore the range": a showcase only (buying happens in #siparis below, so
@@ -22,14 +22,7 @@ function LineupCard({ product }) {
   return (
     <li className="lineup__card">
       <a className="lineup__media" href={productHref(product.id)} tabIndex={-1} aria-hidden="true">
-        {shot ? (
-          <img {...imgAttrs(shot)} sizes="(min-width: 1100px) 22vw, (min-width: 700px) 40vw, 80vw" alt="" loading="lazy" decoding="async" />
-        ) : (
-          <>
-            <ProductArt id={product.id} />
-            <span className="lineup__art-tag">{t('ln.art')}</span>
-          </>
-        )}
+        <ProductStage id={product.id} alt="" photo={shot} />
       </a>
       {product.stock !== 'in' && <span className={`lineup__badge badge--${product.stock}`}>{t(`shop.badge.${product.stock}`)}</span>}
       <h3 className="lineup__name">
@@ -40,7 +33,7 @@ function LineupCard({ product }) {
         <span className="sr-only">{t('ln.sizes')}: </span>
         {product.variants.map((v) => pick(v.label)).join(' · ')}
       </p>
-      <p className="lineup__price">{formatTL(first.price)}</p>
+      <p className="lineup__price">{priced(first) ? formatTL(first.price) : t('price.soon')}</p>
       <div className="lineup__actions">
         <a className="btn btn--ghost lineup__view" href={productHref(product.id)}>{t('pd.view')}</a>
       </div>

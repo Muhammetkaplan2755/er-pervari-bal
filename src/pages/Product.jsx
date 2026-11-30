@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useCart } from '../cart/CartContext.jsx'
-import { Bag, Cell, Minus, Plus, WhatsApp } from '../components/icons.jsx'
+import { Bag, Minus, Plus, WhatsApp } from '../components/icons.jsx'
 import { imgAttrs, photosOf } from '../components/productPhotos.js'
-import ProductArt, { hasArt } from '../components/ProductArt.jsx'
-import { CATEGORIES, SHIPPING, WHATSAPP_NUMBER, catalog, formatTL, trText } from '../data/catalog.js'
+import ProductStage from '../components/vitrin/ProductStage.jsx'
+import { CATEGORIES, SHIPPING, WHATSAPP_NUMBER, catalog, formatTL, priced, trText } from '../data/catalog.js'
 import { productInfo } from '../data/productInfo.js'
 import { useI18n } from '../i18n/I18nContext.jsx'
 import { useDocumentMeta } from '../meta.js'
@@ -14,30 +14,17 @@ import './Product.css'
 function Gallery({ images, name, id }) {
   const { t } = useI18n()
   const [i, setI] = useState(0)
-  if (images.length === 0) {
-    return (
-      <div className="pd__placeholder" role="img" aria-label={t('pd.noPhoto')}>
-        {hasArt(id) ? (
-          <>
-            <ProductArt id={id} />
-            <span className="pd__art-tag">{t('ln.art')}</span>
-          </>
-        ) : (
-          <><Cell /><span className="pd__placeholder-name">{name}</span></>
-        )}
-      </div>
-    )
-  }
   return (
     <div className="pd__gallery">
-      <img
-        className="pd__main"
-        {...imgAttrs(images[i])}
-        sizes="(min-width: 960px) 50vw, 100vw"
-        alt={name}
-        fetchPriority="high"
-        decoding="async"
-      />
+      {i === 0 ? (
+        <div className="pd__main">
+          <ProductStage key={id} id={id} alt={name} priority
+            photo={images[0] !== productInfo[id]?.images[0] ? images[0] : undefined} />
+        </div>
+      ) : (
+        <img className="pd__main" {...imgAttrs(images[i])}
+          sizes="(min-width: 960px) 50vw, 100vw" alt={name} decoding="async" />
+      )}
       {images.length > 1 && (
         <div className="pd__thumbs">
           {images.map((img, idx) => (
@@ -70,7 +57,7 @@ function Related({ product }) {
             <a href={productHref(p.id)}>
               <strong>{pick(p.name)}</strong>
               <span>{pick(p.note)}</span>
-              <em>{formatTL(Math.min(...p.variants.map((v) => v.price)))}</em>
+              <em>{p.variants.some(priced) ? formatTL(Math.min(...p.variants.filter(priced).map((v) => v.price))) : t('price.soon')}</em>
             </a>
           </li>
         ))}
@@ -98,7 +85,7 @@ export default function Product({ id, query }) {
 
   if (!product) return <NotFound message={t('pd.notFound')} />
 
-  const soldOut = product.stock === 'out'
+  const soldOut = product.stock === 'out' || !priced(variant)
 
   const chooseVariant = (vid) => {
     setVariantId(vid)
@@ -116,7 +103,7 @@ export default function Product({ id, query }) {
   const askText = `Merhaba, ${trText(product.name)} (${trText(variant.label)}) hakkında bilgi almak istiyorum.`
   let addLabel = t(product.stock === 'preorder' ? 'shop.preorder' : 'shop.add')
   if (added) addLabel = t('shop.added')
-  if (soldOut) addLabel = t('shop.out')
+  if (soldOut) addLabel = t(priced(variant) ? 'shop.out' : 'price.soon')
 
   return (
     <article className="pd theme-light">
@@ -142,14 +129,14 @@ export default function Product({ id, query }) {
                 {product.variants.map((v) => (
                   <label key={v.id} className={v.id === variantId ? 'is-on' : ''}>
                     <input type="radio" name="pd-size" value={v.id} checked={v.id === variantId} onChange={() => chooseVariant(v.id)} />
-                    {pick(v.label)} · {formatTL(v.price)}
+                    {pick(v.label)}{priced(v) && ` · ${formatTL(v.price)}`}
                   </label>
                 ))}
               </div>
             </fieldset>
           )}
 
-          <p className="pd__price" aria-live="polite" aria-atomic="true">{formatTL(variant.price)}</p>
+          <p className="pd__price" aria-live="polite" aria-atomic="true">{priced(variant) ? formatTL(variant.price) : t('price.soon')}</p>
           {product.stock !== 'in' && <span className={`badge badge--${product.stock}`}>{t(`shop.badge.${product.stock}`)}</span>}
 
           <div className="pd__actions">
@@ -209,7 +196,7 @@ export default function Product({ id, query }) {
       <div className="pd__sticky" aria-hidden="true">
         <span>
           <strong>{name}</strong>
-          {pick(variant.label)} · {formatTL(variant.price)}
+          {pick(variant.label)}{priced(variant) && ` · ${formatTL(variant.price)}`}
         </span>
         <button type="button" className="btn btn--ink" disabled={soldOut} onClick={onAdd} tabIndex={-1}>
           <Bag /> {addLabel}

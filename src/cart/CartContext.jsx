@@ -8,6 +8,7 @@ const CartContext = createContext(null)
 function reducer(lines, action) {
   switch (action.type) {
     case 'add': {
+      if (!findItem(action.productId, action.variantId)) return lines
       const key = `${action.productId}:${action.variantId}`
       const qty = (lines[key] ?? 0) + (action.qty ?? 1)
       return { ...lines, [key]: Math.min(qty, 99) }

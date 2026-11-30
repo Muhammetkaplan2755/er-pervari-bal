@@ -1,5 +1,14 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
+import { LOADER_CSS, LOADER_HTML } from './src/components/loaderMarkup.js'
+
+/* Arılı yükleme ekranı ilk boyamada görünsün diye index.html'e gömülür (tek kaynak: loaderMarkup.js). */
+const beeLoader = () => ({
+  name: 'bee-loader',
+  transformIndexHtml: (html) => html
+    .replace('</head>', `<style id="er-bee-loader-style">${LOADER_CSS}</style></head>`)
+    .replace('<body>', `<body>${LOADER_HTML}`),
+})
 
 /* Geliştirmede /api/odeme-* isteklerini server/payment.js'e yönlendirir; canlıda
    aynı işi netlify/functions veya api/ (Vercel) yapar. .env.local'daki IYZICO_*
@@ -58,7 +67,7 @@ function assertPublicSupabaseKey(mode) {
 export default defineConfig(({ mode }) => {
   assertPublicSupabaseKey(mode)
   return {
-    plugins: [react(), paymentApi(mode)],
+    plugins: [react(), paymentApi(mode), beeLoader()],
     build: {
       // three.js lives in its own lazy chunk (honeycombScene, ~130 kB gzip),
       // loaded only on wide screens after page load, so its size is expected.

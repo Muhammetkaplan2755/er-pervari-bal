@@ -23,7 +23,8 @@ export async function priceOrder(items) {
     const product = list.find((p) => p.id === String(it?.id ?? ''))
     const variant = product?.variants.find((v) => v.id === String(it?.variant ?? ''))
     const qty = Number(it?.qty)
-    if (!product || !variant || product.stock === 'out' || !Number.isInteger(qty) || qty < 1 || qty > 99) return null
+    // Fiyatı girilmemiş (boş/0) boyut satılamaz.
+    if (!product || !variant || !(Number(variant.price) > 0) || product.stock === 'out' || !Number.isInteger(qty) || qty < 1 || qty > 99) return null
     lines.push({ product, variant, qty, total: Number(variant.price) * qty })
   }
   const subtotal = lines.reduce((s, l) => s + l.total, 0)

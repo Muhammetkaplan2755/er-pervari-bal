@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useCart } from '../cart/CartContext.jsx'
-import { CATEGORIES, SHIPPING, catalog, formatTL } from '../data/catalog.js'
+import { CATEGORIES, SHIPPING, buyable, catalog, formatTL } from '../data/catalog.js'
 import { useI18n } from '../i18n/I18nContext.jsx'
 import { pageHref, productHref } from '../router.js'
 import { Bag, Plus } from './icons.jsx'
@@ -89,7 +89,7 @@ export default function Shop() {
           <div key={cat.id} className="board__group" id={cat.id === 'kutu' ? 'hediye' : undefined}>
             <h3 className="board__cat">{pick(cat)}</h3>
             <ul className="board">
-              {catalog.filter((p) => p.category === cat.id).map((product) => <ProductCard key={product.id} product={product} />)}
+              {catalog.filter((p) => p.category === cat.id && buyable(p)).map((product) => <ProductCard key={product.id} product={product} />)}
             </ul>
           </div>
         ))}

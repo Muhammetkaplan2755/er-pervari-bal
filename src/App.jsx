@@ -15,6 +15,8 @@ import Visit from './components/Visit.jsx'
 import Footer from './components/Footer.jsx'
 import CartDialog from './components/CartDialog.jsx'
 import WhatsAppFab from './components/WhatsAppFab.jsx'
+import BeeCursor from './components/BeeCursor.jsx'
+import Loader from './components/Loader.jsx'
 import Recipes from './pages/Recipes.jsx'
 import Journal from './pages/Journal.jsx'
 import Guides from './pages/Guides.jsx'
@@ -90,6 +92,8 @@ function Routes() {
       <Footer />
       <CartDialog />
       <WhatsAppFab />
+      <BeeCursor />
+      <Loader />
     </>
   )
 }

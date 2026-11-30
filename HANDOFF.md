@@ -211,3 +211,11 @@ Caveman reviewer iki tur çalıştı; bulgular düzeltildi.
 - E-arşiv: kaynakların çoğuna göre 2026'dan itibaren e-Fatura mükellefi olmayanlar da tutardan bağımsız e-Arşiv kesmeli; basit usul/işletme hesabı için 3.000 TL altı kâğıt fatura istisnası 31.12.2026'ya kadar (TEYİT: mali müşavir — kaynaklar çelişkili). İnternet satışında e-Fatura eşiği 500 bin TL olarak geçiyor (TEYİT).
 - Seçenek: muhasebecinin kullandığı programa göre (Paraşüt, BizimHesap, Logo İşbaşı vb.) siparişten otomatik e-arşiv. Paraşüt'te kurulum ücreti yok, fatura başına e-kontör; API belgesi/erişimi destekten teyit edilmeli.
 - Kargo: Geliver (REST API + resmi JS SDK, Aras/Yurtiçi/Sürat/PTT/HepsiJet/MNG, otomatik etiket, durum webhook'u) en iyi belgelenen; Kargonomi'de HMAC imzalı webhook var. Fiyatlar firmalardan sorulmalı. Mevcut panelde elle takip no girişi çalışıyor; entegrasyon hesap açılınca `server/shipping.js` üzerine eklenir.
+
+## Görsel tur: gerçek ürün fotoğrafları, vitrin, giriş filmi, arılar (2026-11-30)
+- Fotoğraflar: `Desktop/ball` (142 kare) → `Desktop/ball/ayrilmis/<ürün>/` (kopya). Site için seçilenler `scripts/photos/urun-fotolari.py` ile `public/images/urun/` (640/1220 webp + jpg), `productInfo.images` ve `photo.js`'e bağlı.
+- Vitrin: `scripts/photos/vitrin-kesim.py` (rembg, yerel model; fotoğraf değişmez, yalnızca arka planı ayrılır) → `public/images/vitrin/<id>.webp`; `src/components/vitrin/` çizim çayır + kovan + arı sahnesi, önde gerçek ürün.
+- Yeni ürünler (fiyatsız, panelden girilecek): propolis, balmumu (kategori `ari`), dibek-kahvesi, menengic-kahvesi (kategori `kahve`). Fiyatsız boyut: sitede "Fiyat yakında", sepete eklenmez, sunucu `priceOrder` reddeder, feed/JSON-LD'ye girmez. Boyut etiketleri ve açıklamalar TEYİT.
+- Giriş filmi: `src/components/hero-film/ShopFilm.*` — cephe → kapı → iç mekân → petek duvarı → gerçek petekten çizim kavanoza bal (yalnızca CSS transform/opacity; three.js yok). Kareler `scripts/film/shop.py` (çöp kutusu/elektrik panosu rötuşla silindi) → `public/film/shop/`.
+- Arı imleci `BeeCursor.jsx` (yalnızca fare, yazı üstünde soluk), yükleme ekranı `Loader.jsx` + `loaderMarkup.js` (vite `beeLoader` eklentisi index.html'e gömer) + `public/loader-boot.js` (oturumda bir kez, en çok 2.5 sn).
+- FPS ölçümü tarayıcı paneli gizli olduğu için yapılamadı; gerçek cihazda kontrol edilmeli.

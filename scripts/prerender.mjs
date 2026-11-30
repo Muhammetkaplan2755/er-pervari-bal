@@ -141,7 +141,8 @@ for (const p of catalog) {
   const shots = photosOf(p, info)
   const toAbs = (img) => { const path = imagePath(img); return path.startsWith('/') && SITE ? abs(path) : path }
   const images = shots.list.map(toAbs)
-  const low = Math.min(...p.variants.map((v) => v.price))
+  const pricedVariants = p.variants.filter((v) => Number(v.price) > 0) // fiyatı girilmemiş boyut işaretlenmez
+  const low = Math.min(...pricedVariants.map((v) => v.price))
   const product = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -150,7 +151,7 @@ for (const p of catalog) {
     sku: p.id,
     brand: { '@type': 'Brand', name: BRAND },
     ...(images.length ? { image: images } : {}),
-    offers: p.variants.map((v) => ({
+    offers: pricedVariants.map((v) => ({
       '@type': 'Offer',
       sku: `${p.id}-${v.id}`,
       name: `${name} ${tr(v.label)}`,
@@ -174,7 +175,7 @@ for (const p of catalog) {
   write(path, page({
     path,
     title: `${name} — ${BRAND}`,
-    description: `${description} ${low.toLocaleString('tr-TR')} TL'den başlayan fiyatlarla, WhatsApp'tan sipariş.`,
+    description: pricedVariants.length ? `${description} ${low.toLocaleString('tr-TR')} TL'den başlayan fiyatlarla, WhatsApp'tan sipariş.` : `${description} Fiyat için WhatsApp'tan sorun.`,
     image: shots.list[0] ? imagePath(shots.list[0]) : undefined,
     extraHead: `    ${jsonLd(product)}\n    ${jsonLd(crumbs)}`,
   }))
@@ -201,7 +202,7 @@ for (const p of catalog) {
   if (!shots.real || !shots.list.length) { skipped.push(p.id); continue }
   const toAbs = (img) => { const path = imagePath(img); return path.startsWith('/') ? abs(path) : path }
   const cat = CATEGORIES.find((c) => c.id === p.category)
-  for (const v of p.variants) {
+  for (const v of p.variants.filter((x) => Number(x.price) > 0)) {
     feedItems.push({
       id: `${p.id}-${v.id}`,
       group: p.variants.length > 1 ? p.id : '',

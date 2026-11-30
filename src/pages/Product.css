@@ -12,7 +12,7 @@
 .pd__crumbs [aria-current] { color: var(--ink-soft); }
 .pd__top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 88px); margin-block-start: 24px; align-items: start; }
 .pd__gallery { display: grid; gap: 16px; min-inline-size: 0; }
-.pd__main { inline-size: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-tile); background: var(--tile-2); }
+.pd__main { overflow: hidden; inline-size: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-tile); background: var(--tile-2); }
 .pd__thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .pd__thumbs button { inline-size: 72px; block-size: 72px; padding: 4px; border: 2px solid transparent; border-radius: 16px; background: var(--tile); transition: border-color 0.2s var(--ease-out); }
 .pd__thumbs button[aria-pressed='true'] { border-color: var(--ink); }

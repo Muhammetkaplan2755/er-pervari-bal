@@ -2,8 +2,7 @@ import { useCallback, useRef } from 'react'
 import { counter } from '../data/content.js'
 import { useI18n } from '../i18n/I18nContext.jsx'
 import { ArrowRight, Cell, Instagram, SHOP } from './icons.jsx'
-import HeroComb from './HeroComb.jsx'
-import { photo } from './photo.js'
+import ShopFilm from './hero-film/ShopFilm.jsx'
 import { heroScroll } from '../motion/heroState.js'
 import { useScrollScene } from '../motion/scroll.js'
 import './Hero.css'
@@ -14,7 +13,7 @@ export default function Hero() {
   const hero = useRef(null)
 
   // Pinned for two extra screens. First screen: copy drifts away, the photo
-  // pushes in and the 3D comb dives into a cell until the frame is honey.
+  // pushes in and the shop film advances to the honey pour.
   // Second screen: the hero holds that honey frame while the film (which
   // overlaps it, transparent at first) opens a hexagon window over it.
   const onScroll = useCallback((p) => {
@@ -31,20 +30,8 @@ export default function Hero() {
     <div className="hero-pin" ref={pin}>
     <section className="hero" id="top" ref={hero}>
       <div className="hero__media">
-        {/* The poured-honey shot: dark shelving top-left, honey stream right of centre —
-            the same light split the copy column needs. */}
-        {/* Fades in with CSS, not on a JS load event: the prerendered page
-            shows it before the bundle has even arrived. */}
-        <img
-          className="hero__photo"
-          {...photo('suzme')}
-          sizes="100vw"
-          alt=""
-          fetchPriority="high"
-          decoding="async"
-        />
+        <ShopFilm />
         <div className="hero__scrim" aria-hidden="true" />
-        <HeroComb />
         <div className="hero__amber" aria-hidden="true" />
       </div>
 

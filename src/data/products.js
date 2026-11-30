@@ -1,4 +1,4 @@
-/* OTOMATİK ÜRETİLDİ — scripts/sync-products.mjs, 2026-11-24T11:10:55.072Z.
+/* OTOMATİK ÜRETİLDİ — scripts/sync-products.mjs, 2026-11-30T15:46:15.520Z.
    Ürünleri yönetici panelinden değiştirin; bu dosya her build'de yeniden yazılır. */
 export const products = [
   {
@@ -296,6 +296,114 @@ export const products = [
           "tr": "Kutu"
         },
         "price": 1350
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "propolis",
+    "category": "ari",
+    "stock": "in",
+    "name": {
+      "ar": "البروبوليس",
+      "en": "Propolis",
+      "tr": "Propolis"
+    },
+    "note": {
+      "ar": "في برطمان زجاجي صغير.",
+      "en": "In a small glass jar.",
+      "tr": "Küçük cam kavanozda."
+    },
+    "variants": [
+      {
+        "id": "tek",
+        "label": {
+          "ar": "برطمان",
+          "en": "Jar",
+          "tr": "Kavanoz"
+        },
+        "price": null
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "balmumu",
+    "category": "ari",
+    "stock": "in",
+    "name": {
+      "ar": "شمع العسل",
+      "en": "Beeswax",
+      "tr": "Balmumu"
+    },
+    "note": {
+      "ar": "قالب شمع مستدير ورقائق شمع.",
+      "en": "Round beeswax block and comb sheet.",
+      "tr": "Yuvarlak kalıp balmumu ve petek levhası."
+    },
+    "variants": [
+      {
+        "id": "tek",
+        "label": {
+          "ar": "قطعة",
+          "en": "Piece",
+          "tr": "Adet"
+        },
+        "price": null
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "dibek-kahvesi",
+    "category": "kahve",
+    "stock": "in",
+    "name": {
+      "ar": "قهوة الدبك",
+      "en": "Dibek coffee",
+      "tr": "Dibek kahvesi"
+    },
+    "note": {
+      "ar": "قهوة الدبك جودي نوح، في علبة معدنية.",
+      "en": "Cudi Nuh dibek coffee, in a tin.",
+      "tr": "Cudi Nuh dibek kahvesi, teneke kutuda."
+    },
+    "variants": [
+      {
+        "id": "tek",
+        "label": {
+          "ar": "علبة",
+          "en": "Tin",
+          "tr": "Kutu"
+        },
+        "price": null
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "menengic-kahvesi",
+    "category": "kahve",
+    "stock": "in",
+    "name": {
+      "ar": "قهوة المننجج",
+      "en": "Menengiç coffee",
+      "tr": "Menengiç kahvesi"
+    },
+    "note": {
+      "ar": "قهوة المننجج جودي، في كيس.",
+      "en": "Cudi menengiç (terebinth) coffee, in a pack.",
+      "tr": "Cudi menengiç kahvesi, paket."
+    },
+    "variants": [
+      {
+        "id": "tek",
+        "label": {
+          "ar": "كيس",
+          "en": "Pack",
+          "tr": "Paket"
+        },
+        "price": null
       }
     ],
     "images": []

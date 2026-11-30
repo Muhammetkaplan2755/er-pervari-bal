@@ -38,6 +38,8 @@ export const SUBSCRIPTION = [
 export const CATEGORIES = [
   { id: 'bal', tr: 'Bal ve petek', en: 'Honey and comb', ar: 'العسل والشمع' },
   { id: 'kahvalti', tr: 'Kahvaltılık', en: 'For breakfast', ar: 'للفطور' },
+  { id: 'ari', tr: 'Arı ürünleri', en: 'Bee products', ar: 'منتجات النحل' },
+  { id: 'kahve', tr: 'Kahve', en: 'Coffee', ar: 'القهوة' },
   { id: 'kutu', tr: 'Hediye kutuları', en: 'Gift boxes', ar: 'علب الهدايا' },
 ]
 
@@ -47,13 +49,17 @@ export const catalog = products
 const tl = new Intl.NumberFormat('tr-TR', { style: 'currency', currency: 'TRY', maximumFractionDigits: 0 })
 export const formatTL = (n) => tl.format(n)
 
+/* Fiyatı henüz girilmemiş boyut/ürün: sitede "Fiyat yakında", sepete eklenemez (sunucu da reddeder). */
+export const priced = (v) => Number(v?.price) > 0
+export const buyable = (p) => Boolean(p?.variants?.some(priced))
+
 /* Turkish text for the shop's WhatsApp message, whatever language the customer reads. */
 export const trText = (v) => (v && typeof v === 'object' ? v.tr : v)
 
 export function findItem(productId, variantId) {
   const product = catalog.find((p) => p.id === productId)
   const variant = product?.variants.find((v) => v.id === variantId)
-  return product && variant ? { product, variant } : null
+  return product && variant && priced(variant) ? { product, variant } : null
 }
 
 export function shippingFor(subtotal) {

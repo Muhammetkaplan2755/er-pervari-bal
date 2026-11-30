@@ -21,6 +21,13 @@ describe('priceOrder — fiyat her zaman sunucuda hesaplanır', () => {
     expect(big.total).toBe(big.subtotal)
   })
 
+  it('fiyatı girilmemiş ürün satılamaz (sunucu reddeder, sepete de eklenemez)', async () => {
+    const free = catalog.find((p) => !p.variants.some((x) => Number(x.price) > 0))
+    expect(free).toBeTruthy()
+    expect(await priceOrder([{ id: free.id, variant: free.variants[0].id, qty: 1 }])).toBeNull()
+    expect(findItem(free.id, free.variants[0].id)).toBeNull()
+  })
+
   it.each([
     [[], 'boş sepet'],
     [[{ id: 'yok-boyle-urun', variant: 'x', qty: 1 }], 'bilinmeyen ürün'],

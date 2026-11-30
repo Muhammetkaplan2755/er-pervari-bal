@@ -23,7 +23,7 @@ const BOX_BREAKFAST = { tr: 'Susam (tahin) ve sert kabuklu meyve (Antep fıstı�
 
 export const productInfo = {
   suzme: {
-    images: ['suzme', 'raflar'],
+    images: ['urun/suzme-1', 'urun/suzme-2', 'urun/suzme-3'],
     feedPhoto: true,
     desc: {
       tr: 'Pervari yaylasının çiçek balı, peteğinden süzülüp cam kavanoza dolduruluyor. Akışkan ve berrak; çaya, yoğurda, kahvaltıya. Zamanla şekerlenmesi doğaldır, ılık suda yeniden akışkanlaşır.',
@@ -33,7 +33,7 @@ export const productInfo = {
     facts: [['origin', PERVARI], ['pack', GLASS], ['keep', KEEP_HONEY]],
   },
   karakovan: {
-    images: ['petek', 'dukkan'],
+    images: ['urun/karakovan-1', 'urun/karakovan-2', 'urun/karakovan-3'],
     feedPhoto: true,
     desc: {
       tr: 'Hazır temel petek kullanılmadan, arının kendi ördüğü mumla oluşan doğal petek. Kalın ve düzensiz kesitli; balıyla birlikte mumu da çiğnenerek yenir. Hasat genellikle yılda bir kez yapılır.',
@@ -43,7 +43,7 @@ export const productInfo = {
     facts: [['origin', PERVARI], ['pack', { tr: 'Kesilip kapalı kutuda', en: 'Cut and packed in a sealed box', ar: 'مقطّع في علبة مغلقة' }], ['keep', KEEP_HONEY]],
   },
   cerceve: {
-    images: ['raflar'],
+    images: ['urun/cerceve-1', 'urun/cerceve-2'],
     feedPhoto: true,
     desc: {
       tr: 'Arının temel petek üzerine ördüğü, düzgün hücreli çerçeve petek. Kesilmiş parça ya da tam çerçeve olarak; karakovana göre daha hafif tat, daha uygun fiyat.',
@@ -53,7 +53,7 @@ export const productInfo = {
     facts: [['origin', PERVARI], ['pack', { tr: 'Streçli çerçeve ya da kutu', en: 'Wrapped frame or box', ar: 'إطار مغلّف أو علبة' }], ['keep', KEEP_HONEY]],
   },
   krem: {
-    images: ['krem-bal'],
+    images: ['urun/krem-1', 'urun/krem-2'],
     feedPhoto: true,
     desc: {
       tr: 'Kontrollü kristalleştirilmiş bal: kaşıkla kesilen, ekmeğe sürülünce damlamayan ipeksi kıvam. Kahvaltının en pratik balı.',
@@ -63,8 +63,8 @@ export const productInfo = {
     facts: [['pack', GLASS], ['keep', KEEP_HONEY]],
   },
   polen: {
-    images: [],
-    feedPhoto: false,
+    images: ['urun/polen-1', 'urun/polen-2'],
+    feedPhoto: true,
     desc: {
       tr: 'Kurutulmuş arı poleni. Yoğurda, kahvaltılık gevreğe ya da bir kaşık balın üstüne serpilir.',
       en: 'Dried bee pollen. Sprinkle over yoghurt, cereal or a spoonful of honey.',
@@ -73,8 +73,8 @@ export const productInfo = {
     facts: [['pack', GLASS], ['keep', { tr: 'Serin ve kuru yerde, ağzı kapalı.', en: 'Cool, dry place, lid closed.', ar: 'في مكان بارد وجاف، مغلقًا.' }], ['allergen', POLLEN]],
   },
   tahin: {
-    images: [], // dükkan fotoğrafı ürünü göstermiyor; ürün fotoğrafı çekilince ekleyin
-    feedPhoto: false,
+    images: ['urun/tahin-1', 'urun/tahin-2'],
+    feedPhoto: true,
     desc: {
       tr: 'Susamdan çekilmiş tahin. Pekmez ya da balla karıştırıp kahvaltıda ekmekle.',
       en: 'Sesame tahini. Mix with grape molasses or honey and eat with bread at breakfast.',
@@ -83,8 +83,8 @@ export const productInfo = {
     facts: [['pack', GLASS], ['keep', { tr: 'Oda sıcaklığında; yağ ayrışırsa karıştırın.', en: 'Room temperature; stir if the oil separates.', ar: 'في درجة حرارة الغرفة؛ حرّكها إذا انفصل الزيت.' }], ['allergen', SESAME]],
   },
   pekmez: {
-    images: [], // dükkan fotoğrafı ürünü göstermiyor; ürün fotoğrafı çekilince ekleyin
-    feedPhoto: false,
+    images: ['urun/pekmez-1'],
+    feedPhoto: true,
     desc: {
       tr: 'Üzüm pekmezi. Tahinle karıştırıp ya da tek başına, kış kahvaltılarının klasiği.',
       en: 'Grape molasses. On its own or mixed with tahini, a winter breakfast classic.',
@@ -93,14 +93,54 @@ export const productInfo = {
     facts: [['pack', GLASS], ['keep', { tr: 'Oda sıcaklığında, ağzı kapalı.', en: 'Room temperature, lid closed.', ar: 'في درجة حرارة الغرفة، مغلقًا.' }]],
   },
   fistik: {
-    images: [],
-    feedPhoto: false,
+    images: ['urun/fistik-1', 'urun/fistik-2'],
+    feedPhoto: true,
     desc: {
       tr: "Antep'in kendi fıstığı, kabuklu ve kavrulmuş. Çerez olarak ya da dövülüp tatlıya, içeceğe.",
       en: 'Antep’s own pistachios, in shell and roasted. As a snack, or crushed into desserts and drinks.',
       ar: 'فستق عنتاب الأصلي، بقشره ومحمّص. كتسالي أو مدقوقًا في الحلويات والمشروبات.',
     },
     facts: [['origin', { tr: 'Gaziantep', en: 'Gaziantep', ar: 'غازي عنتاب' }], ['keep', { tr: 'Serin ve kuru yerde, ağzı kapalı.', en: 'Cool, dry place, sealed.', ar: 'في مكان بارد وجاف، مغلقًا.' }], ['allergen', PISTACHIO]],
+  },
+  propolis: {
+    images: ['urun/propolis-1', 'urun/propolis-2'],
+    feedPhoto: true,
+    desc: {
+      tr: 'Küçük cam kavanozda propolis. İçerik ve kullanım bilgisi için dükkâna sorun. [TEYİT]',
+      en: 'Propolis in a small glass jar. Ask the shop for contents and use. [TEYİT]',
+      ar: 'بروبوليس في برطمان زجاجي صغير. اسأل المتجر عن المحتوى وطريقة الاستخدام.',
+    },
+    facts: [['pack', GLASS], ['allergen', POLLEN]],
+  },
+  balmumu: {
+    images: ['urun/balmumu-1', 'urun/balmumu-2'],
+    feedPhoto: true,
+    desc: {
+      tr: 'Yuvarlak kalıp balmumu ve petek levhası. [TEYİT: kullanım ve ağırlık bilgisi]',
+      en: 'Round beeswax block and comb sheet. [TEYİT]',
+      ar: 'قالب شمع عسل مستدير ورقائق شمع.',
+    },
+    facts: [],
+  },
+  'dibek-kahvesi': {
+    images: ['urun/dibek-kahvesi-1', 'urun/dibek-kahvesi-2'],
+    feedPhoto: true,
+    desc: {
+      tr: 'Cudi Nuh dibek kahvesi, teneke kutuda. [TEYİT: gramaj]',
+      en: 'Cudi Nuh dibek coffee in a tin. [TEYİT]',
+      ar: 'قهوة الدبك جودي نوح في علبة معدنية.',
+    },
+    facts: [],
+  },
+  'menengic-kahvesi': {
+    images: ['urun/menengic-kahvesi-1', 'urun/menengic-kahvesi-2'],
+    feedPhoto: true,
+    desc: {
+      tr: 'Cudi menengiç kahvesi, paket. [TEYİT: gramaj]',
+      en: 'Cudi menengiç (terebinth) coffee, in a pack. [TEYİT]',
+      ar: 'قهوة المننجج جودي في كيس.',
+    },
+    facts: [],
   },
   'kutu-kahvalti': {
     images: [],
