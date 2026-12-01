@@ -7,19 +7,21 @@ from PIL import Image, ImageOps
 
 SRC = os.path.expanduser(r'~/Desktop/ball')
 OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'public', 'images', 'urun')
-PICK = {
-    'suzme': ['0315', '0290', '0189'],
+PICK = {  # her ürünün ilk fotoğrafı ana görsel; dik duran kare önde (sahibin eşleştirmesi, 2026-12-01)
+    'cerceve': ['0356', '0383', '0134'],            # Petek bal (tenekede)
     'karakovan': ['0141', '0144', '0150'],
-    'cerceve': ['0356', '0134'],
-    'krem': ['0336', '0248'],
-    'polen': ['0316', '0274'],
-    'tahin': ['0214', '0212'],
-    'pekmez': ['0198'],
-    'fistik': ['0086', '0087'],
-    'dibek-kahvesi': ['0073', '0077'],
-    'menengic-kahvesi': ['0302', '0300'],
+    'suzme': ['0290', '0294', '0310'],              # Süzme çiçek bal
+    'sepet-karakovan-suzme': ['0246', '0315'],
+    'kestane': ['0187', '0190', '0194'],
+    'ari-sutu': ['0338', '0249', '0239'],
+    'propolis': ['0231', '0229'],
+    'polen': ['0316', '0274', '0355'],
     'balmumu': ['0291', '0295'],
-    'propolis': ['0235', '0229'],
+    'menengic-kahvesi': ['0302', '0300'],
+    'dibek-kahvesi': ['0070', '0073', '0077'],
+    'fistik': ['0087', '0086'],                     # Siirt fıstığı
+    'pekmez': ['0198', '0197'],                     # Üzüm pekmezi
+    'tahin': ['0214', '0212'],
 }
 os.makedirs(OUT, exist_ok=True)
 sizes = {}

@@ -1,30 +1,34 @@
-/* OTOMATİK ÜRETİLDİ — scripts/sync-products.mjs, 2026-11-30T15:46:15.520Z.
+/* OTOMATİK ÜRETİLDİ — scripts/sync-products.mjs, 2026-12-01T06:44:15.319Z.
    Ürünleri yönetici panelinden değiştirin; bu dosya her build'de yeniden yazılır. */
 export const products = [
   {
-    "id": "suzme",
+    "id": "cerceve",
     "category": "bal",
     "stock": "in",
     "name": {
-      "ar": "عسل مصفّى",
-      "en": "Strained honey",
-      "tr": "Süzme bal"
+      "ar": "عسل بالشمع",
+      "en": "Comb honey",
+      "tr": "Petek bal"
     },
     "note": {
-      "ar": "عسل أزهار مرتفعات بيرواري في برطمان زجاجي.",
-      "en": "Pervari highland blossom honey, in a glass jar.",
-      "tr": "Pervari yayla çiçek balı, cam kavanozda."
+      "ar": "شمع في علبة معدنية؛ مقطّع أو كامل.",
+      "en": "Comb in a tin; cut or whole.",
+      "tr": "Tenekede petek; kesilmiş ya da tam."
     },
     "variants": [
       {
-        "id": "500g",
-        "label": "500 g",
-        "price": 450
-      },
-      {
         "id": "1kg",
         "label": "1 kg",
-        "price": 850
+        "price": 1100
+      },
+      {
+        "id": "tam",
+        "label": {
+          "ar": "إطار كامل (~2.5 كغ)",
+          "en": "Whole frame (~2.5 kg)",
+          "tr": "Tam çerçeve (~2,5 kg)"
+        },
+        "price": 2600
       }
     ],
     "images": []
@@ -34,9 +38,9 @@ export const products = [
     "category": "bal",
     "stock": "in",
     "name": {
-      "ar": "عسل شمع كاراكوفان",
-      "en": "Karakovan comb honey",
-      "tr": "Karakovan petek bal"
+      "ar": "عسل كاراكوفان",
+      "en": "Karakovan honey",
+      "tr": "Karakovan balı"
     },
     "note": {
       "ar": "شمع طبيعي بلا أساس جاهز، يُقطع ويُعبّأ.",
@@ -58,244 +62,190 @@ export const products = [
     "images": []
   },
   {
-    "id": "cerceve",
+    "id": "sepet-karakovan",
     "category": "bal",
     "stock": "in",
     "name": {
-      "ar": "عسل شمع بالإطار",
-      "en": "Frame comb honey",
-      "tr": "Çerçeve petek bal"
+      "ar": "عسل كاراكوفان السلة",
+      "en": "Basket karakovan honey",
+      "tr": "Sepet karakovan balı"
     },
-    "note": {
-      "ar": "قطع أو إطار كامل.",
-      "en": "Cut pieces or a whole frame.",
-      "tr": "Kesilmiş ya da tam çerçeve olarak."
-    },
+    "note": {},
     "variants": [
       {
-        "id": "1kg",
-        "label": "1 kg",
-        "price": 1100
-      },
-      {
-        "id": "tam",
+        "id": "tek",
         "label": {
-          "ar": "إطار كامل (~2.5 كغ)",
-          "en": "Whole frame (~2.5 kg)",
-          "tr": "Tam çerçeve (~2,5 kg)"
+          "ar": "قطعة",
+          "en": "Piece",
+          "tr": "Adet"
         },
-        "price": 2600
+        "price": null
       }
     ],
     "images": []
   },
   {
-    "id": "krem",
+    "id": "kaya-bali",
     "category": "bal",
     "stock": "in",
     "name": {
-      "ar": "عسل كريمي",
-      "en": "Creamed honey",
-      "tr": "Krem bal"
+      "ar": "عسل الصخور",
+      "en": "Rock honey",
+      "tr": "Kaya balı"
     },
-    "note": {
-      "ar": "قوام سميك يُقطع بالملعقة وسهل الدهن.",
-      "en": "Thick enough to cut with a spoon, easy to spread.",
-      "tr": "Kaşıkla kesilen kıvamda, sürülebilir."
-    },
+    "note": {},
     "variants": [
       {
-        "id": "250g",
-        "label": "250 g",
-        "price": 300
-      },
-      {
-        "id": "500g",
-        "label": "500 g",
-        "price": 550
+        "id": "tek",
+        "label": {
+          "ar": "قطعة",
+          "en": "Piece",
+          "tr": "Adet"
+        },
+        "price": null
       }
     ],
     "images": []
   },
   {
-    "id": "polen",
+    "id": "suzme",
     "category": "bal",
     "stock": "in",
     "name": {
-      "ar": "حبوب اللقاح",
-      "en": "Bee pollen",
-      "tr": "Polen"
+      "ar": "عسل أزهار مصفّى",
+      "en": "Strained blossom honey",
+      "tr": "Süzme çiçek bal"
     },
     "note": {
-      "ar": "حبوب لقاح مجففة.",
-      "en": "Dried bee pollen.",
-      "tr": "Kurutulmuş arı poleni."
-    },
-    "variants": [
-      {
-        "id": "250g",
-        "label": "250 g",
-        "price": 350
-      }
-    ],
-    "images": []
-  },
-  {
-    "id": "tahin",
-    "category": "kahvalti",
-    "stock": "in",
-    "name": {
-      "ar": "طحينة",
-      "en": "Tahini",
-      "tr": "Tahin"
-    },
-    "note": {
-      "ar": "تُخلط مع العسل أو الدبس للفطور.",
-      "en": "Mix with honey or molasses for breakfast.",
-      "tr": "Balla ya da pekmezle karıştırıp kahvaltıda."
-    },
-    "variants": [
-      {
-        "id": "300g",
-        "label": "300 g",
-        "price": 180
-      },
-      {
-        "id": "600g",
-        "label": "600 g",
-        "price": 320
-      }
-    ],
-    "images": []
-  },
-  {
-    "id": "pekmez",
-    "category": "kahvalti",
-    "stock": "in",
-    "name": {
-      "ar": "دبس العنب",
-      "en": "Grape molasses",
-      "tr": "Pekmez"
-    },
-    "note": {
-      "ar": "في برطمان زجاجي.",
-      "en": "In a glass jar.",
-      "tr": "Cam kavanozda."
-    },
-    "variants": [
-      {
-        "id": "700g",
-        "label": "700 g",
-        "price": 220
-      }
-    ],
-    "images": []
-  },
-  {
-    "id": "fistik",
-    "category": "kahvalti",
-    "stock": "in",
-    "name": {
-      "ar": "فستق عنتاب",
-      "en": "Antep pistachios",
-      "tr": "Antep fıstığı"
-    },
-    "note": {
-      "ar": "بقشره، محمّص.",
-      "en": "In shell, roasted.",
-      "tr": "Kabuklu, kavrulmuş."
+      "ar": "عسل أزهار مرتفعات بيرواري في برطمان زجاجي.",
+      "en": "Pervari highland blossom honey, in a glass jar.",
+      "tr": "Pervari yayla çiçek balı, cam kavanozda."
     },
     "variants": [
       {
         "id": "500g",
         "label": "500 g",
-        "price": 650
+        "price": 450
       },
       {
         "id": "1kg",
         "label": "1 kg",
-        "price": 1250
+        "price": 850
       }
     ],
     "images": []
   },
   {
-    "id": "kutu-kahvalti",
-    "category": "kutu",
+    "id": "sepet-karakovan-suzme",
+    "category": "bal",
     "stock": "in",
     "name": {
-      "ar": "علبة الفطور",
-      "en": "Breakfast box",
-      "tr": "Kahvaltı kutusu"
+      "ar": "عسل كاراكوفان السلة المصفّى",
+      "en": "Strained basket karakovan honey",
+      "tr": "Sepet karakovan süzmesi"
     },
-    "note": {
-      "ar": "عسل مصفّى 500 غ، طحينة 300 غ، دبس 700 غ، فستق عنتاب 500 غ.",
-      "en": "Strained honey 500 g, tahini 300 g, grape molasses 700 g, Antep pistachios 500 g.",
-      "tr": "Süzme bal 500 g, tahin 300 g, pekmez 700 g, Antep fıstığı 500 g."
-    },
+    "note": {},
     "variants": [
       {
-        "id": "kutu",
+        "id": "tek",
         "label": {
-          "ar": "علبة",
-          "en": "Box",
-          "tr": "Kutu"
+          "ar": "برطمان",
+          "en": "Jar",
+          "tr": "Kavanoz"
         },
-        "price": 1400
+        "price": null
       }
     ],
     "images": []
   },
   {
-    "id": "kutu-karakovan",
-    "category": "kutu",
+    "id": "kaya-bali-suzme",
+    "category": "bal",
     "stock": "in",
     "name": {
-      "ar": "علبة هدية كاراكوفان",
-      "en": "Karakovan gift box",
-      "tr": "Karakovan hediye kutusu"
+      "ar": "عسل الصخور المصفّى",
+      "en": "Strained rock honey",
+      "tr": "Kaya balı süzmesi"
     },
-    "note": {
-      "ar": "شمع كاراكوفان 1 كغ وعسل كريمي 250 غ في علبة خشبية.",
-      "en": "Karakovan comb 1 kg and creamed honey 250 g in a wooden box.",
-      "tr": "Karakovan petek 1 kg ve krem bal 250 g, ahşap kutuda."
-    },
+    "note": {},
     "variants": [
       {
-        "id": "kutu",
+        "id": "tek",
         "label": {
-          "ar": "علبة",
-          "en": "Box",
-          "tr": "Kutu"
+          "ar": "برطمان",
+          "en": "Jar",
+          "tr": "Kavanoz"
         },
-        "price": 1900
+        "price": null
       }
     ],
     "images": []
   },
   {
-    "id": "kutu-bayram",
-    "category": "kutu",
+    "id": "kestane",
+    "category": "bal",
     "stock": "in",
     "name": {
-      "ar": "علبة العيد",
-      "en": "Holiday box",
-      "tr": "Bayram kutusu"
+      "ar": "عسل الكستناء الخالص",
+      "en": "Pure chestnut honey",
+      "tr": "Saf kestane balı"
     },
-    "note": {
-      "ar": "عسل كريمي 250 غ، عسل مصفّى 500 غ وفستق عنتاب 500 غ. للأعياد والأعراس.",
-      "en": "Creamed honey 250 g, strained honey 500 g and Antep pistachios 500 g. For holidays and weddings.",
-      "tr": "Krem bal 250 g, süzme bal 500 g ve Antep fıstığı 500 g. Bayram ve düğün ikramı için."
-    },
+    "note": {},
     "variants": [
       {
-        "id": "kutu",
+        "id": "tek",
         "label": {
-          "ar": "علبة",
-          "en": "Box",
-          "tr": "Kutu"
+          "ar": "برطمان",
+          "en": "Jar",
+          "tr": "Kavanoz"
         },
-        "price": 1350
+        "price": null
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "cam-bali",
+    "category": "bal",
+    "stock": "in",
+    "name": {
+      "ar": "عسل الصنوبر الخالص",
+      "en": "Pure pine honey",
+      "tr": "Saf çam balı"
+    },
+    "note": {},
+    "variants": [
+      {
+        "id": "tek",
+        "label": {
+          "ar": "برطمان",
+          "en": "Jar",
+          "tr": "Kavanoz"
+        },
+        "price": null
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "ari-sutu",
+    "category": "ari",
+    "stock": "in",
+    "name": {
+      "ar": "غذاء ملكات النحل",
+      "en": "Royal jelly",
+      "tr": "Arı sütü"
+    },
+    "note": {},
+    "variants": [
+      {
+        "id": "tek",
+        "label": {
+          "ar": "برطمان",
+          "en": "Jar",
+          "tr": "Kavanoz"
+        },
+        "price": null
       }
     ],
     "images": []
@@ -328,13 +278,36 @@ export const products = [
     "images": []
   },
   {
+    "id": "polen",
+    "category": "ari",
+    "stock": "in",
+    "name": {
+      "ar": "حبوب اللقاح",
+      "en": "Bee pollen",
+      "tr": "Polen"
+    },
+    "note": {
+      "ar": "حبوب لقاح مجففة.",
+      "en": "Dried bee pollen.",
+      "tr": "Kurutulmuş arı poleni."
+    },
+    "variants": [
+      {
+        "id": "250g",
+        "label": "250 g",
+        "price": 350
+      }
+    ],
+    "images": []
+  },
+  {
     "id": "balmumu",
     "category": "ari",
     "stock": "in",
     "name": {
       "ar": "شمع العسل",
       "en": "Beeswax",
-      "tr": "Balmumu"
+      "tr": "Bal mumu"
     },
     "note": {
       "ar": "قالب شمع مستدير ورقائق شمع.",
@@ -348,6 +321,33 @@ export const products = [
           "ar": "قطعة",
           "en": "Piece",
           "tr": "Adet"
+        },
+        "price": null
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "menengic-kahvesi",
+    "category": "kahve",
+    "stock": "in",
+    "name": {
+      "ar": "قهوة المننجج",
+      "en": "Menengiç coffee",
+      "tr": "Menengiç kahvesi"
+    },
+    "note": {
+      "ar": "قهوة المننجج جودي، في كيس.",
+      "en": "Cudi menengiç (terebinth) coffee, in a pack.",
+      "tr": "Cudi menengiç kahvesi, paket."
+    },
+    "variants": [
+      {
+        "id": "tek",
+        "label": {
+          "ar": "كيس",
+          "en": "Pack",
+          "tr": "Paket"
         },
         "price": null
       }
@@ -382,19 +382,15 @@ export const products = [
     "images": []
   },
   {
-    "id": "menengic-kahvesi",
+    "id": "kurt-kahvesi",
     "category": "kahve",
     "stock": "in",
     "name": {
-      "ar": "قهوة المننجج",
-      "en": "Menengiç coffee",
-      "tr": "Menengiç kahvesi"
+      "ar": "القهوة الكردية",
+      "en": "Kurdish coffee",
+      "tr": "Kürt kahvesi"
     },
-    "note": {
-      "ar": "قهوة المننجج جودي، في كيس.",
-      "en": "Cudi menengiç (terebinth) coffee, in a pack.",
-      "tr": "Cudi menengiç kahvesi, paket."
-    },
+    "note": {},
     "variants": [
       {
         "id": "tek",
@@ -404,6 +400,154 @@ export const products = [
           "tr": "Paket"
         },
         "price": null
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "fistik",
+    "category": "kahvalti",
+    "stock": "in",
+    "name": {
+      "ar": "فستق سيرت",
+      "en": "Siirt pistachios",
+      "tr": "Siirt fıstığı"
+    },
+    "note": {
+      "ar": "بقشره، محمّص.",
+      "en": "In shell, roasted.",
+      "tr": "Kabuklu, kavrulmuş."
+    },
+    "variants": [
+      {
+        "id": "500g",
+        "label": "500 g",
+        "price": 650
+      },
+      {
+        "id": "1kg",
+        "label": "1 kg",
+        "price": 1250
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "ceviz",
+    "category": "kahvalti",
+    "stock": "in",
+    "name": {
+      "ar": "جوز محلي بقشره",
+      "en": "Local walnuts in shell",
+      "tr": "Yerli kabuklu ceviz"
+    },
+    "note": {},
+    "variants": [
+      {
+        "id": "tek",
+        "label": {
+          "ar": "كيس",
+          "en": "Pack",
+          "tr": "Paket"
+        },
+        "price": null
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "pekmez",
+    "category": "kahvalti",
+    "stock": "in",
+    "name": {
+      "ar": "دبس العنب",
+      "en": "Grape molasses",
+      "tr": "Üzüm pekmezi"
+    },
+    "note": {
+      "ar": "في برطمان.",
+      "en": "In a jar.",
+      "tr": "Kavanozda."
+    },
+    "variants": [
+      {
+        "id": "700g",
+        "label": "700 g",
+        "price": 220
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "bal-pekmezi",
+    "category": "kahvalti",
+    "stock": "in",
+    "name": {
+      "ar": "دبس البال",
+      "en": "Bal pekmezi (molasses)",
+      "tr": "Bal pekmezi"
+    },
+    "note": {},
+    "variants": [
+      {
+        "id": "tek",
+        "label": {
+          "ar": "برطمان",
+          "en": "Jar",
+          "tr": "Kavanoz"
+        },
+        "price": null
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "balli-dilme",
+    "category": "kahvalti",
+    "stock": "in",
+    "name": {
+      "ar": "باللي ديلمه",
+      "en": "Ballı dilme",
+      "tr": "Ballı dilme"
+    },
+    "note": {},
+    "variants": [
+      {
+        "id": "tek",
+        "label": {
+          "ar": "كيس",
+          "en": "Pack",
+          "tr": "Paket"
+        },
+        "price": null
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "tahin",
+    "category": "kahvalti",
+    "stock": "in",
+    "name": {
+      "ar": "طحينة",
+      "en": "Tahini",
+      "tr": "Tahin"
+    },
+    "note": {
+      "ar": "تُخلط مع العسل أو الدبس للفطور.",
+      "en": "Mix with honey or molasses for breakfast.",
+      "tr": "Balla ya da pekmezle karıştırıp kahvaltıda."
+    },
+    "variants": [
+      {
+        "id": "300g",
+        "label": "300 g",
+        "price": 180
+      },
+      {
+        "id": "600g",
+        "label": "600 g",
+        "price": 320
       }
     ],
     "images": []

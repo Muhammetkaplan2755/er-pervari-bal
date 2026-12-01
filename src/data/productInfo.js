@@ -17,9 +17,8 @@ const PERVARI = { tr: 'Pervari, Siirt', en: 'Pervari, Siirt', ar: 'بيروار�
    gösterilmeli). Yalnızca ürünün kendi içeriğinden çıkan, kesin bilgiler yazıldı.
    (TEYİT) Çapraz bulaşma uyarısı ancak üretim ortamı biliniyorsa eklenmeli. */
 const SESAME = { tr: 'Susam içerir.', en: 'Contains sesame.', ar: 'يحتوي على السمسم.' }
-const PISTACHIO = { tr: 'Sert kabuklu meyve içerir (Antep fıstığı).', en: 'Contains tree nuts (pistachio).', ar: 'يحتوي على مكسرات (فستق حلبي).' }
+const PISTACHIO = { tr: 'Sert kabuklu meyve içerir (fıstık).', en: 'Contains tree nuts (pistachio).', ar: 'يحتوي على مكسرات (فستق حلبي).' }
 const POLLEN = { tr: 'Arı ürünlerine alerjisi olanlar tüketmeden önce hekime danışmalıdır.', en: 'People allergic to bee products should consult a doctor first.', ar: 'على من لديه حساسية من منتجات النحل استشارة الطبيب أولًا.' }
-const BOX_BREAKFAST = { tr: 'Susam (tahin) ve sert kabuklu meyve (Antep fıstığı) içerir.', en: 'Contains sesame (tahini) and tree nuts (pistachio).', ar: 'يحتوي على السمسم (الطحينة) والمكسرات (الفستق).' }
 
 export const productInfo = {
   suzme: {
@@ -43,27 +42,17 @@ export const productInfo = {
     facts: [['origin', PERVARI], ['pack', { tr: 'Kesilip kapalı kutuda', en: 'Cut and packed in a sealed box', ar: 'مقطّع في علبة مغلقة' }], ['keep', KEEP_HONEY]],
   },
   cerceve: {
-    images: ['urun/cerceve-1', 'urun/cerceve-2'],
+    images: ['urun/cerceve-1', 'urun/cerceve-2', 'urun/cerceve-3'],
     feedPhoto: true,
     desc: {
-      tr: 'Arının temel petek üzerine ördüğü, düzgün hücreli çerçeve petek. Kesilmiş parça ya da tam çerçeve olarak; karakovana göre daha hafif tat, daha uygun fiyat.',
-      en: 'Frame comb with even cells, built by the bees on a foundation sheet. As cut pieces or a whole frame; lighter in taste and friendlier in price than karakovan.',
-      ar: 'شمع بالإطار بخلايا منتظمة يبنيه النحل على أساس شمعي. قطع أو إطار كامل؛ أخف طعمًا وأنسب سعرًا من كاراكوفان.',
+      tr: 'Tenekede petek bal; kesilmiş parça ya da tam olarak. [TEYİT: ağırlık ve petek türü]',
+      en: 'Comb honey in a tin; as cut pieces or whole. [TEYİT]',
+      ar: 'عسل بالشمع في علبة معدنية؛ قطع أو كامل.',
     },
-    facts: [['origin', PERVARI], ['pack', { tr: 'Streçli çerçeve ya da kutu', en: 'Wrapped frame or box', ar: 'إطار مغلّف أو علبة' }], ['keep', KEEP_HONEY]],
-  },
-  krem: {
-    images: ['urun/krem-1', 'urun/krem-2'],
-    feedPhoto: true,
-    desc: {
-      tr: 'Kontrollü kristalleştirilmiş bal: kaşıkla kesilen, ekmeğe sürülünce damlamayan ipeksi kıvam. Kahvaltının en pratik balı.',
-      en: 'Honey crystallised under control into a silky texture you cut with a spoon and spread without dripping. The easiest honey for breakfast.',
-      ar: 'عسل متبلور بشكل مضبوط بقوام حريري يُقطع بالملعقة ويُدهن دون أن يسيل. أسهل عسل للفطور.',
-    },
-    facts: [['pack', GLASS], ['keep', KEEP_HONEY]],
+    facts: [['origin', PERVARI], ['pack', { tr: 'Teneke', en: 'Tin', ar: 'علبة معدنية' }], ['keep', KEEP_HONEY]],
   },
   polen: {
-    images: ['urun/polen-1', 'urun/polen-2'],
+    images: ['urun/polen-1', 'urun/polen-2', 'urun/polen-3'],
     feedPhoto: true,
     desc: {
       tr: 'Kurutulmuş arı poleni. Yoğurda, kahvaltılık gevreğe ya da bir kaşık balın üstüne serpilir.',
@@ -83,24 +72,54 @@ export const productInfo = {
     facts: [['pack', GLASS], ['keep', { tr: 'Oda sıcaklığında; yağ ayrışırsa karıştırın.', en: 'Room temperature; stir if the oil separates.', ar: 'في درجة حرارة الغرفة؛ حرّكها إذا انفصل الزيت.' }], ['allergen', SESAME]],
   },
   pekmez: {
-    images: ['urun/pekmez-1'],
+    images: ['urun/pekmez-1', 'urun/pekmez-2'],
     feedPhoto: true,
     desc: {
       tr: 'Üzüm pekmezi. Tahinle karıştırıp ya da tek başına, kış kahvaltılarının klasiği.',
       en: 'Grape molasses. On its own or mixed with tahini, a winter breakfast classic.',
       ar: 'دبس العنب. وحده أو مخلوطًا بالطحينة، كلاسيكية فطور الشتاء.',
     },
-    facts: [['pack', GLASS], ['keep', { tr: 'Oda sıcaklığında, ağzı kapalı.', en: 'Room temperature, lid closed.', ar: 'في درجة حرارة الغرفة، مغلقًا.' }]],
+    facts: [['keep', { tr: 'Oda sıcaklığında, ağzı kapalı.', en: 'Room temperature, lid closed.', ar: 'في درجة حرارة الغرفة، مغلقًا.' }]],
   },
   fistik: {
     images: ['urun/fistik-1', 'urun/fistik-2'],
     feedPhoto: true,
     desc: {
-      tr: "Antep'in kendi fıstığı, kabuklu ve kavrulmuş. Çerez olarak ya da dövülüp tatlıya, içeceğe.",
-      en: 'Antep’s own pistachios, in shell and roasted. As a snack, or crushed into desserts and drinks.',
-      ar: 'فستق عنتاب الأصلي، بقشره ومحمّص. كتسالي أو مدقوقًا في الحلويات والمشروبات.',
+      tr: 'Siirt fıstığı, kabuklu ve kavrulmuş. Çerez olarak ya da dövülüp tatlıya, içeceğe.',
+      en: 'Siirt pistachios, in shell and roasted. As a snack, or crushed into desserts and drinks.',
+      ar: 'فستق سيرت، بقشره ومحمّص. كتسالي أو مدقوقًا في الحلويات والمشروبات.',
     },
-    facts: [['origin', { tr: 'Gaziantep', en: 'Gaziantep', ar: 'غازي عنتاب' }], ['keep', { tr: 'Serin ve kuru yerde, ağzı kapalı.', en: 'Cool, dry place, sealed.', ar: 'في مكان بارد وجاف، مغلقًا.' }], ['allergen', PISTACHIO]],
+    facts: [['origin', { tr: 'Siirt', en: 'Siirt', ar: 'سيرت' }], ['keep', { tr: 'Serin ve kuru yerde, ağzı kapalı.', en: 'Cool, dry place, sealed.', ar: 'في مكان بارد وجاف، مغلقًا.' }], ['allergen', PISTACHIO]],
+  },
+  'sepet-karakovan-suzme': {
+    images: ['urun/sepet-karakovan-suzme-1', 'urun/sepet-karakovan-suzme-2'],
+    feedPhoto: true,
+    desc: {
+      tr: 'Sepet karakovandan süzülmüş bal, Er Pervari etiketli cam kavanozda. [TEYİT: gramaj ve açıklama]',
+      en: 'Honey strained from basket karakovan, in an Er Pervari labelled glass jar. [TEYİT]',
+      ar: 'عسل مصفّى من كاراكوفان السلة، في برطمان زجاجي يحمل اسم إر بيرواري.',
+    },
+    facts: [['pack', GLASS], ['keep', KEEP_HONEY]],
+  },
+  kestane: {
+    images: ['urun/kestane-1', 'urun/kestane-2', 'urun/kestane-3'],
+    feedPhoto: true,
+    desc: {
+      tr: 'Kestane balı, bezli cam kavanozda. [TEYİT: bölge, gramaj ve açıklama]',
+      en: 'Chestnut honey in a cloth-topped glass jar. [TEYİT]',
+      ar: 'عسل الكستناء في برطمان زجاجي مغطّى بالقماش.',
+    },
+    facts: [['pack', GLASS], ['keep', KEEP_HONEY]],
+  },
+  'ari-sutu': {
+    images: ['urun/ari-sutu-1', 'urun/ari-sutu-2', 'urun/ari-sutu-3'],
+    feedPhoto: true,
+    desc: {
+      tr: 'Arı sütü, küçük cam kavanozda. Saklama ve kullanım bilgisi için dükkâna sorun. [TEYİT]',
+      en: 'Royal jelly in a small glass jar. Ask the shop how to store and use it. [TEYİT]',
+      ar: 'غذاء ملكات النحل في برطمان زجاجي صغير. اسأل المتجر عن الحفظ والاستخدام.',
+    },
+    facts: [['pack', GLASS], ['allergen', POLLEN]],
   },
   propolis: {
     images: ['urun/propolis-1', 'urun/propolis-2'],
@@ -123,7 +142,7 @@ export const productInfo = {
     facts: [],
   },
   'dibek-kahvesi': {
-    images: ['urun/dibek-kahvesi-1', 'urun/dibek-kahvesi-2'],
+    images: ['urun/dibek-kahvesi-1', 'urun/dibek-kahvesi-2', 'urun/dibek-kahvesi-3'],
     feedPhoto: true,
     desc: {
       tr: 'Cudi Nuh dibek kahvesi, teneke kutuda. [TEYİT: gramaj]',
@@ -141,36 +160,6 @@ export const productInfo = {
       ar: 'قهوة المننجج جودي في كيس.',
     },
     facts: [],
-  },
-  'kutu-kahvalti': {
-    images: [],
-    feedPhoto: false,
-    desc: {
-      tr: 'Kahvaltı sofrası için hazır kutu: süzme bal, tahin, pekmez ve Antep fıstığı bir arada. Hediye için de uygun.',
-      en: 'A ready box for the breakfast table: strained honey, tahini, grape molasses and Antep pistachios together. Good as a gift too.',
-      ar: 'علبة جاهزة لمائدة الفطور: عسل مصفّى وطحينة ودبس وفستق عنتاب معًا. مناسبة كهدية أيضًا.',
-    },
-    facts: [['contents', { tr: 'Süzme bal 500 g, tahin 300 g, pekmez 700 g, Antep fıstığı 500 g', en: 'Strained honey 500 g, tahini 300 g, grape molasses 700 g, Antep pistachios 500 g', ar: 'عسل مصفّى 500 غ، طحينة 300 غ، دبس 700 غ، فستق عنتاب 500 غ' }], ['allergen', BOX_BREAKFAST]],
-  },
-  'kutu-karakovan': {
-    images: ['petek'],
-    feedPhoto: false,
-    desc: {
-      tr: 'Karakovan petek ve krem bal, ahşap kutuda. Bal sevenlere hediye.',
-      en: 'Karakovan comb and creamed honey in a wooden box. A gift for honey lovers.',
-      ar: 'شمع كاراكوفان وعسل كريمي في علبة خشبية. هدية لمحبي العسل.',
-    },
-    facts: [['contents', { tr: 'Karakovan petek 1 kg, krem bal 250 g', en: 'Karakovan comb 1 kg, creamed honey 250 g', ar: 'شمع كاراكوفان 1 كغ، عسل كريمي 250 غ' }]],
-  },
-  'kutu-bayram': {
-    images: [],
-    feedPhoto: false,
-    desc: {
-      tr: 'Bayram ziyaretleri, düğün ve nişan ikramı için: krem bal, süzme bal ve Antep fıstığı. Adetli siparişte kurumsal formu kullanın.',
-      en: 'For holiday visits, weddings and engagements: creamed honey, strained honey and Antep pistachios. For larger quantities, use the bulk order form.',
-      ar: 'لزيارات العيد والأعراس والخطوبة: عسل كريمي وعسل مصفّى وفستق عنتاب. للكميات الكبيرة استخدم نموذج الطلب بالجملة.',
-    },
-    facts: [['contents', { tr: 'Krem bal 250 g, süzme bal 500 g, Antep fıstığı 500 g', en: 'Creamed honey 250 g, strained honey 500 g, Antep pistachios 500 g', ar: 'عسل كريمي 250 غ، عسل مصفّى 500 غ، فستق عنتاب 500 غ' }], ['allergen', PISTACHIO]],
   },
 }
 

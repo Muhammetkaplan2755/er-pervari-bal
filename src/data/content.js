@@ -1,12 +1,12 @@
 /* Section content in three languages. */
 
 export const counter = [
-  { tr: 'Süzme bal', en: 'Strained honey', ar: 'عسل مصفّى' },
-  { tr: 'Karakovan petek', en: 'Karakovan comb', ar: 'شمع كاراكوفان' },
-  { tr: 'Krem bal', en: 'Creamed honey', ar: 'عسل كريمي' },
-  { tr: 'Polen', en: 'Pollen', ar: 'حبوب اللقاح' },
-  { tr: 'Tahin ve pekmez', en: 'Tahini and molasses', ar: 'طحينة ودبس' },
-  { tr: 'Antep fıstığı', en: 'Antep pistachios', ar: 'فستق عنتاب' },
+  { tr: 'Petek bal', en: 'Comb honey', ar: 'عسل بالشمع' },
+  { tr: 'Karakovan balı', en: 'Karakovan honey', ar: 'عسل كاراكوفان' },
+  { tr: 'Süzme çiçek bal', en: 'Strained blossom honey', ar: 'عسل أزهار مصفّى' },
+  { tr: 'Kestane balı', en: 'Chestnut honey', ar: 'عسل الكستناء' },
+  { tr: 'Arı ürünleri', en: 'Bee products', ar: 'منتجات النحل' },
+  { tr: 'Siirt fıstığı', en: 'Siirt pistachios', ar: 'فستق سيرت' },
 ]
 
 /* Karakovan vs. frame hive — the one comparison a customer actually asks about at the counter. */

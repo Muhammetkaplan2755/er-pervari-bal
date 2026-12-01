@@ -37,10 +37,9 @@ export const SUBSCRIPTION = [
 
 export const CATEGORIES = [
   { id: 'bal', tr: 'Bal ve petek', en: 'Honey and comb', ar: 'العسل والشمع' },
-  { id: 'kahvalti', tr: 'Kahvaltılık', en: 'For breakfast', ar: 'للفطور' },
   { id: 'ari', tr: 'Arı ürünleri', en: 'Bee products', ar: 'منتجات النحل' },
   { id: 'kahve', tr: 'Kahve', en: 'Coffee', ar: 'القهوة' },
-  { id: 'kutu', tr: 'Hediye kutuları', en: 'Gift boxes', ar: 'علب الهدايا' },
+  { id: 'kahvalti', tr: 'Kahvaltılık', en: 'For breakfast', ar: 'للفطور' },
 ]
 
 /* Ürünler src/data/products.js'te (panel kuruluysa veritabanından üretilir). */

@@ -15,8 +15,8 @@ const links = [
   { key: 'nav.visit', href: '/#dukkan' },
 ]
 
-// Kategori şeridi: sipariş listesindeki ürün gruplarına gider (Shop.jsx: #kat-<id>, kutular #hediye).
-const catHref = (id) => (id === 'kutu' ? '/#hediye' : `/#kat-${id}`)
+// Kategori şeridi: sipariş listesindeki ürün gruplarına gider (Shop.jsx: #kat-<id>).
+const catHref = (id) => `/#kat-${id}`
 
 function LangSwitch({ className = '' }) {
   const { lang, setLang, t } = useI18n()

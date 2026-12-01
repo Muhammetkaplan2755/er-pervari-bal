@@ -231,3 +231,10 @@ Caveman reviewer iki tur çalıştı; bulgular düzeltildi.
 - `Hero.jsx/.css`: kaydırmaya bağlı sabitleme ve "dalış" kaldırıldı; tam genişlik bant, ortada başlık. `Film` bölümü, `honeycombScene.js`, `motion/heroState.js` silindi.
 - Palet `globals.css` `:root` (`--cream --brown --gold --sage --accent-strong`) ve `.theme-light`. Ana sayfa sırası: giriş → ürünler → karakovan → seçici → sipariş → yorumlar → SSS → dükkân.
 - Referansta olan ama bizde olmayanlar bilerek eklenmedi: indirim/kampanya açılır pencereleri, "kargo bedava", ödül/basın, uydurma yorumlar.
+
+## Ürün listesi ve fotoğraflar (2026-12-01)
+- Sahibin 22 ürünlük listesi veritabanına işlendi (sıra = listedeki sıra). Yeni ürünler fiyatsız ("Fiyat yakında"), tek boyut (Kavanoz/Paket/Adet, TEYİT): sepet-karakovan, kaya-bali, sepet-karakovan-suzme, kaya-bali-suzme, kestane, cam-bali, ari-sutu, kurt-kahvesi, ceviz, bal-pekmezi, balli-dilme. Ad değişiklikleri: cerceve → Petek bal, karakovan → Karakovan balı, suzme → Süzme çiçek bal, fistik → Siirt fıstığı, pekmez → Üzüm pekmezi, balmumu → Bal mumu; polen "Arı ürünleri"ne taşındı. Fiyatlar değişmedi.
+- Listede olmayanlar gizlendi (silinmedi, `active=false`): krem, kutu-kahvalti, kutu-karakovan, kutu-bayram. "Hediye kutuları" kategorisi kalktı; kurumsal sayfada yalnızca "özel kutu" seçeneği kalır.
+- Fotoğraf eşleştirmesini sahibi onayladı (A=arı sütü, B=kestane, C=süzme çiçek, D=sepet karakovan süzmesi, E=üzüm pekmezi, F=polen, G=karakovan, H+I=petek bal, J=Siirt fıstığı). `scripts/photos/urun-fotolari.py` PICK'te.
+- Görsel: fotoğraf olduğu gibi (kesme/döndürme/efekt yok), kartlar 3:4 (fotoğraflarla aynı oran, kırpılmaz). Fotoğrafı olmayan 8 ürün "Fotoğraf yakında" gösterir (yanıltıcı çizim yok; ProductArt ve kesim betiği silindi).
+- Fotoğraf bekleyenler: Sepet karakovan balı, Kaya balı, Kaya balı süzmesi, Saf çam balı, Kürt kahvesi, Yerli kabuklu ceviz, Bal pekmezi, Ballı dilme. Kestane fotoğraflarının hepsi açılı çekilmiş; dik çekim gelince değiştirilmeli.

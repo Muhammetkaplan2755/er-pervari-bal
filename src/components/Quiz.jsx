@@ -9,18 +9,16 @@ import './Quiz.css'
 const QUESTIONS = [
   { id: 'use', key: 'quiz.q1', options: ['spread', 'spoon', 'cook', 'gift'] },
   { id: 'taste', key: 'quiz.q2', options: ['mild', 'bold'] },
-  { id: 'texture', key: 'quiz.q3', options: ['liquid', 'cream', 'comb'] },
+  { id: 'texture', key: 'quiz.q3', options: ['liquid', 'comb'] },
 ]
 
 /* Small decision table: texture decides first, then use and taste refine it. */
 function recommend({ use, taste, texture }) {
-  if (use === 'gift') return taste === 'bold' || texture === 'comb' ? ['kutu-karakovan', 'kutu'] : ['kutu-kahvalti', 'kutu']
-  if (texture === 'comb') return taste === 'bold' ? ['karakovan', '500g'] : ['cerceve', '1kg']
-  if (texture === 'cream' || use === 'spread') return ['krem', '250g']
-  return ['suzme', '500g']
+  if (texture === 'comb') return taste === 'bold' ? ['karakovan', use === 'gift' ? '1kg' : '500g'] : ['cerceve', '1kg']
+  return ['suzme', use === 'gift' ? '1kg' : '500g']
 }
 
-const whyKey = (productId) => `quiz.why.${productId.startsWith('kutu') ? 'kutu' : productId}`
+const whyKey = (productId) => `quiz.why.${productId}`
 
 export default function Quiz() {
   const { t, pick } = useI18n()

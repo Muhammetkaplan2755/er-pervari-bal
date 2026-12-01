@@ -106,6 +106,7 @@ export const S = {
   'shop.preorder': { tr: 'Ön sipariş ver', en: 'Pre-order', ar: 'اطلب مسبقًا' },
   'shop.out': { tr: 'Tükendi', en: 'Sold out', ar: 'نفد' },
   'price.soon': { tr: 'Fiyat yakında', en: 'Price coming soon', ar: 'السعر قريبًا' },
+  'photo.soon': { tr: 'Fotoğraf yakında', en: 'Photo coming soon', ar: 'الصورة قريبًا' },
   'shop.badge.low': { tr: 'Az kaldı', en: 'Few left', ar: 'كمية قليلة' },
   'shop.badge.out': { tr: 'Tükendi', en: 'Sold out', ar: 'نفد' },
   'shop.badge.preorder': { tr: 'Ön sipariş', en: 'Pre-order', ar: 'طلب مسبق' },

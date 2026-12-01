@@ -61,7 +61,7 @@
   display: grid;
   place-items: center;
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 4; /* ürün fotoğrafları 3:4; kırpılmadan tamamı görünür */
   overflow: hidden;
   border-radius: var(--radius-tile) var(--radius-tile) 0 0;
   background: var(--tile-2);

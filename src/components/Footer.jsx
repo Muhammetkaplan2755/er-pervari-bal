@@ -13,7 +13,6 @@ export default function Footer() {
       title: t('foot.shop'),
       links: [
         [t('nav.shop'), '/#siparis'],
-        [t('foot.gifts'), '/#hediye'],
         [t('co.title1'), pageHref('kurumsal')],
         [t('tk.title1') + ' ' + t('tk.title2'), pageHref('takip')],
       ],

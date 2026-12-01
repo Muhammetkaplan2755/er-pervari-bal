@@ -74,7 +74,7 @@ export const recipes = [
     id: 'yogurt',
     minutes: 3,
     serves: 1,
-    buy: [['krem', '250g'], ['polen', '250g']],
+    buy: [['suzme', '500g'], ['polen', '250g']],
     title: { tr: 'Ballı polenli yoğurt', en: 'Yoghurt with honey and pollen', ar: 'لبن بالعسل وحبوب اللقاح' },
     intro: {
       tr: 'Üç dakikalık bir ara öğün.',

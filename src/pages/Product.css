@@ -1,6 +1,6 @@
 /* Scope store controls so the shared cart keeps its own theme. */
 .pd {
-  padding-block: 112px clamp(72px, 9vw, 128px);
+  padding-block: clamp(24px, 4vw, 48px) clamp(72px, 9vw, 128px);
   padding-inline: var(--gutter);
 }
 .pd > :not(.pd__sticky) { max-inline-size: 1200px; margin-inline: auto; }
@@ -12,13 +12,13 @@
 .pd__crumbs [aria-current] { color: var(--ink-soft); }
 .pd__top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 88px); margin-block-start: 24px; align-items: start; }
 .pd__gallery { display: grid; gap: 16px; min-inline-size: 0; }
-.pd__main { overflow: hidden; inline-size: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-tile); background: var(--tile-2); }
+.pd__main { overflow: hidden; inline-size: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-tile); background: var(--tile-2); }
 .pd__thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .pd__thumbs button { inline-size: 72px; block-size: 72px; padding: 4px; border: 2px solid transparent; border-radius: 16px; background: var(--tile); transition: border-color 0.2s var(--ease-out); }
 .pd__thumbs button[aria-pressed='true'] { border-color: var(--ink); }
 .pd__thumbs button:hover { border-color: var(--accent); }
 .pd__thumbs img { inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: 10px; }
-.pd__placeholder { position: relative; display: grid; place-content: center; justify-items: center; gap: 20px; inline-size: 100%; aspect-ratio: 4 / 5; padding: 32px; border-radius: var(--radius-tile); background: var(--tile-2); color: var(--accent); text-align: center; }
+.pd__placeholder { position: relative; display: grid; place-content: center; justify-items: center; gap: 20px; inline-size: 100%; aspect-ratio: 3 / 4; padding: 32px; border-radius: var(--radius-tile); background: var(--tile-2); color: var(--accent); text-align: center; }
 .pd__placeholder > svg { inline-size: min(100%, 340px); block-size: auto; }
 .pd__placeholder > svg:not([role='presentation']) { inline-size: 72px; }
 .pd__art-tag { position: absolute; inset-block-start: 20px; inset-inline-end: 24px; font-size: var(--text-small); color: var(--ink-faint); }
@@ -74,7 +74,7 @@
 }
 @media (max-width: 959px) {
   .pd { padding-block-end: calc(144px + env(safe-area-inset-bottom)); }
-  .pd__main, .pd__placeholder { aspect-ratio: 1; }
+  .pd__main, .pd__placeholder { aspect-ratio: 3 / 4; }
   .pd__placeholder > svg { max-block-size: 340px; }
   .pd__facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pd__related ul { grid-template-columns: 1fr; }
