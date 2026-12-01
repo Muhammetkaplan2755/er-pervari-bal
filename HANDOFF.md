@@ -244,3 +244,8 @@ Caveman reviewer iki tur çalıştı; bulgular düzeltildi.
 - Ürün sayfası uzun anlatım: `src/data/productMore.js` (Nedir? / Nasıl tüketilir / Saklama / Şekerlenme / Bilmeniz gerekenler / Sorunuz mu var?). Yalnızca ürün türüne dair genel bilgi; sağlık iddiası yok; dükkâna özgü bilinmeyenler [TEYİT]. tr+en yazıldı, Arapça sayfada İngilizcesi görünür (çeviri bekliyor).
 - Ana sayfa: güven şeridi (adres, WhatsApp sipariş, kargo, ödeme — sitede zaten geçerli bilgiler), kategori vitrinleri (`src/data/showcase.js`), "Dükkândan kareler" galerisi. Bileşen: `src/components/Showcase.jsx`.
 - TEYİT bekleyen: kaya balı, sepet karakovan, çam balı bölgesi; Kürt kahvesi, bal pekmezi, ballı dilme içerikleri; menengiç/dibek paketteki pişirme önerisi.
+
+## Giriş videosu (2026-12-01)
+- Sahibi istedi: ücretsiz stok video (proje kuralındaki "stok görsel yok" yalnızca giriş videosu için kaldırıldı). TRT Belgesel kayıtları telif nedeniyle KULLANILMADI.
+- Pexels Lisansı (ticari kullanım serbest, isim gerekmez); 5 klip: kovan girişi (Robert Schwarz, pexels 36685963), petekte arılar (MemorySlashVision, 7174859), çiçekte arı (Kmeel.com, 16590273), çerçeveden damlayan bal (23 Audiovisual, 14888790), bal kaşığı (Aurelijus U., 31656449).
+- ~20 sn yumuşak geçişli kurgu → `scripts/film/video.mjs` (bit hızı tavanlı) → `public/film/giris/` (masaüstü 5,2 MB, telefon 2,3 MB, poster). `src/data/site.js` HERO_VIDEO dolu. Kendi çekim gelince aynı komutla değiştirilir.
