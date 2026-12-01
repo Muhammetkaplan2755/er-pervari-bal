@@ -214,13 +214,13 @@ Caveman reviewer iki tur çalıştı; bulgular düzeltildi.
 
 ## Görsel tur: gerçek ürün fotoğrafları, vitrin, giriş filmi, arılar (2026-11-30)
 - Fotoğraflar: `Desktop/ball` (142 kare) → `Desktop/ball/ayrilmis/<ürün>/` (kopya). Site için seçilenler `scripts/photos/urun-fotolari.py` ile `public/images/urun/` (640/1220 webp + jpg), `productInfo.images` ve `photo.js`'e bağlı.
-- Vitrin: `scripts/photos/vitrin-kesim.py` (rembg, yerel model; fotoğraf değişmez, yalnızca arka planı ayrılır) → `public/images/vitrin/<id>.webp`; `src/components/vitrin/` çizim çayır + kovan + arı sahnesi, önde gerçek ürün.
+- Vitrin: `scripts/photos/vitrin-kesim.py` (rembg, yerel model; fotoğraf değişmez, yalnızca arka planı ayrılır) → `public/images/vitrin/<id>.webp`; düz stüdyo zemini (aşağıdaki "Vitrin: stüdyo görünümü").
 - Yeni ürünler (fiyatsız, panelden girilecek): propolis, balmumu (kategori `ari`), dibek-kahvesi, menengic-kahvesi (kategori `kahve`). Fiyatsız boyut: sitede "Fiyat yakında", sepete eklenmez, sunucu `priceOrder` reddeder, feed/JSON-LD'ye girmez. Boyut etiketleri ve açıklamalar TEYİT.
 - Giriş filmi: `src/components/hero-film/ShopFilm.*` — cephe → kapı → iç mekân → petek duvarı → gerçek petekten çizim kavanoza bal (yalnızca CSS transform/opacity; three.js yok). Kareler `scripts/film/shop.py` (çöp kutusu/elektrik panosu rötuşla silindi) → `public/film/shop/`.
 - Arı imleci `BeeCursor.jsx` (yalnızca fare, yazı üstünde soluk), yükleme ekranı `Loader.jsx` + `loaderMarkup.js` (vite `beeLoader` eklentisi index.html'e gömer) + `public/loader-boot.js` (oturumda bir kez, en çok 2.5 sn).
 - FPS ölçümü tarayıcı paneli gizli olduğu için yapılamadı; gerçek cihazda kontrol edilmeli.
 
-## Vitrin sahnesi (2026-11-30)
-- Arka plan `scripts/photos/sahne-kaynak.webp`: sahibin kendi yapay zekâyla ürettiği görsel; sahibi bu arka plan için "yapay zekâ/stok yok" kuralını kaldırdı (ürünlerin kendisi yine gerçek fotoğraf).
-- `scripts/photos/sahne-bos.py` kavanozu siler (rembg maskesi + yerel LaMa), `scripts/photos/sahne-urun.py` her ürün kesimini tahtaya yerleştirir → `public/images/vitrin-sahne/<id>.webp`. `ProductStage` önce bunu kullanır; yoksa çizim çayıra düşer (hediye kutuları).
-- Fıstık ve karakovanda kavanozun yerinde hafif iz kalabiliyor; yarınki gerçek çekim gelince bu görseller değişecek.
+## Vitrin: stüdyo görünümü (2026-12-01)
+- Sahibin isteği: ürünler olduğu gibi, yalnızca netlik artırılmış, düz zemin (sayfadan bir ton koyu, `--tile-2`), döndürme/gölge/hover/sinematik efekt yok.
+- `scripts/photos/vitrin-kesim.py`: kaynaktan rembg kesim + hafif keskinleştirme (yalnızca renk kanalları) → `public/images/vitrin/<id>.webp` (1400) ve `<id>-700.webp`. `ProductStage.jsx/.css` bunları düz zeminde ortalar; kesim yoksa fotoğraf, o da yoksa "Çizim" (hediye kutuları).
+- Önceki çayır/tahta sahnesi ve çizim çayır (Meadow) kaldırıldı (git geçmişinde: 5d63f8a).
