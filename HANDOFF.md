@@ -224,3 +224,10 @@ Caveman reviewer iki tur çalıştı; bulgular düzeltildi.
 - Sahibin isteği: ürünler olduğu gibi, yalnızca netlik artırılmış, düz zemin (sayfadan bir ton koyu, `--tile-2`), döndürme/gölge/hover/sinematik efekt yok.
 - `scripts/photos/vitrin-kesim.py`: kaynaktan rembg kesim + hafif keskinleştirme (yalnızca renk kanalları) → `public/images/vitrin/<id>.webp` (1400) ve `<id>-700.webp`. `ProductStage.jsx/.css` bunları düz zeminde ortalar; kesim yoksa fotoğraf, o da yoksa "Çizim" (hediye kutuları).
 - Önceki çayır/tahta sahnesi ve çizim çayır (Meadow) kaldırıldı (git geçmişinde: 5d63f8a).
+
+## Mağaza görünümü (2026-12-01)
+- Sahibi egricayir.com'un "hissini" istedi; birebir kopya telif/haksız rekabet riski nedeniyle yapılmadı. Yalnızca düzen fikri alındı: duyuru şeridi + beyaz ana bar + koyu kahve kategori şeridi, krem sayfa, ortalanmış ince serif başlıklar, beyaz çerçeveli ürün kartları, koyu alt bilgi. Renk, metin, logo, görseller bizim; onların kodu/görseli/metni kullanılmadı.
+- `Navbar.jsx/.css`: üstte adres + WhatsApp şeridi (`--sage`), yapışık beyaz bar, kategori şeridi (`--brown`/`--gold`) → `Shop.jsx` grupları `#kat-<id>` (kutular `#hediye`). Dar ekranda kategori şeridi yana kayar, sayfa bağlantıları menüde.
+- `Hero.jsx/.css`: kaydırmaya bağlı sabitleme ve "dalış" kaldırıldı; tam genişlik bant, ortada başlık. `Film` bölümü, `honeycombScene.js`, `motion/heroState.js` silindi.
+- Palet `globals.css` `:root` (`--cream --brown --gold --sage --accent-strong`) ve `.theme-light`. Ana sayfa sırası: giriş → ürünler → karakovan → seçici → sipariş → yorumlar → SSS → dükkân.
+- Referansta olan ama bizde olmayanlar bilerek eklenmedi: indirim/kampanya açılır pencereleri, "kargo bedava", ödül/basın, uydurma yorumlar.

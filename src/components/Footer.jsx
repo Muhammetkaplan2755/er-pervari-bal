@@ -41,7 +41,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="footer theme-light">
+    <footer className="footer">
       <div className="footer__brand-col">
         <span className="footer__brand"><Logo /> Er Pervari Bal</span>
         <p>{t('foot.tagline')}</p>

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useCart } from '../cart/CartContext.jsx'
+import { CATEGORIES, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '../data/catalog.js'
 import { LANGS, useI18n } from '../i18n/I18nContext.jsx'
 import { pageHref } from '../router.js'
-import { Bag, Close, Logo, Menu } from './icons.jsx'
+import { Bag, Close, Logo, Menu, WhatsApp } from './icons.jsx'
 import './Navbar.css'
 
 const links = [
@@ -13,6 +14,9 @@ const links = [
   { key: 'nav.faq', href: '/#sss' },
   { key: 'nav.visit', href: '/#dukkan' },
 ]
+
+// Kategori şeridi: sipariş listesindeki ürün gruplarına gider (Shop.jsx: #kat-<id>, kutular #hediye).
+const catHref = (id) => (id === 'kutu' ? '/#hediye' : `/#kat-${id}`)
 
 function LangSwitch({ className = '' }) {
   const { lang, setLang, t } = useI18n()
@@ -34,12 +38,12 @@ function LangSwitch({ className = '' }) {
   )
 }
 
+/* Mağaza başlığı: ince duyuru şeridi (adres + WhatsApp), beyaz ana bar (logo, dil, sipariş, sepet)
+   ve koyu kahve kategori şeridi. Ana bar ile kategori şeridi sayfanın üstüne yapışık kalır. */
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [light, setLight] = useState(false)
   const cart = useCart()
-  const { t } = useI18n()
+  const { t, pick } = useI18n()
   const burgerRef = useRef(null)
   const sheetRef = useRef(null)
   const wasOpen = useRef(false)
@@ -50,29 +54,6 @@ export default function Navbar() {
     else if (wasOpen.current) burgerRef.current?.focus()
     wasOpen.current = open
   }, [open])
-
-  // Bar is transparent over the hero photo, then gains a solid backing once the page scrolls.
-  // Over the ivory store sections it turns to light glass (Apple-style) so it
-  // reads as part of the page instead of a dark slab.
-  useEffect(() => {
-    let raf = 0
-    const check = () => {
-      raf = 0
-      setScrolled(window.scrollY > 40)
-      const under = document.elementsFromPoint(window.innerWidth / 2, 30)
-        .find((el) => !el.closest('.nav'))
-      setLight(Boolean(under?.closest('.theme-light')))
-    }
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check) }
-    check()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll, { passive: true })
-    return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [])
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -95,60 +76,75 @@ export default function Navbar() {
   }, [open])
 
   return (
-    <header className={`nav ${scrolled || open ? 'is-scrolled' : ''} ${light && !open ? 'is-light' : ''}`}>
-      <a className="nav__brand" href="/">
-        <Logo className="nav__logo" />
-        <span>Er Pervari <b>Bal</b></span>
-      </a>
-
-      <nav className="nav__pill" aria-label={t('nav.primary')}>
-        <ul>
-          {links.map((link) => (
-            <li key={link.key}><a href={link.href}>{t(link.key)}</a></li>
-          ))}
-        </ul>
-      </nav>
-
-      <div className="nav__actions">
-        <LangSwitch className="nav__lang" />
-        <a className="btn btn--light nav__cta" href="/#siparis">{t('nav.order')}</a>
-        <button
-          className="nav__cart"
-          type="button"
-          aria-label={t('nav.cart', cart.count)}
-          onClick={() => { setOpen(false); cart.open() }}
-        >
-          <Bag />
-          {cart.count > 0 && <span className="nav__cart-count" aria-hidden="true">{cart.count}</span>}
-        </button>
-        <button
-          ref={burgerRef}
-          className="nav__burger"
-          type="button"
-          aria-controls="nav-sheet"
-          aria-label={open ? t('nav.menuClose') : t('nav.menuOpen')}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <Close /> : <Menu />}
-        </button>
+    <>
+      <div className="topbar">
+        <span lang="tr">Bakırcılar Çarşısı No: 32A, Gaziantep</span>
+        <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
+          <WhatsApp aria-hidden="true" />
+          <span dir="ltr">{WHATSAPP_DISPLAY}</span>
+        </a>
       </div>
 
-      {open && (
-        <div className="nav__sheet" id="nav-sheet" ref={sheetRef}>
+      <header className="nav">
+        <div className="nav__bar">
+          <a className="nav__brand" href="/">
+            <Logo className="nav__logo" />
+            <span>Er Pervari <b>Bal</b></span>
+          </a>
+
+          <div className="nav__actions">
+            <LangSwitch className="nav__lang" />
+            <a className="btn btn--ink nav__cta" href="/#siparis">{t('nav.order')}</a>
+            <button
+              className="nav__cart"
+              type="button"
+              aria-label={t('nav.cart', cart.count)}
+              onClick={() => { setOpen(false); cart.open() }}
+            >
+              <Bag />
+              {cart.count > 0 && <span className="nav__cart-count" aria-hidden="true">{cart.count}</span>}
+            </button>
+            <button
+              ref={burgerRef}
+              className="nav__burger"
+              type="button"
+              aria-controls="nav-sheet"
+              aria-label={open ? t('nav.menuClose') : t('nav.menuOpen')}
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <Close /> : <Menu />}
+            </button>
+          </div>
+        </div>
+
+        <nav className="nav__cats" aria-label={t('nav.primary')}>
           <ul>
+            {CATEGORIES.map((cat) => (
+              <li key={cat.id}><a href={catHref(cat.id)}>{pick(cat)}</a></li>
+            ))}
             {links.map((link) => (
-              <li key={link.key}>
-                <a href={link.href} onClick={() => setOpen(false)}>{t(link.key)}</a>
-              </li>
+              <li key={link.key} className="nav__cats-page"><a href={link.href}>{t(link.key)}</a></li>
             ))}
           </ul>
-          <LangSwitch className="nav__sheet-lang" />
-          <a className="btn btn--honey nav__sheet-cta" href="/#siparis" onClick={() => setOpen(false)}>
-            {t('nav.order')}
-          </a>
-        </div>
-      )}
-    </header>
+        </nav>
+
+        {open && (
+          <div className="nav__sheet" id="nav-sheet" ref={sheetRef}>
+            <ul>
+              {links.map((link) => (
+                <li key={link.key}>
+                  <a href={link.href} onClick={() => setOpen(false)}>{t(link.key)}</a>
+                </li>
+              ))}
+            </ul>
+            <LangSwitch className="nav__sheet-lang" />
+            <a className="btn btn--ink nav__sheet-cta" href="/#siparis" onClick={() => setOpen(false)}>
+              {t('nav.order')}
+            </a>
+          </div>
+        )}
+      </header>
+    </>
   )
 }

@@ -1,7 +1,7 @@
 /* Keep the store frame below the fixed navigation. */
 .page {
   min-block-size: 100svh;
-  padding-block: clamp(120px, 12vw, 160px) clamp(80px, 10vw, 140px);
+  padding-block: clamp(40px, 6vw, 80px) clamp(80px, 10vw, 140px);
   padding-inline: var(--gutter);
   background: var(--paper);
   color: var(--ink);

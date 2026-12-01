@@ -4,7 +4,6 @@ import { I18nProvider, useI18n } from './i18n/I18nContext.jsx'
 import { useRoute } from './router.js'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
-import Film from './components/Film.jsx'
 import Karakovan from './components/Karakovan.jsx'
 import Products from './components/Products.jsx'
 import Quiz from './components/Quiz.jsx'
@@ -40,9 +39,8 @@ function Home() {
   return (
     <>
       <Hero />
-      <Film />
-      <Karakovan />
       <Products />
+      <Karakovan />
       <Quiz />
       <Shop />
       <Reviews />

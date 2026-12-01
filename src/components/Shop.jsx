@@ -86,7 +86,7 @@ export default function Shop() {
         </p>
 
         {CATEGORIES.map((cat) => (
-          <div key={cat.id} className="board__group" id={cat.id === 'kutu' ? 'hediye' : undefined}>
+          <div key={cat.id} className="board__group" id={cat.id === 'kutu' ? 'hediye' : `kat-${cat.id}`}>
             <h3 className="board__cat">{pick(cat)}</h3>
             <ul className="board">
               {catalog.filter((p) => p.category === cat.id && buyable(p)).map((product) => <ProductCard key={product.id} product={product} />)}

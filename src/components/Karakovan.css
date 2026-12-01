@@ -1,6 +1,6 @@
-.kk { position: relative; z-index: 1; padding-bottom: clamp(64px, 8vw, 120px); }
+.kk { position: relative; z-index: 1; padding-bottom: clamp(64px, 8vw, 120px); background: var(--tile); }
 .kk__spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.kk__plate { align-self: start; position: sticky; top: 64px; }
+.kk__plate { align-self: start; position: sticky; top: 120px; }
 .kk__plate img { width: 100%; height: min(76svh, 880px); object-fit: cover; }
 .kk__plate figcaption { color: var(--ink-soft); padding-inline: var(--gutter); font-size: var(--text-small); }
 .kk__notes { padding: clamp(42px, 6vw, 96px) var(--gutter); max-width: 680px; }

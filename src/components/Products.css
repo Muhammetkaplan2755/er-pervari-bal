@@ -2,8 +2,7 @@
 .lineup {
   position: relative;
   z-index: 1;
-  padding: clamp(96px, 12vw, 168px) var(--gutter);
-
+  padding: clamp(56px, 7vw, 96px) var(--gutter);
 }
 
 /* Segmented control */
@@ -11,7 +10,7 @@
   display: flex;
   width: fit-content;
   max-width: 100%;
-  margin: clamp(28px, 4vw, 48px) 0 0;
+  margin: clamp(24px, 3vw, 36px) auto 0;
   padding: 4px;
   overflow-x: auto;
   border-radius: 3px;
@@ -28,8 +27,8 @@
 }
 .lineup__tabs button:hover { color: var(--ink); }
 .lineup__tabs button.is-on {
-  background: var(--patina);
-  color: white;
+  background: var(--brown);
+  color: var(--gold);
 }
 .theme-light :focus-visible { outline-color: var(--accent); }
 
@@ -48,9 +47,14 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: start;
-  text-align: start;
+  align-items: center;
+  padding-bottom: 20px;
+  border: 1px solid var(--hair-soft);
+  border-radius: var(--radius-tile);
+  background: var(--tile);
+  text-align: center;
 }
+.lineup__card > :not(.lineup__media) { padding-inline: 16px; }
 
 .lineup__media {
   position: relative;
@@ -59,7 +63,7 @@
   width: 100%;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: var(--radius-tile);
+  border-radius: var(--radius-tile) var(--radius-tile) 0 0;
   background: var(--tile-2);
 }
 .lineup__badge {
@@ -82,7 +86,7 @@
 
 .lineup__note {
   max-width: 30ch;
-  margin-top: 8px;
+  margin: 8px auto 0;
   font-size: var(--text-small);
   line-height: 1.5;
   color: var(--ink-soft);

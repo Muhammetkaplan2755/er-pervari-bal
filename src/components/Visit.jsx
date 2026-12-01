@@ -13,7 +13,7 @@ export default function Visit() {
   const [showMap, setShowMap] = useState(false)
 
   return (
-    <section className="visit" id="dukkan" aria-labelledby="dukkan-title">
+    <section className="visit theme-light" id="dukkan" aria-labelledby="dukkan-title">
       {/* Full-bleed shop front with a store card on top (Apple "Visit us"). */}
       <figure className="visit__photo">
         <img

@@ -9,7 +9,7 @@ export default function Reviews() {
   if (reviews.length === 0) return null
 
   return (
-    <section className="reviews" id="yorumlar" aria-labelledby="yorumlar-title">
+    <section className="reviews theme-light" id="yorumlar" aria-labelledby="yorumlar-title">
       <h2 className="section-title" id="yorumlar-title">{t('rev.title1')} <em>{t('rev.title2')}</em></h2>
       <ul className="reviews__list">
         {reviews.map((r, i) => (
