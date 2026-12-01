@@ -5,6 +5,7 @@ import { imgAttrs, photosOf } from '../components/productPhotos.js'
 import ProductStage from '../components/vitrin/ProductStage.jsx'
 import { CATEGORIES, SHIPPING, WHATSAPP_NUMBER, catalog, formatTL, priced, trText } from '../data/catalog.js'
 import { productInfo } from '../data/productInfo.js'
+import { productMore } from '../data/productMore.js'
 import { useI18n } from '../i18n/I18nContext.jsx'
 import { useDocumentMeta } from '../meta.js'
 import { productHref } from '../router.js'
@@ -67,7 +68,7 @@ function Related({ product }) {
 }
 
 export default function Product({ id, query }) {
-  const { t, pick } = useI18n()
+  const { t, pick, lang } = useI18n()
   const { add, open } = useCart()
   const product = catalog.find((p) => p.id === id)
   const info = productInfo[id] ?? { images: [], facts: [] }
@@ -178,6 +179,18 @@ export default function Product({ id, query }) {
       <div className="pd__description">
         <p className="pd__desc store-lede">{pick(info.desc ?? product.note)}</p>
       </div>
+
+      {productMore[product.id] && (
+        <div className="pd__more">
+          {productMore[product.id].map(([h, body]) => (
+            <section key={h.tr} lang={body[lang] ? undefined : 'en'} dir={body[lang] ? undefined : 'ltr'}>
+              {/* Uzun anlatım tr/en yazıldı; Arapça sayfada İngilizcesi gösterilir. */}
+              <h2>{h[lang] ?? h.en}</h2>
+              <p>{body[lang] ?? body.en}</p>
+            </section>
+          ))}
+        </div>
+      )}
 
       {info.facts.length > 0 && (
         <section className="pd__facts" aria-labelledby="pd-facts">

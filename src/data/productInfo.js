@@ -22,7 +22,7 @@ const POLLEN = { tr: 'Arı ürünlerine alerjisi olanlar tüketmeden önce hekim
 
 export const productInfo = {
   suzme: {
-    images: ['urun/suzme-1', 'urun/suzme-2', 'urun/suzme-3'],
+    images: ['urun/suzme-1', 'urun/suzme-2', 'urun/suzme-3', 'urun/suzme-4', 'urun/suzme-5'],
     feedPhoto: true,
     desc: {
       tr: 'Pervari yaylasının çiçek balı, peteğinden süzülüp cam kavanoza dolduruluyor. Akışkan ve berrak; çaya, yoğurda, kahvaltıya. Zamanla şekerlenmesi doğaldır, ılık suda yeniden akışkanlaşır.',
@@ -32,7 +32,7 @@ export const productInfo = {
     facts: [['origin', PERVARI], ['pack', GLASS], ['keep', KEEP_HONEY]],
   },
   karakovan: {
-    images: ['urun/karakovan-1', 'urun/karakovan-2', 'urun/karakovan-3'],
+    images: ['urun/karakovan-1', 'urun/karakovan-2', 'urun/karakovan-3', 'urun/karakovan-4', 'urun/karakovan-5', 'urun/karakovan-6'],
     feedPhoto: true,
     desc: {
       tr: 'Hazır temel petek kullanılmadan, arının kendi ördüğü mumla oluşan doğal petek. Kalın ve düzensiz kesitli; balıyla birlikte mumu da çiğnenerek yenir. Hasat genellikle yılda bir kez yapılır.',
@@ -42,7 +42,7 @@ export const productInfo = {
     facts: [['origin', PERVARI], ['pack', { tr: 'Kesilip kapalı kutuda', en: 'Cut and packed in a sealed box', ar: 'مقطّع في علبة مغلقة' }], ['keep', KEEP_HONEY]],
   },
   cerceve: {
-    images: ['urun/cerceve-1', 'urun/cerceve-2', 'urun/cerceve-3'],
+    images: ['urun/cerceve-1', 'urun/cerceve-2', 'urun/cerceve-3', 'urun/cerceve-4', 'urun/cerceve-5', 'urun/cerceve-6'],
     feedPhoto: true,
     desc: {
       tr: 'Tenekede petek bal; kesilmiş parça ya da tam olarak. [TEYİT: ağırlık ve petek türü]',
@@ -52,7 +52,7 @@ export const productInfo = {
     facts: [['origin', PERVARI], ['pack', { tr: 'Teneke', en: 'Tin', ar: 'علبة معدنية' }], ['keep', KEEP_HONEY]],
   },
   polen: {
-    images: ['urun/polen-1', 'urun/polen-2', 'urun/polen-3'],
+    images: ['urun/polen-1', 'urun/polen-2', 'urun/polen-3', 'urun/polen-4', 'urun/polen-5', 'urun/polen-6'],
     feedPhoto: true,
     desc: {
       tr: 'Kurutulmuş arı poleni. Yoğurda, kahvaltılık gevreğe ya da bir kaşık balın üstüne serpilir.',
@@ -62,7 +62,7 @@ export const productInfo = {
     facts: [['pack', GLASS], ['keep', { tr: 'Serin ve kuru yerde, ağzı kapalı.', en: 'Cool, dry place, lid closed.', ar: 'في مكان بارد وجاف، مغلقًا.' }], ['allergen', POLLEN]],
   },
   tahin: {
-    images: ['urun/tahin-1', 'urun/tahin-2'],
+    images: ['urun/tahin-1', 'urun/tahin-2', 'urun/tahin-3', 'urun/tahin-4'],
     feedPhoto: true,
     desc: {
       tr: 'Susamdan çekilmiş tahin. Pekmez ya da balla karıştırıp kahvaltıda ekmekle.',
@@ -82,7 +82,7 @@ export const productInfo = {
     facts: [['keep', { tr: 'Oda sıcaklığında, ağzı kapalı.', en: 'Room temperature, lid closed.', ar: 'في درجة حرارة الغرفة، مغلقًا.' }]],
   },
   fistik: {
-    images: ['urun/fistik-1', 'urun/fistik-2'],
+    images: ['urun/fistik-1', 'urun/fistik-2', 'urun/fistik-3', 'urun/fistik-4'],
     feedPhoto: true,
     desc: {
       tr: 'Siirt fıstığı, kabuklu ve kavrulmuş. Çerez olarak ya da dövülüp tatlıya, içeceğe.',
@@ -102,7 +102,7 @@ export const productInfo = {
     facts: [['pack', GLASS], ['keep', KEEP_HONEY]],
   },
   kestane: {
-    images: ['urun/kestane-1', 'urun/kestane-2', 'urun/kestane-3'],
+    images: ['urun/kestane-1', 'urun/kestane-2', 'urun/kestane-3', 'urun/kestane-4'],
     feedPhoto: true,
     desc: {
       tr: 'Kestane balı, bezli cam kavanozda. [TEYİT: bölge, gramaj ve açıklama]',
@@ -112,7 +112,7 @@ export const productInfo = {
     facts: [['pack', GLASS], ['keep', KEEP_HONEY]],
   },
   'ari-sutu': {
-    images: ['urun/ari-sutu-1', 'urun/ari-sutu-2', 'urun/ari-sutu-3'],
+    images: ['urun/ari-sutu-1', 'urun/ari-sutu-2', 'urun/ari-sutu-3', 'urun/ari-sutu-4', 'urun/ari-sutu-5'],
     feedPhoto: true,
     desc: {
       tr: 'Arı sütü, küçük cam kavanozda. Saklama ve kullanım bilgisi için dükkâna sorun. [TEYİT]',
@@ -122,7 +122,7 @@ export const productInfo = {
     facts: [['pack', GLASS], ['allergen', POLLEN]],
   },
   propolis: {
-    images: ['urun/propolis-1', 'urun/propolis-2'],
+    images: ['urun/propolis-1', 'urun/propolis-2', 'urun/propolis-3', 'urun/propolis-4'],
     feedPhoto: true,
     desc: {
       tr: 'Küçük cam kavanozda propolis. İçerik ve kullanım bilgisi için dükkâna sorun. [TEYİT]',
@@ -132,7 +132,7 @@ export const productInfo = {
     facts: [['pack', GLASS], ['allergen', POLLEN]],
   },
   balmumu: {
-    images: ['urun/balmumu-1', 'urun/balmumu-2'],
+    images: ['urun/balmumu-1', 'urun/balmumu-2', 'urun/balmumu-3', 'urun/balmumu-4', 'urun/balmumu-5', 'urun/balmumu-6'],
     feedPhoto: true,
     desc: {
       tr: 'Yuvarlak kalıp balmumu ve petek levhası. [TEYİT: kullanım ve ağırlık bilgisi]',
@@ -142,7 +142,7 @@ export const productInfo = {
     facts: [],
   },
   'dibek-kahvesi': {
-    images: ['urun/dibek-kahvesi-1', 'urun/dibek-kahvesi-2', 'urun/dibek-kahvesi-3'],
+    images: ['urun/dibek-kahvesi-1', 'urun/dibek-kahvesi-2', 'urun/dibek-kahvesi-3', 'urun/dibek-kahvesi-4', 'urun/dibek-kahvesi-5'],
     feedPhoto: true,
     desc: {
       tr: 'Cudi Nuh dibek kahvesi, teneke kutuda. [TEYİT: gramaj]',
@@ -152,7 +152,7 @@ export const productInfo = {
     facts: [],
   },
   'menengic-kahvesi': {
-    images: ['urun/menengic-kahvesi-1', 'urun/menengic-kahvesi-2'],
+    images: ['urun/menengic-kahvesi-1', 'urun/menengic-kahvesi-2', 'urun/menengic-kahvesi-3', 'urun/menengic-kahvesi-4', 'urun/menengic-kahvesi-5', 'urun/menengic-kahvesi-6'],
     feedPhoto: true,
     desc: {
       tr: 'Cudi menengiç kahvesi, paket. [TEYİT: gramaj]',

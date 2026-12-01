@@ -6,6 +6,7 @@ import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import Karakovan from './components/Karakovan.jsx'
 import Products from './components/Products.jsx'
+import { ShopGallery, Showcase, TrustStrip } from './components/Showcase.jsx'
 import Quiz from './components/Quiz.jsx'
 import Shop from './components/Shop.jsx'
 import Reviews from './components/Reviews.jsx'
@@ -39,12 +40,15 @@ function Home() {
   return (
     <>
       <Hero />
+      <TrustStrip />
       <Products />
+      <Showcase />
       <Karakovan />
       <Quiz />
       <Shop />
       <Reviews />
       <Faq />
+      <ShopGallery />
       <Visit />
     </>
   )

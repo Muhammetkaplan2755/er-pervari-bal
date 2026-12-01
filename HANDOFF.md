@@ -238,3 +238,9 @@ Caveman reviewer iki tur çalıştı; bulgular düzeltildi.
 - Fotoğraf eşleştirmesini sahibi onayladı (A=arı sütü, B=kestane, C=süzme çiçek, D=sepet karakovan süzmesi, E=üzüm pekmezi, F=polen, G=karakovan, H+I=petek bal, J=Siirt fıstığı). `scripts/photos/urun-fotolari.py` PICK'te.
 - Görsel: fotoğraf olduğu gibi (kesme/döndürme/efekt yok), kartlar 3:4 (fotoğraflarla aynı oran, kırpılmaz). Fotoğrafı olmayan 8 ürün "Fotoğraf yakında" gösterir (yanıltıcı çizim yok; ProductArt ve kesim betiği silindi).
 - Fotoğraf bekleyenler: Sepet karakovan balı, Kaya balı, Kaya balı süzmesi, Saf çam balı, Kürt kahvesi, Yerli kabuklu ceviz, Bal pekmezi, Ballı dilme. Kestane fotoğraflarının hepsi açılı çekilmiş; dik çekim gelince değiştirilmeli.
+
+## Daha çok içerik ve görsel (2026-12-01)
+- Her ürüne 2–6 gerçek fotoğraf (`scripts/photos/urun-fotolari.py`, photo.js'i kendisi günceller); dükkândan 10 kare → `public/images/galeri/`.
+- Ürün sayfası uzun anlatım: `src/data/productMore.js` (Nedir? / Nasıl tüketilir / Saklama / Şekerlenme / Bilmeniz gerekenler / Sorunuz mu var?). Yalnızca ürün türüne dair genel bilgi; sağlık iddiası yok; dükkâna özgü bilinmeyenler [TEYİT]. tr+en yazıldı, Arapça sayfada İngilizcesi görünür (çeviri bekliyor).
+- Ana sayfa: güven şeridi (adres, WhatsApp sipariş, kargo, ödeme — sitede zaten geçerli bilgiler), kategori vitrinleri (`src/data/showcase.js`), "Dükkândan kareler" galerisi. Bileşen: `src/components/Showcase.jsx`.
+- TEYİT bekleyen: kaya balı, sepet karakovan, çam balı bölgesi; Kürt kahvesi, bal pekmezi, ballı dilme içerikleri; menengiç/dibek paketteki pişirme önerisi.
