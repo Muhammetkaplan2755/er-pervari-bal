@@ -69,7 +69,7 @@ function Article({ guide }) {
         <aside className="guide__cta">
           <p>{t('gd.ctaText')}</p>
           <div className="guide__cta-actions">
-            <a className="btn btn--ink" href="/#siparis">{t('nav.order')}</a>
+            <a className="btn btn--ink" href="/#urunler">{t('nav.order')}</a>
             <a className="btn btn--ghost" href="/#sss">{t('nav.faq')}</a>
           </div>
         </aside>

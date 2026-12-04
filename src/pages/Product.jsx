@@ -111,7 +111,7 @@ export default function Product({ id, query }) {
       <nav className="pd__crumbs" aria-label="Breadcrumb">
         <ol>
           <li><a href="/">{t('pd.home')}</a></li>
-          <li><a href="/#siparis">{t('nav.shop')}</a></li>
+          <li><a href="/#urunler">{t('nav.shop')}</a></li>
           <li aria-current="page">{name}</li>
         </ol>
       </nav>

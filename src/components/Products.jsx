@@ -67,10 +67,26 @@ function LineupCard({ product }) {
   )
 }
 
+// "Tümü" ilk sekme: sipariş listesi kaldırıldı, tüm ürünler burada görünür (Balparmak "Tüm ürünler" gibi).
+const TABS = [{ id: 'tumu', tr: 'Tümü', en: 'All', ar: 'الكل' }, ...CATEGORIES]
+
 export default function Products() {
   const { t, pick } = useI18n()
-  const [tab, setTab] = useState(CATEGORIES[0].id)
+  const [tab, setTab] = useState(TABS[0].id)
   const tabs = useRef([])
+
+  // Menüdeki kategori bağlantıları (/#kat-<id>) ilgili sekmeyi açar.
+  useEffect(() => {
+    const open = () => {
+      const id = window.location.hash.slice(1).replace(/^kat-/, '')
+      if (!window.location.hash.startsWith('#kat-') || !TABS.some((c) => c.id === id)) return
+      setTab(id)
+      document.getElementById('urunler')?.scrollIntoView()
+    }
+    open()
+    window.addEventListener('hashchange', open)
+    return () => window.removeEventListener('hashchange', open)
+  }, [])
 
   // Arrow keys move between tabs (WAI-ARIA tabs pattern, automatic activation).
   const onKey = (e, i) => {
@@ -78,12 +94,12 @@ export default function Products() {
     if (!step) return
     e.preventDefault()
     const rtl = document.documentElement.dir === 'rtl' ? -1 : 1
-    const next = (i + step * rtl + CATEGORIES.length) % CATEGORIES.length
-    setTab(CATEGORIES[next].id)
+    const next = (i + step * rtl + TABS.length) % TABS.length
+    setTab(TABS[next].id)
     tabs.current[next]?.focus()
   }
 
-  const items = catalog.filter((p) => p.category === tab)
+  const items = tab === 'tumu' ? catalog : catalog.filter((p) => p.category === tab)
 
   return (
     <section className="lineup theme-light" id="urunler" aria-labelledby="urunler-title">
@@ -93,7 +109,7 @@ export default function Products() {
       </header>
 
       <div className="lineup__tabs" role="tablist" aria-label={t('ln.tabs')}>
-        {CATEGORIES.map((cat, i) => (
+        {TABS.map((cat, i) => (
           <button
             key={cat.id}
             ref={(el) => { tabs.current[i] = el }}
@@ -116,9 +132,6 @@ export default function Products() {
         <ul className="lineup__row" key={tab}>
           {items.map((product) => <LineupCard key={product.id} product={product} />)}
         </ul>
-        <p className="lineup__to-shop">
-          <a className="store-link" href="#siparis">{t('nav.order')}</a>
-        </p>
       </div>
     </section>
   )

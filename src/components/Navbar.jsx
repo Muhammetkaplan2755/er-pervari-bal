@@ -8,14 +8,13 @@ import './Navbar.css'
 
 const links = [
   { key: 'nav.karakovan', href: '/#karakovan' },
-  { key: 'nav.shop', href: '/#siparis' },
   { key: 'nav.recipes', href: pageHref('tarifler') },
   { key: 'nav.journal', href: pageHref('gunluk') },
   { key: 'nav.faq', href: '/#sss' },
   { key: 'nav.visit', href: '/#dukkan' },
 ]
 
-// Kategori şeridi: sipariş listesindeki ürün gruplarına gider (Shop.jsx: #kat-<id>).
+// Kategori şeridi: ürünler bölümünde ilgili sekmeyi açar (Products.jsx: #kat-<id>).
 const catHref = (id) => `/#kat-${id}`
 
 function LangSwitch({ className = '' }) {
@@ -94,7 +93,7 @@ export default function Navbar() {
 
           <div className="nav__actions">
             <LangSwitch className="nav__lang" />
-            <a className="btn btn--ink nav__cta" href="/#siparis">{t('nav.order')}</a>
+            <a className="btn btn--ink nav__cta" href="/#urunler">{t('nav.order')}</a>
             <button
               className="nav__cart"
               type="button"
@@ -139,7 +138,7 @@ export default function Navbar() {
               ))}
             </ul>
             <LangSwitch className="nav__sheet-lang" />
-            <a className="btn btn--ink nav__sheet-cta" href="/#siparis" onClick={() => setOpen(false)}>
+            <a className="btn btn--ink nav__sheet-cta" href="/#urunler" onClick={() => setOpen(false)}>
               {t('nav.order')}
             </a>
           </div>

@@ -26,3 +26,18 @@
   color: white;
   font-size: var(--text-lead);
 }
+
+/* Ek video alanları */
+.video-wall__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  max-width: 1320px;
+  margin: clamp(24px, 3vw, 40px) auto 0;
+  padding: 0;
+  list-style: none;
+}
+.video-wall .nature-video__frame { max-width: none; margin: 0; border-radius: 16px; }
+.video-wall .nature-video__frame span { font-size: var(--text-body); }
+.video-wall h3 { margin-top: 12px; font-family: var(--font-display); font-size: var(--text-lead); font-weight: 400; text-align: center; }
+@media (max-width: 899px) { .video-wall__grid { grid-template-columns: 1fr; } }

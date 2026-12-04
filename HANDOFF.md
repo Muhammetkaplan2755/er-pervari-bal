@@ -256,3 +256,9 @@ Caveman reviewer iki tur çalıştı; bulgular düzeltildi.
 - "Bal pekmezi" ve "üzüm pekmezi" klasörde aynı fotoğraf (bayt bayt aynı) — sahibinden ayrı fotoğraf iste.
 - Sahibi ürün sayfasında "hangi hastalıklara iyi geldiği" yazılmasını istedi: yazılmadı. Gıdada hastalık önleme/tedavi iddiası Türk Gıda Kodeksi Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği ile yasak; Reklam Kurulu cezası riski. Yerine "Nedir? / Özellik / Nasıl tüketilir / Saklama" bölümleri (`productMore.js`).
 - Codex görev D: kartta "Sepete ekle" (boyut seçici), `NatureVideo` bölümü ("Doğada bu şekilde yetiştiriyoruz"), `src/data/site.js` → `NATURE_VIDEO` (null iken "video çok yakında" görseli).
+
+## Sipariş listesi kalktı, video alanları, Balparmak tarzı kartlar (2026-12-04)
+- Ana sayfadaki "Kargoyla sipariş" listesi (Shop.jsx) kaldırıldı; tüm "/#siparis" bağlantıları "/#urunler"e. Ürünler bölümünde ilk sekme "Tümü"; menüdeki "/#kat-<id>" ilgili sekmeyi açar (Products.jsx, hashchange). Shop.css kaldı (CartDialog kullanıyor).
+- Yerine `VideoWall` (NatureVideo.jsx): 3 video alanı, `src/data/site.js` → `VIDEOS` (src null iken "Video çok yakında").
+- Görseller yeniden: `scripts/photos/studio.py` sahne = krem fon + yandan ışık + kürsü; biçimler cut / circle / tile (MAP içinde ürün başına). Renk kayması için autocontrast preserve_tone.
+- Kartlar Balparmak'tan esinle: beyaz bölüm, çerçevesiz kart, 16 px yuvarlak görsel, ortalı ad + 2 satır not + fiyat + tam genişlik düğme.

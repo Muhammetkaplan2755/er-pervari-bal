@@ -25,7 +25,7 @@ export function Showcase() {
                 <li key={p.id}><a href={productHref(p.id)}>{pick(p.name)}</a></li>
               ))}
             </ul>
-            <a className="store-link" href={`#kat-${s.cat}`}>{pick({ tr: 'Sipariş listesine git', en: 'Go to the order list', ar: 'إلى قائمة الطلب' })}</a>
+            <a className="store-link" href={`/#kat-${s.cat}`}>{pick({ tr: 'Ürünleri gör', en: 'See the products', ar: 'عرض المنتجات' })}</a>
           </div>
         </article>
       ))}

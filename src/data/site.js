@@ -12,3 +12,11 @@ export const HERO_VIDEO = { desktop: '/film/giris/giris-1920.mp4', mobile: '/fil
 
 // Çekim hazır olduğunda: { src: '/film/doga/doga-1920.mp4', mobile: '/film/doga/doga-720.mp4', poster: '/film/doga/poster.webp' }
 export const NATURE_VIDEO = null
+
+/* Ana sayfadaki ek video alanları (eski sipariş listesinin yeri). Video gelince src/poster doldurulur;
+   boşken dükkân fotoğrafı üstünde "Video çok yakında" görünür. Başlıkları sahibi değiştirebilir. */
+export const VIDEOS = [
+  { title: { tr: 'Kovanlarımızdan', en: 'From our hives', ar: 'من خلايانا' }, placeholder: 'galeri/dukkan-4', src: null, poster: null },
+  { title: { tr: 'Petekten kavanoza', en: 'From comb to jar', ar: 'من الشمع إلى البرطمان' }, placeholder: 'galeri/dukkan-6', src: null, poster: null },
+  { title: { tr: 'Dükkânımızdan', en: 'From our shop', ar: 'من متجرنا' }, placeholder: 'galeri/dukkan-1', src: null, poster: null },
+]

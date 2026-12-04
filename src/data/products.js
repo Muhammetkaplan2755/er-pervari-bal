@@ -1,4 +1,4 @@
-/* OTOMATİK ÜRETİLDİ — scripts/sync-products.mjs, 2026-12-04T05:30:41.986Z.
+/* OTOMATİK ÜRETİLDİ — scripts/sync-products.mjs, 2026-12-04T06:13:43.555Z.
    Ürünleri yönetici panelinden değiştirin; bu dosya her build'de yeniden yazılır. */
 export const products = [
   {
@@ -536,9 +536,9 @@ export const products = [
       {
         "id": "tek",
         "label": {
-          "ar": "كيس",
-          "en": "Pack",
-          "tr": "Paket"
+          "ar": "علبة",
+          "en": "Tin",
+          "tr": "Kutu"
         },
         "price": null
       }

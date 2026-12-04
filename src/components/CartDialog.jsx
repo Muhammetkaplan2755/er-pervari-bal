@@ -204,7 +204,7 @@ export default function CartDialog() {
           <div className="cart__body">
             <div className="cart__empty">
               <p>{t('cart.empty')}</p>
-              <a className="btn btn--ghost" href="/#siparis" onClick={cart.close}>{t('cart.toList')}</a>
+              <a className="btn btn--ghost" href="/#urunler" onClick={cart.close}>{t('cart.toList')}</a>
             </div>
           </div>
         ) : (
