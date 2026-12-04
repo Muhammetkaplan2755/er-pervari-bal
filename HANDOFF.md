@@ -267,3 +267,7 @@ Caveman reviewer iki tur çalıştı; bulgular düzeltildi.
 - Sahibin fiyatları veritabanında (28 ürünün hepsi fiyatlı). Boyutlar küçük gramajdan büyüğe; boyut kimlikleri `500g`, `1kg`, `1400g`, `20ml`. Eski sepetlerdeki eski boyut kimlikleri sepet açılınca düşer (CartContext eşleşmeyeni almaz).
 - studio.py `jar` biçimi: kavanoz maskesi satır satır doldurulur ve gövde genişliğine kırpılır (cam saydamlığı, parmak, tabure yansıması gider). Süzme çiçek, süzme sepet karakovan, sıvı menengiç, üzüm/bal pekmezi, arı ürünleri karışımı bu biçimde; çember bal `tile`. Arı ürünleri karışımında kalan parmak ucu `HAND_FIX` ile LaMa'yla silinir.
 - tests/catalog-live: "fiyatsız ürün satılamaz" testi artık katalogdaki veriye bağlı değil (geçici sahte ürün ekler).
+
+## 8 kavanoz görseli Codex astra ile baştan (2026-12-04)
+- pekmez, bal-pekmezi, sivi-menengic, kestane, cam-bali, ari-urunleri-karisimi, suzme-yayla, sepet-karakovan-suzme: `scripts/photos/studio_fix.py` (studio.py'deki sahneyi kullanır; maske kontur/taban eğrisiyle temizlenir, bez kapak korunur). studio.py yeniden çalıştırılırsa bu 8'i ezer → ardından studio_fix.py çalıştırılmalı.
+- Arı ürünleri karışımında parmağın örttüğü dar sol kenar, kavanozun kendi sağ kenarından örneklenerek tamamlandı (küçük rötuş).
