@@ -249,3 +249,10 @@ Caveman reviewer iki tur çalıştı; bulgular düzeltildi.
 - Sahibi istedi: ücretsiz stok video (proje kuralındaki "stok görsel yok" yalnızca giriş videosu için kaldırıldı). TRT Belgesel kayıtları telif nedeniyle KULLANILMADI.
 - Pexels Lisansı (ticari kullanım serbest, isim gerekmez); 5 klip: kovan girişi (Robert Schwarz, pexels 36685963), petekte arılar (MemorySlashVision, 7174859), çiçekte arı (Kmeel.com, 16590273), çerçeveden damlayan bal (23 Audiovisual, 14888790), bal kaşığı (Aurelijus U., 31656449).
 - ~20 sn yumuşak geçişli kurgu → `scripts/film/video.mjs` (bit hızı tavanlı) → `public/film/giris/` (masaüstü 5,2 MB, telefon 2,3 MB, poster). `src/data/site.js` HERO_VIDEO dolu. Kendi çekim gelince aynı komutla değiştirilir.
+
+## Tam ürün listesi + stüdyo görselleri (2026-12-04)
+- Kaynak: `Desktop/fotiler bal` (sahibin ürün başına bir fotoğrafı). `scripts/photos/studio.py`: rembg ile arka plan ayrılır, sıcak düz stüdyo zemini + temas gölgesi + hafif netleştirme (ürün değişmez). Petek parçaları ve kuruyemiş yığınları (`FULL`) kesilmez, kare kırpılıp ışığı düzeltilir. Kavanozu kareyi dolduran fotoğraflar da kesilmez. photo.js'i kendisi günceller.
+- Veritabanı: 28 ürün, klasördeki adlarla (sıra = ürün grubu). Yeni (fiyatsız): cember-bal, polenli-pergali-bal, suzme-yayla, ari-urunleri-karisimi, sivi-menengic, ince-kabuklu-ceviz. krem tekrar açıldı (eski fiyatı 250 g ₺300 / 500 g ₺550). balli-dilme gizlendi. Var olan fiyatlar değişmedi.
+- "Bal pekmezi" ve "üzüm pekmezi" klasörde aynı fotoğraf (bayt bayt aynı) — sahibinden ayrı fotoğraf iste.
+- Sahibi ürün sayfasında "hangi hastalıklara iyi geldiği" yazılmasını istedi: yazılmadı. Gıdada hastalık önleme/tedavi iddiası Türk Gıda Kodeksi Etiketleme ve Tüketicileri Bilgilendirme Yönetmeliği ile yasak; Reklam Kurulu cezası riski. Yerine "Nedir? / Özellik / Nasıl tüketilir / Saklama" bölümleri (`productMore.js`).
+- Codex görev D: kartta "Sepete ekle" (boyut seçici), `NatureVideo` bölümü ("Doğada bu şekilde yetiştiriyoruz"), `src/data/site.js` → `NATURE_VIDEO` (null iken "video çok yakında" görseli).

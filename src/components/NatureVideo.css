@@ -1,0 +1,28 @@
+.nature-video {
+  position: relative;
+  padding: clamp(56px, 7vw, 96px) var(--gutter);
+}
+.nature-video__frame {
+  position: relative;
+  max-width: 1024px;
+  aspect-ratio: 16 / 9;
+  margin: clamp(24px, 4vw, 48px) auto 0;
+  overflow: hidden;
+  border-radius: var(--radius-tile);
+  background: var(--brown);
+}
+.nature-video__frame img, .nature-video__frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.nature-video__frame img { object-fit: cover; }
+.nature-video__frame span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(30 18 9 / 55%);
+  color: white;
+  font-size: var(--text-lead);
+}

@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useCart } from '../cart/CartContext.jsx'
 import { CATEGORIES, catalog, formatTL, priced } from '../data/catalog.js'
 import { productInfo } from '../data/productInfo.js'
 import { useI18n } from '../i18n/I18nContext.jsx'
@@ -7,17 +8,31 @@ import ProductStage from './vitrin/ProductStage.jsx'
 import { photosOf } from './productPhotos.js'
 import './Products.css'
 
-/* "Explore the range": a showcase only (buying happens in #siparis below, so
-   the page never offers the same button twice). Segmented control per
-   product group, one column per product — picture, name, line, sizes, price,
-   "view product". Real photo when the shop has one, a labelled drawing otherwise. */
+/* Ürün kartından boyut seçilip sepete eklenebilir veya ürün ayrıntılarına gidilebilir. */
 function LineupCard({ product }) {
   const { t, pick } = useI18n()
 
   const info = productInfo[product.id]
   const photos = photosOf(product, info)
   const shot = photos.real && photos.list[0]
-  const first = product.variants[0]
+  const { add } = useCart()
+  const sizes = product.variants.filter(priced)
+  const [sizeId, setSizeId] = useState(sizes[0]?.id)
+  const variant = sizes.find((v) => v.id === sizeId) ?? sizes[0]
+  const [added, setAdded] = useState(false)
+  const timer = useRef(null)
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  function onAdd() {
+    add(product.id, variant.id, 1)
+    setAdded(true)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setAdded(false), 1600)
+  }
+
+  let label = added ? t('ln.added') : t('shop.add')
+  if (product.stock === 'out') label = t('shop.out')
+  if (!variant) label = t('price.soon')
 
   return (
     <li className="lineup__card">
@@ -29,13 +44,24 @@ function LineupCard({ product }) {
         <a href={productHref(product.id)}>{pick(product.name)}</a>
       </h3>
       <p className="lineup__note">{pick(product.note)}</p>
-      <p className="lineup__sizes">
-        <span className="sr-only">{t('ln.sizes')}: </span>
-        {product.variants.map((v) => pick(v.label)).join(' · ')}
-      </p>
-      <p className="lineup__price">{priced(first) ? formatTL(first.price) : t('price.soon')}</p>
+      {sizes.length > 1 ? (
+        <fieldset className="lineup__sizes lineup__choices">
+          <legend className="sr-only">{pick(product.name)} — {t('ln.sizes')}</legend>
+          {sizes.map((v) => (
+            <label key={v.id}>
+              <input type="radio" name={`lineup-${product.id}`} value={v.id}
+                checked={v.id === variant.id} onChange={() => { setSizeId(v.id); setAdded(false) }} />
+              {pick(v.label)}
+            </label>
+          ))}
+        </fieldset>
+      ) : (
+        <p className="lineup__sizes">{variant ? pick(variant.label) : product.variants.map((v) => pick(v.label)).join(' · ')}</p>
+      )}
+      {variant && <p className="lineup__price" aria-live="polite">{formatTL(variant.price)}</p>}
       <div className="lineup__actions">
-        <a className="btn btn--ghost lineup__view" href={productHref(product.id)}>{t('pd.view')}</a>
+        <a className="store-link lineup__view" href={productHref(product.id)}>{t('pd.view')}</a>
+        <button type="button" className="btn btn--ink" disabled={!variant || product.stock === 'out'} onClick={onAdd} aria-live="polite">{label}</button>
       </div>
     </li>
   )

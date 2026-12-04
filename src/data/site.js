@@ -9,3 +9,6 @@ export const BRAND = 'Er Pervari Bal'
    Örnek: { desktop: '/film/giris/giris-1920.mp4', mobile: '/film/giris/giris-720.mp4', poster: '/film/giris/poster.webp' } */
 // Pexels Lisansı (ticari kullanım serbest, isim gerekmez): kovan girişi Robert Schwarz, petek MemorySlashVision, çiçek Kmeel.com, çerçeve 23 Audiovisual, bal kaşığı Aurelijus U. — pexels.com
 export const HERO_VIDEO = { desktop: '/film/giris/giris-1920.mp4', mobile: '/film/giris/giris-720.mp4', poster: '/film/giris/poster.webp' }
+
+// Çekim hazır olduğunda: { src: '/film/doga/doga-1920.mp4', mobile: '/film/doga/doga-720.mp4', poster: '/film/doga/poster.webp' }
+export const NATURE_VIDEO = null

@@ -53,7 +53,7 @@ const NUT_KEEP = [H.keep, {
 
 export const productMore = {
   cerceve: [
-    [H.what, { tr: 'Petek bal, arının ördüğü petek gözlerinde, kapağı mumla kapatılmış hâliyle satılan baldır. Tenekede, kesilmiş parça ya da bütün olarak alınabilir. [TEYİT: ağırlık seçenekleri]', en: 'Comb honey is honey sold inside the wax cells the bees built and capped. Available in a tin, as cut pieces or whole. [TEYİT]' }],
+    [H.what, { tr: 'Petek bal, arının ördüğü petek gözlerinde, kapağı mumla kapatılmış hâliyle satılan baldır. Kesilmiş parça hâlinde, kapalı kapta. [TEYİT: ağırlık seçenekleri]', en: 'Comb honey is honey sold inside the wax cells the bees built and capped. Cut pieces in a sealed tray. [TEYİT]' }],
     COMB_EAT, COMB_KEEP, BABY, ASK,
   ],
   karakovan: [
@@ -140,8 +140,37 @@ export const productMore = {
     [H.what, { tr: 'Bal pekmezi hakkında içerik ve kullanım bilgisi için bize sorun. [TEYİT]', en: 'Ask us about the contents and use of bal pekmezi. [TEYİT]' }],
     ASK,
   ],
-  'balli-dilme': [
-    [H.what, { tr: 'Ballı dilme hakkında içerik ve satış şekli için bize sorun. [TEYİT]', en: 'Ask us about the contents and how ballı dilme is sold. [TEYİT]' }],
+  'cember-bal': [
+    [H.what, { tr: 'Çember bal, arının yuvarlak bir çemberin içine ördüğü bütün petektir; kesilmeden, petek gözleri kapalı hâliyle satılır. Sofrada bütün olarak sunulup dilimlenebilir.', en: 'Round comb honey is a whole comb the bees build inside a round frame, sold uncut with its cells still capped. Serve it whole and slice at the table.' }],
+    COMB_EAT, COMB_KEEP, BABY, ASK,
+  ],
+  'polenli-pergali-bal': [
+    [H.what, { tr: 'Perga (arı ekmeği), arıların poleni petek gözlerine doldurup bal ve kendi salgılarıyla sıkıştırarak sakladığı besindir. Bu petekte bal gözlerinin yanında renkli polen ve perga gözleri de vardır; tadı balın tatlılığına ekşimsi, hafif buruk bir not ekler.', en: 'Perga (bee bread) is pollen the bees pack into the cells and preserve with honey and their own secretions. This comb holds coloured pollen and perga cells next to the honey; they add a sour, slightly tangy note to the sweetness.' }],
+    COMB_EAT, COMB_KEEP, BABY, ASK,
+  ],
+  'suzme-yayla': [
+    [H.what, { tr: 'Yayla balı, yüksek rakımlı yaylalardaki çiçeklerden toplanan baldır; tadı ve rengi o yılın çiçeklerine göre değişir. Peteğinden süzülmüş, bezli cam kavanozda. [TEYİT: yöre]', en: 'Highland honey comes from flowers in high mountain pastures; its taste and colour change with each year\'s flowers. Strained from the comb, in a cloth-topped glass jar. [TEYİT]' }],
+    HONEY_USE, HONEY_KEEP, HONEY_CRYSTAL, BABY, ASK,
+  ],
+  krem: [
+    [H.what, { tr: 'Krem bal, balın kontrollü şekilde ince kristallerle şekerlendirilmesiyle elde edilir. Kristaller ince ve düzenli olduğu için ağızda kumlu değil ipeksi hissedilir; kaşıkla kesilir, ekmeğe sürülünce damlamaz.', en: 'Creamed honey is honey crystallised under control into very fine crystals, so it feels silky rather than grainy. You cut it with a spoon and it spreads on bread without dripping.' }],
+    [H.keep, { tr: 'Oda sıcaklığında, ağzı kapalı. Sıcakta yumuşar; serin yerde kıvamını korur.', en: 'Room temperature, lid closed. It softens in heat and keeps its texture in a cool place.' }],
+    BABY, ASK,
+  ],
+  'ari-urunleri-karisimi': [
+    [H.what, { tr: 'Arı ürünlerinin bir arada olduğu karışım. İçeriği ve oranları için bize sorun. [TEYİT: içerik]', en: 'A blend of bee products. Ask us about the exact contents. [TEYİT]' }],
+    [H.use, { tr: 'Kahvaltıda bir kaşık, yoğurdun ya da ekmeğin üstünde.', en: 'A spoonful at breakfast, over yoghurt or bread.' }],
+    BABY, ASK,
+  ],
+  'sivi-menengic': [
+    [H.what, { tr: 'Sıvı menengiç kahvesi, menengiç tanelerinin macun kıvamına getirilmiş hâlidir; pişirmeden, sıcak süte ya da suya karıştırılarak hazırlanır. [TEYİT: içerik]', en: 'Menengiç coffee paste: ground terebinth seeds made into a paste, stirred into hot milk or water without brewing. [TEYİT]' }],
+    [H.cook, { tr: 'Bir fincan sıcak süte ya da suya 1–2 tatlı kaşığı ekleyip iyice karıştırın; isteğe göre şeker ekleyin. [TEYİT: önerilen oran]', en: 'Stir 1–2 teaspoons into a cup of hot milk or water; sweeten to taste. [TEYİT]' }],
+    COFFEE_KEEP, ASK,
+  ],
+  'ince-kabuklu-ceviz': [
+    [H.what, { tr: 'İnce kabuklu ceviz; kabuğu ince olduğu için elle ya da hafif bir darbeyle kolayca kırılır, içi bütün çıkar. [TEYİT: yöre]', en: 'Thin-shelled walnuts crack easily by hand or with a light tap, and the kernels come out whole. [TEYİT]' }],
+    NUT_KEEP,
+    [H.note, { tr: 'Sert kabuklu meyve (ceviz) içerir.', en: 'Contains tree nuts (walnut).' }],
     ASK,
   ],
   tahin: [

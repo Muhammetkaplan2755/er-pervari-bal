@@ -18,7 +18,7 @@ export const showcase = [
     img: 'urun/polen-1',
     title: { tr: 'Arı ürünleri', en: 'Bee products', ar: 'منتجات النحل' },
     body: {
-      tr: 'Kovanın baldan başka verdikleri: kurutulmuş polen, arı sütü, propolis ve bal mumu. Her birinin nasıl saklanacağını ve tüketileceğini ürün sayfasında anlattık; sorunuz olursa WhatsApp’tan yazın.',
+      tr: 'Kovanın baldan başka verdikleri: kurutulmuş polen, arı sütü, propolis, bal mumu ve arı ürünleri karışımı. Her birinin nasıl saklanacağını ve tüketileceğini ürün sayfasında anlattık; sorunuz olursa WhatsApp’tan yazın.',
       en: 'What the hive gives besides honey: dried pollen, royal jelly, propolis and beeswax. Each product page explains how to store and use it; message us on WhatsApp with any question.',
       ar: 'ما تعطيه الخلية غير العسل: حبوب اللقاح المجففة وغذاء ملكات النحل والبروبوليس وشمع العسل. شرحنا طريقة الحفظ والاستخدام في صفحة كل منتج.',
     },
@@ -28,7 +28,7 @@ export const showcase = [
     img: 'urun/menengic-kahvesi-1',
     title: { tr: 'Menengiç, dibek ve Kürt kahvesi', en: 'Menengiç, dibek and Kurdish coffee', ar: 'قهوة المننجج والدبك والقهوة الكردية' },
     body: {
-      tr: 'Güneydoğu’nun geleneksel kahveleri: yabani fıstıktan yapılan menengiç, taş dibekte dövülen dibek kahvesi ve Kürt kahvesi. Cezvede, sütle ya da suyla pişirilir.',
+      tr: 'Güneydoğu’nun geleneksel kahveleri: taze çekilmiş iri menengiç ve sıvı menengiç, taş dibekte dövülen dibek kahvesi ve Kürt kahvesi. Cezvede, sütle ya da suyla.',
       en: 'Traditional coffees of the southeast: menengiç made from wild pistachio, dibek coffee pounded in a stone mortar, and Kurdish coffee. Brewed in a cezve with milk or water.',
       ar: 'قهوات الجنوب الشرقي التقليدية: المننجج من الفستق البري، وقهوة الدبك المدقوقة في الهاون الحجري، والقهوة الكردية.',
     },
@@ -38,8 +38,8 @@ export const showcase = [
     img: 'urun/fistik-1',
     title: { tr: 'Kahvaltılıklar ve kuruyemiş', en: 'Breakfast and nuts', ar: 'الفطور والمكسرات' },
     body: {
-      tr: 'Balın yanına yakışanlar: Siirt fıstığı, yerli kabuklu ceviz, üzüm pekmezi, bal pekmezi, tahin ve ballı dilme. Tahini pekmezle karıştırıp ekmeğe sürmek bu tezgâhın klasiği.',
-      en: 'What goes well with honey: Siirt pistachios, local walnuts, grape molasses, bal pekmezi, tahini and ballı dilme. Tahini stirred into molasses on bread is a classic here.',
+      tr: 'Balın yanına yakışanlar: ana çatlak Siirt fıstığı, yerli ve ince kabuklu ceviz, üzüm pekmezi, bal pekmezi ve yerli tahin. Tahini pekmezle karıştırıp ekmeğe sürmek bu tezgâhın klasiği.',
+      en: 'What goes well with honey: naturally split Siirt pistachios, local and thin-shelled walnuts, grape molasses, bal pekmezi and local tahini. Tahini stirred into molasses on bread is a classic here.',
       ar: 'ما يليق بجانب العسل: فستق سيرت، الجوز المحلي، دبس العنب، الطحينة وغيرها.',
     },
   },

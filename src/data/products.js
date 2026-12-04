@@ -1,4 +1,4 @@
-/* OTOMATİK ÜRETİLDİ — scripts/sync-products.mjs, 2026-12-01T06:44:15.319Z.
+/* OTOMATİK ÜRETİLDİ — scripts/sync-products.mjs, 2026-12-04T05:30:41.986Z.
    Ürünleri yönetici panelinden değiştirin; bu dosya her build'de yeniden yazılır. */
 export const products = [
   {
@@ -11,9 +11,9 @@ export const products = [
       "tr": "Petek bal"
     },
     "note": {
-      "ar": "شمع في علبة معدنية؛ مقطّع أو كامل.",
-      "en": "Comb in a tin; cut or whole.",
-      "tr": "Tenekede petek; kesilmiş ya da tam."
+      "ar": "شمع مقطّع في علبة مغلقة.",
+      "en": "Cut comb in a sealed tray.",
+      "tr": "Kesilmiş petek, kapalı kapta."
     },
     "variants": [
       {
@@ -43,9 +43,9 @@ export const products = [
       "tr": "Karakovan balı"
     },
     "note": {
-      "ar": "شمع طبيعي بلا أساس جاهز، يُقطع ويُعبّأ.",
-      "en": "Natural comb built without foundation. Cut and boxed.",
-      "tr": "Hazır temelsiz, doğal petek. Kesilip kutulanır."
+      "ar": "شمع كاراكوفان طبيعي يُباع مقطّعًا.",
+      "en": "Natural karakovan comb, sold by the cut.",
+      "tr": "Doğal karakovan peteği, kesilerek satılır."
     },
     "variants": [
       {
@@ -70,7 +70,11 @@ export const products = [
       "en": "Basket karakovan honey",
       "tr": "Sepet karakovan balı"
     },
-    "note": {},
+    "note": {
+      "ar": "شمع كاراكوفان السلة.",
+      "en": "Basket karakovan comb.",
+      "tr": "Sepet karakovan peteği."
+    },
     "variants": [
       {
         "id": "tek",
@@ -93,7 +97,65 @@ export const products = [
       "en": "Rock honey",
       "tr": "Kaya balı"
     },
-    "note": {},
+    "note": {
+      "ar": "عسل الصخور بالشمع.",
+      "en": "Rock honey in the comb.",
+      "tr": "Petekli kaya balı."
+    },
+    "variants": [
+      {
+        "id": "tek",
+        "label": {
+          "ar": "قطعة",
+          "en": "Piece",
+          "tr": "Adet"
+        },
+        "price": null
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "cember-bal",
+    "category": "bal",
+    "stock": "in",
+    "name": {
+      "ar": "عسل الشمع الدائري",
+      "en": "Round comb honey",
+      "tr": "Çember bal"
+    },
+    "note": {
+      "ar": "قرص شمع كامل في إطار دائري.",
+      "en": "A whole comb in a round frame.",
+      "tr": "Çember içinde bütün petek."
+    },
+    "variants": [
+      {
+        "id": "tek",
+        "label": {
+          "ar": "قطعة",
+          "en": "Piece",
+          "tr": "Adet"
+        },
+        "price": null
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "polenli-pergali-bal",
+    "category": "bal",
+    "stock": "in",
+    "name": {
+      "ar": "عسل بالشمع مع حبوب اللقاح وخبز النحل",
+      "en": "Comb honey with pollen and bee bread",
+      "tr": "Polenli pergalı bal"
+    },
+    "note": {
+      "ar": "عسل بالشمع يحتوي على حبوب اللقاح وخبز النحل.",
+      "en": "Comb honey with pollen and bee bread in the cells.",
+      "tr": "Polen ve perga içeren petek bal."
+    },
     "variants": [
       {
         "id": "tek",
@@ -114,12 +176,12 @@ export const products = [
     "name": {
       "ar": "عسل أزهار مصفّى",
       "en": "Strained blossom honey",
-      "tr": "Süzme çiçek bal"
+      "tr": "Süzme çiçek balı"
     },
     "note": {
-      "ar": "عسل أزهار مرتفعات بيرواري في برطمان زجاجي.",
-      "en": "Pervari highland blossom honey, in a glass jar.",
-      "tr": "Pervari yayla çiçek balı, cam kavanozda."
+      "ar": "في برطمان زجاجي يحمل اسم إر بيرواري.",
+      "en": "In an Er Pervari labelled glass jar.",
+      "tr": "Er Pervari etiketli cam kavanozda."
     },
     "variants": [
       {
@@ -136,15 +198,46 @@ export const products = [
     "images": []
   },
   {
+    "id": "suzme-yayla",
+    "category": "bal",
+    "stock": "in",
+    "name": {
+      "ar": "عسل المرتفعات المصفّى",
+      "en": "Strained highland honey",
+      "tr": "Süzme yayla balı"
+    },
+    "note": {
+      "ar": "في برطمان زجاجي مغطّى بالقماش.",
+      "en": "In a cloth-topped glass jar.",
+      "tr": "Bezli cam kavanozda."
+    },
+    "variants": [
+      {
+        "id": "tek",
+        "label": {
+          "ar": "برطمان",
+          "en": "Jar",
+          "tr": "Kavanoz"
+        },
+        "price": null
+      }
+    ],
+    "images": []
+  },
+  {
     "id": "sepet-karakovan-suzme",
     "category": "bal",
     "stock": "in",
     "name": {
       "ar": "عسل كاراكوفان السلة المصفّى",
       "en": "Strained basket karakovan honey",
-      "tr": "Sepet karakovan süzmesi"
+      "tr": "Süzme sepet karakovan balı"
     },
-    "note": {},
+    "note": {
+      "ar": "في برطمان زجاجي.",
+      "en": "In a glass jar.",
+      "tr": "Cam kavanozda."
+    },
     "variants": [
       {
         "id": "tek",
@@ -165,9 +258,13 @@ export const products = [
     "name": {
       "ar": "عسل الصخور المصفّى",
       "en": "Strained rock honey",
-      "tr": "Kaya balı süzmesi"
+      "tr": "Süzme kaya balı"
     },
-    "note": {},
+    "note": {
+      "ar": "في برطمان زجاجي.",
+      "en": "In a glass jar.",
+      "tr": "Cam kavanozda."
+    },
     "variants": [
       {
         "id": "tek",
@@ -186,11 +283,15 @@ export const products = [
     "category": "bal",
     "stock": "in",
     "name": {
-      "ar": "عسل الكستناء الخالص",
-      "en": "Pure chestnut honey",
-      "tr": "Saf kestane balı"
+      "ar": "عسل الكستناء الخالص المصفّى",
+      "en": "Strained pure chestnut honey",
+      "tr": "Süzme saf kestane balı"
     },
-    "note": {},
+    "note": {
+      "ar": "في برطمان زجاجي مغطّى بالقماش.",
+      "en": "In a cloth-topped glass jar.",
+      "tr": "Bezli cam kavanozda."
+    },
     "variants": [
       {
         "id": "tek",
@@ -209,11 +310,15 @@ export const products = [
     "category": "bal",
     "stock": "in",
     "name": {
-      "ar": "عسل الصنوبر الخالص",
-      "en": "Pure pine honey",
-      "tr": "Saf çam balı"
+      "ar": "عسل الصنوبر الخالص المصفّى",
+      "en": "Strained pure pine honey",
+      "tr": "Süzme saf çam balı"
     },
-    "note": {},
+    "note": {
+      "ar": "في برطمان زجاجي مغطّى بالقماش.",
+      "en": "In a cloth-topped glass jar.",
+      "tr": "Bezli cam kavanozda."
+    },
     "variants": [
       {
         "id": "tek",
@@ -228,6 +333,34 @@ export const products = [
     "images": []
   },
   {
+    "id": "krem",
+    "category": "bal",
+    "stock": "in",
+    "name": {
+      "ar": "عسل كريمي",
+      "en": "Creamed honey",
+      "tr": "Krem bal"
+    },
+    "note": {
+      "ar": "في برطمان زجاجي، بقوام يُقطع بالملعقة.",
+      "en": "In a glass jar, thick enough to cut with a spoon.",
+      "tr": "Cam kavanozda, kaşıkla kesilen kıvamda."
+    },
+    "variants": [
+      {
+        "id": "250g",
+        "label": "250 g",
+        "price": 300
+      },
+      {
+        "id": "500g",
+        "label": "500 g",
+        "price": 550
+      }
+    ],
+    "images": []
+  },
+  {
     "id": "ari-sutu",
     "category": "ari",
     "stock": "in",
@@ -236,7 +369,38 @@ export const products = [
       "en": "Royal jelly",
       "tr": "Arı sütü"
     },
-    "note": {},
+    "note": {
+      "ar": "في برطمان زجاجي صغير.",
+      "en": "In a small glass jar.",
+      "tr": "Küçük cam kavanozda."
+    },
+    "variants": [
+      {
+        "id": "tek",
+        "label": {
+          "ar": "برطمان",
+          "en": "Jar",
+          "tr": "Kavanoz"
+        },
+        "price": null
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "ari-urunleri-karisimi",
+    "category": "ari",
+    "stock": "in",
+    "name": {
+      "ar": "خليط منتجات النحل",
+      "en": "Bee products blend",
+      "tr": "Arı ürünleri karışımı"
+    },
+    "note": {
+      "ar": "خليط في برطمان زجاجي.",
+      "en": "A blend in a glass jar.",
+      "tr": "Cam kavanozda karışım."
+    },
     "variants": [
       {
         "id": "tek",
@@ -287,9 +451,9 @@ export const products = [
       "tr": "Polen"
     },
     "note": {
-      "ar": "حبوب لقاح مجففة.",
-      "en": "Dried bee pollen.",
-      "tr": "Kurutulmuş arı poleni."
+      "ar": "حبوب لقاح مجففة في برطمان زجاجي.",
+      "en": "Dried pollen in a glass jar.",
+      "tr": "Cam kavanozda kurutulmuş polen."
     },
     "variants": [
       {
@@ -310,9 +474,9 @@ export const products = [
       "tr": "Bal mumu"
     },
     "note": {
-      "ar": "قالب شمع مستدير ورقائق شمع.",
-      "en": "Round beeswax block and comb sheet.",
-      "tr": "Yuvarlak kalıp balmumu ve petek levhası."
+      "ar": "قالب مستدير.",
+      "en": "Round block.",
+      "tr": "Yuvarlak kalıp."
     },
     "variants": [
       {
@@ -321,33 +485,6 @@ export const products = [
           "ar": "قطعة",
           "en": "Piece",
           "tr": "Adet"
-        },
-        "price": null
-      }
-    ],
-    "images": []
-  },
-  {
-    "id": "menengic-kahvesi",
-    "category": "kahve",
-    "stock": "in",
-    "name": {
-      "ar": "قهوة المننجج",
-      "en": "Menengiç coffee",
-      "tr": "Menengiç kahvesi"
-    },
-    "note": {
-      "ar": "قهوة المننجج جودي، في كيس.",
-      "en": "Cudi menengiç (terebinth) coffee, in a pack.",
-      "tr": "Cudi menengiç kahvesi, paket."
-    },
-    "variants": [
-      {
-        "id": "tek",
-        "label": {
-          "ar": "كيس",
-          "en": "Pack",
-          "tr": "Paket"
         },
         "price": null
       }
@@ -364,9 +501,9 @@ export const products = [
       "tr": "Dibek kahvesi"
     },
     "note": {
-      "ar": "قهوة الدبك جودي نوح، في علبة معدنية.",
-      "en": "Cudi Nuh dibek coffee, in a tin.",
-      "tr": "Cudi Nuh dibek kahvesi, teneke kutuda."
+      "ar": "في علبة معدنية.",
+      "en": "In a tin.",
+      "tr": "Teneke kutuda."
     },
     "variants": [
       {
@@ -390,7 +527,65 @@ export const products = [
       "en": "Kurdish coffee",
       "tr": "Kürt kahvesi"
     },
-    "note": {},
+    "note": {
+      "ar": "في علبة معدنية.",
+      "en": "In a tin.",
+      "tr": "Teneke kutuda."
+    },
+    "variants": [
+      {
+        "id": "tek",
+        "label": {
+          "ar": "كيس",
+          "en": "Pack",
+          "tr": "Paket"
+        },
+        "price": null
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "sivi-menengic",
+    "category": "kahve",
+    "stock": "in",
+    "name": {
+      "ar": "معجون قهوة المننجج",
+      "en": "Menengiç coffee paste",
+      "tr": "Sıvı menengiç kahvesi"
+    },
+    "note": {
+      "ar": "في برطمان زجاجي، بقوام المعجون.",
+      "en": "In a glass jar, as a paste.",
+      "tr": "Cam kavanozda, macun kıvamında."
+    },
+    "variants": [
+      {
+        "id": "tek",
+        "label": {
+          "ar": "برطمان",
+          "en": "Jar",
+          "tr": "Kavanoz"
+        },
+        "price": null
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "menengic-kahvesi",
+    "category": "kahve",
+    "stock": "in",
+    "name": {
+      "ar": "قهوة المننجج المطحونة حديثًا خشنة",
+      "en": "Freshly ground coarse menengiç coffee",
+      "tr": "Taze çekilmiş iri menengiç kahvesi"
+    },
+    "note": {
+      "ar": "مطحونة حديثًا وبشكل خشن.",
+      "en": "Freshly and coarsely ground.",
+      "tr": "Taze çekilmiş, iri öğütülmüş."
+    },
     "variants": [
       {
         "id": "tek",
@@ -409,14 +604,14 @@ export const products = [
     "category": "kahvalti",
     "stock": "in",
     "name": {
-      "ar": "فستق سيرت",
-      "en": "Siirt pistachios",
-      "tr": "Siirt fıstığı"
+      "ar": "فستق سيرت المتشقق",
+      "en": "Siirt pistachios (naturally open)",
+      "tr": "Ana çatlak Siirt fıstığı"
     },
     "note": {
-      "ar": "بقشره، محمّص.",
-      "en": "In shell, roasted.",
-      "tr": "Kabuklu, kavrulmuş."
+      "ar": "بقشره، متشقق طبيعيًا.",
+      "en": "In shell, naturally split.",
+      "tr": "Kabuklu, ana çatlak."
     },
     "variants": [
       {
@@ -433,15 +628,46 @@ export const products = [
     "images": []
   },
   {
+    "id": "ince-kabuklu-ceviz",
+    "category": "kahvalti",
+    "stock": "in",
+    "name": {
+      "ar": "جوز رقيق القشر",
+      "en": "Thin-shelled walnuts",
+      "tr": "İnce kabuklu ceviz"
+    },
+    "note": {
+      "ar": "بقشره، سهل الكسر.",
+      "en": "In shell, easy to crack.",
+      "tr": "Kabuklu, kolay kırılır."
+    },
+    "variants": [
+      {
+        "id": "tek",
+        "label": {
+          "ar": "كيس",
+          "en": "Pack",
+          "tr": "Paket"
+        },
+        "price": null
+      }
+    ],
+    "images": []
+  },
+  {
     "id": "ceviz",
     "category": "kahvalti",
     "stock": "in",
     "name": {
-      "ar": "جوز محلي بقشره",
-      "en": "Local walnuts in shell",
-      "tr": "Yerli kabuklu ceviz"
+      "ar": "جوز محلي",
+      "en": "Local walnuts",
+      "tr": "Yerli ceviz"
     },
-    "note": {},
+    "note": {
+      "ar": "محلي، بقشره.",
+      "en": "Local, in shell.",
+      "tr": "Kabuklu, yerli."
+    },
     "variants": [
       {
         "id": "tek",
@@ -487,7 +713,11 @@ export const products = [
       "en": "Bal pekmezi (molasses)",
       "tr": "Bal pekmezi"
     },
-    "note": {},
+    "note": {
+      "ar": "في برطمان.",
+      "en": "In a jar.",
+      "tr": "Kavanozda."
+    },
     "variants": [
       {
         "id": "tek",
@@ -502,41 +732,18 @@ export const products = [
     "images": []
   },
   {
-    "id": "balli-dilme",
-    "category": "kahvalti",
-    "stock": "in",
-    "name": {
-      "ar": "باللي ديلمه",
-      "en": "Ballı dilme",
-      "tr": "Ballı dilme"
-    },
-    "note": {},
-    "variants": [
-      {
-        "id": "tek",
-        "label": {
-          "ar": "كيس",
-          "en": "Pack",
-          "tr": "Paket"
-        },
-        "price": null
-      }
-    ],
-    "images": []
-  },
-  {
     "id": "tahin",
     "category": "kahvalti",
     "stock": "in",
     "name": {
-      "ar": "طحينة",
-      "en": "Tahini",
-      "tr": "Tahin"
+      "ar": "طحينة محلية",
+      "en": "Local tahini",
+      "tr": "Yerli tahin"
     },
     "note": {
-      "ar": "تُخلط مع العسل أو الدبس للفطور.",
-      "en": "Mix with honey or molasses for breakfast.",
-      "tr": "Balla ya da pekmezle karıştırıp kahvaltıda."
+      "ar": "في برطمان.",
+      "en": "In a jar.",
+      "tr": "Kavanozda."
     },
     "variants": [
       {

@@ -1,6 +1,10 @@
 /* Interface text in three languages, side by side so a change in one is easy to mirror.
    Long section content (karakovan, recipes, FAQ…) lives in src/data/*.js. */
 export const S = {
+  'ln.added': { tr: 'Eklendi ✓', en: 'Added ✓', ar: 'تمت الإضافة ✓' },
+  'nature.title': { tr: 'Doğada bu şekilde yetiştiriyoruz', en: 'This is how we raise our bees in nature', ar: 'هكذا نربّي نحلنا في الطبيعة' },
+  'nature.desc': { tr: 'Bu videoda yaylada arılarımıza nasıl baktığımızı gösteriyoruz.', en: 'In this video, we show how we care for our bees in the highlands.', ar: 'في هذا الفيديو نعرض كيف نعتني بنحلنا في المرتفعات.' },
+  'nature.soon': { tr: 'Video çok yakında', en: 'Video coming soon', ar: 'الفيديو قريبًا' },
   /* ---------- meta ---------- */
   'meta.title': {
     tr: 'Er Pervari Bal — Karakovan ve Süzme Bal, Gaziantep Bakırcılar Çarşısı',

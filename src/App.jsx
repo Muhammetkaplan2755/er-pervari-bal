@@ -7,6 +7,7 @@ import Hero from './components/Hero.jsx'
 import Karakovan from './components/Karakovan.jsx'
 import Products from './components/Products.jsx'
 import { ShopGallery, Showcase, TrustStrip } from './components/Showcase.jsx'
+import NatureVideo from './components/NatureVideo.jsx'
 import Quiz from './components/Quiz.jsx'
 import Shop from './components/Shop.jsx'
 import Reviews from './components/Reviews.jsx'
@@ -43,6 +44,7 @@ function Home() {
       <TrustStrip />
       <Products />
       <Showcase />
+      <NatureVideo />
       <Karakovan />
       <Quiz />
       <Shop />
