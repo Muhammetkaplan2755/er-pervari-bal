@@ -5,6 +5,9 @@
   cut    : rembg ile arka plan ayrılır (kavanoz, kutu, paket). box = önce bu bölgeye kırp (oran 0–1).
   circle : fotoğrafın box bölgesi daire olarak kesilir (yuvarlak petek, kâsedeki kuruyemiş, kalıp mum).
   tile   : fotoğrafın box bölgesi köşeleri yuvarlatılmış dikdörtgen olarak kesilir (tepsideki petek).
+  jar    : cut gibi; ama kavanoz/kutu dışbükey olduğu için maskenin her satırı soldan sağa doldurulur
+           (cam saydamlığından, elden ya da yansımadan kalan oyuklar kapanır). 4. değer: üstten bu oranlık
+           kısım (bez kapak gibi düzensiz yer) olduğu gibi bırakılır.
 Kullanım (rembg kurulu Python): python scripts/photos/studio.py [--onizleme KLASOR]
 Sonunda src/components/photo.js'teki ürün listesini günceller (galeri satırları korunur)."""
 import os
@@ -28,31 +31,34 @@ MAP = {
     'karakovan balı2': ('karakovan', 'circle', (0.08, 0.30, 0.92, 1.0)),
     'sepet karakovan balı': ('sepet-karakovan', 'circle', (0.05, 0.35, 0.95, 1.0)),
     'kaya balı': ('kaya-bali', 'circle', (0.08, 0.40, 1.0, 1.0)),
-    'çember bal': ('cember-bal', 'tile', (0.02, 0.06, 0.98, 0.64)),
+    'çember bal': ('cember-bal', 'tile', (0.0, 0.04, 1.0, 0.79)),
     'polenli pergalı balı': ('polenli-pergali-bal', 'tile', (0.0, 0.33, 1.0, 0.98)),
-    'süzme çiçek balı': ('suzme', 'cut', None),
+    'süzme çiçek balı': ('suzme', 'jar', (0.25, 0.19, 0.72, 0.78), 0.25),
     'süzme yayla balı': ('suzme-yayla', 'cut', None),
-    'süzme sepet karakovan balı': ('sepet-karakovan-suzme', 'cut', None),
+    'süzme sepet karakovan balı': ('sepet-karakovan-suzme', 'jar', (0.23, 0.20, 0.74, 0.83), 0.08),
     'süzme kaya balı': ('kaya-bali-suzme', 'cut', None),
     'süzme saf kestane balı': ('kestane', 'cut', (0.22, 0.25, 0.78, 0.69)),
     'süzme saf çam balı': ('cam-bali', 'cut', None),
     'krem bal': ('krem', 'cut', None),
     'arı sütü': ('ari-sutu', 'cut', None),
-    'arı ürünleri karışımı': ('ari-urunleri-karisimi', 'cut', None),
+    'arı ürünleri karışımı': ('ari-urunleri-karisimi', 'jar', (0.275, 0.13, 0.85, 0.95), 0.08),  # soldaki başparmak dışarıda kalsın
     'propolis': ('propolis', 'cut', None),
     'polen': ('polen', 'cut', None),
     'bal mumu': ('balmumu', 'circle', (0.08, 0.16, 0.92, 0.80)),
     'dibek kahvesi': ('dibek-kahvesi', 'cut', None),
     'kürt kahvesi': ('kurt-kahvesi', 'cut', None),
-    'sıvı menengiç kahvesi': ('sivi-menengic', 'cut', None),
+    'sıvı menengiç kahvesi': ('sivi-menengic', 'jar', (0.20, 0.16, 0.73, 0.81), 0.06),
     'taze çekilmiş iri menengiç kahvesi': ('menengic-kahvesi', 'cut', None),
     'ana çatlak siir fıstığı': ('fistik', 'circle', (0.0, 0.06, 1.0, 0.98)),
     'ince kabuklu ceviz': ('ince-kabuklu-ceviz', 'circle', (0.0, 0.02, 1.0, 0.80)),
     'yerli ceviz': ('ceviz', 'circle', (0.0, 0.10, 1.0, 0.85)),
-    'üzüm pekmezi': ('pekmez', 'cut', None),
-    'bak pekmezi': ('bal-pekmezi', 'cut', None),
+    'üzüm pekmezi': ('pekmez', 'jar', (0.02, 0.09, 0.94, 0.93), 0.0),
+    'bak pekmezi': ('bal-pekmezi', 'jar', (0.02, 0.09, 0.94, 0.93), 0.0),
     'yerli tahin': ('tahin', 'cut', None),
 }
+
+# Kesimden sonra kalan el/parmak izi: son görselde bu dikdörtgen yerel LaMa ile doldurulur (ürün değil, el siliniyor).
+HAND_FIX = {'ari-urunleri-karisimi-1': (412, 318, 482, 520)}
 
 PODIUM_Y = 0.80   # kürsü üst yüzeyinin ortası (S oranı)
 PODIUM_W = 0.62
@@ -99,6 +105,26 @@ def clean(a):
     return a
 
 
+def fill_rows(a, keep_top):
+    """Kavanoz gibi dışbükey ürünlerde maskenin her satırını en sol ile en sağ nokta arasında doldurur."""
+    m = ndimage.binary_fill_holes(a > 24)
+    rows = np.flatnonzero(m.any(1))
+    if len(rows) == 0:
+        return a
+    start = rows[0] + int((rows[-1] - rows[0]) * keep_top)
+    body = rows[rows >= start]
+    spans = np.array([(np.flatnonzero(m[r])[0], np.flatnonzero(m[r])[-1]) for r in body])
+    mid = spans[len(spans) // 5: len(spans) * 4 // 5]
+    pad = int(a.shape[1] * 0.01)
+    lo, hi = int(np.median(mid[:, 0])) - pad, int(np.median(mid[:, 1])) + pad
+    for r, (c0, c1) in zip(body, spans):
+        # gövde genişliğinin dışına taşan parça (parmak, yansıma, tabure) atılır, içi doldurulur
+        m[r, :] = False
+        m[r, max(c0, lo):min(c1, hi) + 1] = True
+    out = np.where(m, 255, 0).astype(np.uint8)
+    return np.array(Image.fromarray(out).filter(ImageFilter.GaussianBlur(1.0)))
+
+
 def crop_rel(im, box):
     if not box:
         return im
@@ -106,13 +132,15 @@ def crop_rel(im, box):
     return im.crop((round(box[0] * w), round(box[1] * h), round(box[2] * w), round(box[3] * h)))
 
 
-def piece(im, mode, box, session):
+def piece(im, mode, box, session, keep_top=0.0):
     """Ürünü saydam RGBA parça olarak verir."""
     im = crop_rel(im, box)
-    if mode == 'cut':
+    if mode in ('cut', 'jar'):
         im.thumbnail((1600, 1600), Image.LANCZOS)
         cut = remove(im, session=session, post_process_mask=True)
         a = clean(np.array(cut.getchannel('A')))
+        if mode == 'jar':
+            a = fill_rows(a, keep_top)
         cut.putalpha(Image.fromarray(a))
         cut = cut.crop(Image.fromarray(a).point(lambda v: 255 if v > 24 else 0).getbbox())
         rgb = grade(cut.convert('RGB'))
@@ -134,8 +162,10 @@ def piece(im, mode, box, session):
 
 def place(p, mode):
     bg = scene()
-    if mode == 'cut':
+    if mode in ('cut', 'jar') and p.width < p.height * 1.3:
         k = min(S * 0.50 / p.width, S * 0.62 / p.height)
+    elif mode == 'jar':
+        k = min(S * 0.74 / p.width, S * 0.52 / p.height)
     elif mode == 'circle':
         k = S * 0.56 / p.width
     else:
@@ -159,11 +189,16 @@ def main():
         if stem not in MAP:
             print('atlandı:', f)
             continue
-        pid, mode, box = MAP[stem]
+        pid, mode, box, *rest = MAP[stem]
         count[pid] = count.get(pid, 0) + 1
         name = f'{pid}-{count[pid]}'
         im = ImageOps.exif_transpose(Image.open(os.path.join(SRC, f))).convert('RGB')
-        out = place(piece(im, mode, box, session), mode)
+        out = place(piece(im, mode, box, session, *rest), mode)
+        if name in HAND_FIX:
+            from simple_lama_inpainting import SimpleLama
+            m = Image.new('L', out.size, 0)
+            ImageDraw.Draw(m).rounded_rectangle(HAND_FIX[name], radius=20, fill=255)
+            out = SimpleLama()(out, m).crop((0, 0, *out.size))
         base = os.path.join(OUT, name)
         out.save(f'{base}.jpg', quality=86, optimize=True, progressive=True)
         out.save(f'{base}-1220.webp', quality=82, method=6)

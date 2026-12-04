@@ -53,7 +53,7 @@ const NUT_KEEP = [H.keep, {
 
 export const productMore = {
   cerceve: [
-    [H.what, { tr: 'Petek bal, arının ördüğü petek gözlerinde, kapağı mumla kapatılmış hâliyle satılan baldır. Kesilmiş parça hâlinde, kapalı kapta. [TEYİT: ağırlık seçenekleri]', en: 'Comb honey is honey sold inside the wax cells the bees built and capped. Cut pieces in a sealed tray. [TEYİT]' }],
+    [H.what, { tr: 'Petek bal, arının ördüğü petek gözlerinde, kapağı mumla kapatılmış hâliyle satılan baldır. Kesilmiş parça hâlinde, kapalı kapta.', en: 'Comb honey is honey sold inside the wax cells the bees built and capped. Cut pieces in a sealed tray. [TEYİT]' }],
     COMB_EAT, COMB_KEEP, BABY, ASK,
   ],
   karakovan: [
@@ -70,7 +70,7 @@ export const productMore = {
   ],
   suzme: [HONEY_USE, HONEY_KEEP, HONEY_CRYSTAL, BABY, ASK],
   'sepet-karakovan-suzme': [
-    [H.what, { tr: 'Sepet karakovan peteğinden süzülmüş bal. Peteği istemeyen, karakovan balını kaşıkla tüketmek isteyenler için. [TEYİT: gramaj]', en: 'Honey strained from basket karakovan comb, for those who want karakovan honey by the spoon rather than in the comb. [TEYİT]' }],
+    [H.what, { tr: 'Sepet karakovan peteğinden süzülmüş bal. Peteği istemeyen, karakovan balını kaşıkla tüketmek isteyenler için.', en: 'Honey strained from basket karakovan comb, for those who want karakovan honey by the spoon rather than in the comb. [TEYİT]' }],
     HONEY_USE, HONEY_KEEP, HONEY_CRYSTAL, BABY, ASK,
   ],
   'kaya-bali-suzme': [
@@ -103,7 +103,7 @@ export const productMore = {
   ],
   balmumu: [
     [H.what, { tr: 'Bal mumu, arıların petek örmek için salgıladığı mumdur. Yuvarlak kalıp hâlinde ve petek temel levhası olarak satılır.', en: 'Beeswax is the wax bees secrete to build comb. Sold as a round block and as comb foundation sheet.' }],
-    [H.use, { tr: 'Kalıp mum; ev yapımı mum, ahşap ve deri bakımı gibi işlerde kullanılır. Temel levha, arıcıların çerçeveye taktığı, arının üzerine petek ördüğü levhadır. [TEYİT: ağırlık ve ölçüler]', en: 'The block is used for home-made candles and for wood and leather care. Foundation sheet is what beekeepers fit in frames for the bees to build on. [TEYİT]' }],
+    [H.use, { tr: 'Kalıp mum; ev yapımı mum, ahşap ve deri bakımı gibi işlerde kullanılır. Temel levha, arıcıların çerçeveye taktığı, arının üzerine petek ördüğü levhadır.', en: 'The block is used for home-made candles and for wood and leather care. Foundation sheet is what beekeepers fit in frames for the bees to build on. [TEYİT]' }],
     ASK,
   ],
   'menengic-kahvesi': [

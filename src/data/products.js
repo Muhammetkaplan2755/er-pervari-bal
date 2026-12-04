@@ -1,4 +1,4 @@
-/* OTOMATİK ÜRETİLDİ — scripts/sync-products.mjs, 2026-12-04T06:13:43.555Z.
+/* OTOMATİK ÜRETİLDİ — scripts/sync-products.mjs, 2026-12-04T06:23:34.472Z.
    Ürünleri yönetici panelinden değiştirin; bu dosya her build'de yeniden yazılır. */
 export const products = [
   {
@@ -19,16 +19,7 @@ export const products = [
       {
         "id": "1kg",
         "label": "1 kg",
-        "price": 1100
-      },
-      {
-        "id": "tam",
-        "label": {
-          "ar": "إطار كامل (~2.5 كغ)",
-          "en": "Whole frame (~2.5 kg)",
-          "tr": "Tam çerçeve (~2,5 kg)"
-        },
-        "price": 2600
+        "price": 750
       }
     ],
     "images": []
@@ -49,14 +40,14 @@ export const products = [
     },
     "variants": [
       {
-        "id": "500g",
-        "label": "500 g",
-        "price": 900
-      },
-      {
         "id": "1kg",
         "label": "1 kg",
-        "price": 1700
+        "price": 1300
+      },
+      {
+        "id": "1400g",
+        "label": "1400 g",
+        "price": 1820
       }
     ],
     "images": []
@@ -77,13 +68,24 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "قطعة",
-          "en": "Piece",
-          "tr": "Adet"
-        },
-        "price": null
+        "id": "300g",
+        "label": "300 g",
+        "price": 600
+      },
+      {
+        "id": "500g",
+        "label": "500 g",
+        "price": 1000
+      },
+      {
+        "id": "750g",
+        "label": "750 g",
+        "price": 1500
+      },
+      {
+        "id": "1kg",
+        "label": "1 kg",
+        "price": 2000
       }
     ],
     "images": []
@@ -104,13 +106,24 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "قطعة",
-          "en": "Piece",
-          "tr": "Adet"
-        },
-        "price": null
+        "id": "300g",
+        "label": "300 g",
+        "price": 1350
+      },
+      {
+        "id": "500g",
+        "label": "500 g",
+        "price": 2250
+      },
+      {
+        "id": "750g",
+        "label": "750 g",
+        "price": 3375
+      },
+      {
+        "id": "1kg",
+        "label": "1 kg",
+        "price": 4500
       }
     ],
     "images": []
@@ -131,13 +144,14 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "قطعة",
-          "en": "Piece",
-          "tr": "Adet"
-        },
-        "price": null
+        "id": "1kg",
+        "label": "1 kg",
+        "price": 1100
+      },
+      {
+        "id": "1400g",
+        "label": "1400 g",
+        "price": 1540
       }
     ],
     "images": []
@@ -158,13 +172,9 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "قطعة",
-          "en": "Piece",
-          "tr": "Adet"
-        },
-        "price": null
+        "id": "1kg",
+        "label": "1 kg",
+        "price": 900
       }
     ],
     "images": []
@@ -187,12 +197,12 @@ export const products = [
       {
         "id": "500g",
         "label": "500 g",
-        "price": 450
+        "price": 550
       },
       {
         "id": "1kg",
         "label": "1 kg",
-        "price": 850
+        "price": 1100
       }
     ],
     "images": []
@@ -213,13 +223,14 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "برطمان",
-          "en": "Jar",
-          "tr": "Kavanoz"
-        },
-        "price": null
+        "id": "500g",
+        "label": "500 g",
+        "price": 550
+      },
+      {
+        "id": "1kg",
+        "label": "1 kg",
+        "price": 1100
       }
     ],
     "images": []
@@ -240,13 +251,14 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "برطمان",
-          "en": "Jar",
-          "tr": "Kavanoz"
-        },
-        "price": null
+        "id": "500g",
+        "label": "500 g",
+        "price": 1000
+      },
+      {
+        "id": "1kg",
+        "label": "1 kg",
+        "price": 2000
       }
     ],
     "images": []
@@ -267,13 +279,14 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "برطمان",
-          "en": "Jar",
-          "tr": "Kavanoz"
-        },
-        "price": null
+        "id": "500g",
+        "label": "500 g",
+        "price": 2250
+      },
+      {
+        "id": "1kg",
+        "label": "1 kg",
+        "price": 4500
       }
     ],
     "images": []
@@ -294,13 +307,9 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "برطمان",
-          "en": "Jar",
-          "tr": "Kavanoz"
-        },
-        "price": null
+        "id": "500g",
+        "label": "500 g",
+        "price": 1600
       }
     ],
     "images": []
@@ -321,13 +330,9 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "برطمان",
-          "en": "Jar",
-          "tr": "Kavanoz"
-        },
-        "price": null
+        "id": "500g",
+        "label": "500 g",
+        "price": 550
       }
     ],
     "images": []
@@ -348,14 +353,14 @@ export const products = [
     },
     "variants": [
       {
-        "id": "250g",
-        "label": "250 g",
-        "price": 300
-      },
-      {
         "id": "500g",
         "label": "500 g",
         "price": 550
+      },
+      {
+        "id": "1kg",
+        "label": "1 kg",
+        "price": 1100
       }
     ],
     "images": []
@@ -376,13 +381,9 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "برطمان",
-          "en": "Jar",
-          "tr": "Kavanoz"
-        },
-        "price": null
+        "id": "20ml",
+        "label": "20 ml",
+        "price": 450
       }
     ],
     "images": []
@@ -403,13 +404,9 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "برطمان",
-          "en": "Jar",
-          "tr": "Kavanoz"
-        },
-        "price": null
+        "id": "640g",
+        "label": "640 g",
+        "price": 1750
       }
     ],
     "images": []
@@ -430,13 +427,9 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "برطمان",
-          "en": "Jar",
-          "tr": "Kavanoz"
-        },
-        "price": null
+        "id": "20ml",
+        "label": "20 ml",
+        "price": 450
       }
     ],
     "images": []
@@ -457,9 +450,9 @@ export const products = [
     },
     "variants": [
       {
-        "id": "250g",
-        "label": "250 g",
-        "price": 350
+        "id": "100g",
+        "label": "100 g",
+        "price": 300
       }
     ],
     "images": []
@@ -480,13 +473,14 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "قطعة",
-          "en": "Piece",
-          "tr": "Adet"
-        },
-        "price": null
+        "id": "500g",
+        "label": "500 g",
+        "price": 300
+      },
+      {
+        "id": "1kg",
+        "label": "1 kg",
+        "price": 600
       }
     ],
     "images": []
@@ -507,13 +501,9 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "علبة",
-          "en": "Tin",
-          "tr": "Kutu"
-        },
-        "price": null
+        "id": "400g",
+        "label": "400 g",
+        "price": 300
       }
     ],
     "images": []
@@ -534,13 +524,9 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "علبة",
-          "en": "Tin",
-          "tr": "Kutu"
-        },
-        "price": null
+        "id": "400g",
+        "label": "400 g",
+        "price": 300
       }
     ],
     "images": []
@@ -561,13 +547,9 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "برطمان",
-          "en": "Jar",
-          "tr": "Kavanoz"
-        },
-        "price": null
+        "id": "750g",
+        "label": "750 g",
+        "price": 400
       }
     ],
     "images": []
@@ -588,13 +570,9 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "كيس",
-          "en": "Pack",
-          "tr": "Paket"
-        },
-        "price": null
+        "id": "1kg",
+        "label": "1 kg",
+        "price": 500
       }
     ],
     "images": []
@@ -615,14 +593,9 @@ export const products = [
     },
     "variants": [
       {
-        "id": "500g",
-        "label": "500 g",
-        "price": 650
-      },
-      {
         "id": "1kg",
         "label": "1 kg",
-        "price": 1250
+        "price": 1450
       }
     ],
     "images": []
@@ -643,13 +616,9 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "كيس",
-          "en": "Pack",
-          "tr": "Paket"
-        },
-        "price": null
+        "id": "1kg",
+        "label": "1 kg",
+        "price": 400
       }
     ],
     "images": []
@@ -670,13 +639,9 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "كيس",
-          "en": "Pack",
-          "tr": "Paket"
-        },
-        "price": null
+        "id": "1kg",
+        "label": "1 kg",
+        "price": 400
       }
     ],
     "images": []
@@ -697,9 +662,9 @@ export const products = [
     },
     "variants": [
       {
-        "id": "700g",
-        "label": "700 g",
-        "price": 220
+        "id": "1kg",
+        "label": "1 kg",
+        "price": 600
       }
     ],
     "images": []
@@ -720,13 +685,9 @@ export const products = [
     },
     "variants": [
       {
-        "id": "tek",
-        "label": {
-          "ar": "برطمان",
-          "en": "Jar",
-          "tr": "Kavanoz"
-        },
-        "price": null
+        "id": "1kg",
+        "label": "1 kg",
+        "price": 600
       }
     ],
     "images": []
@@ -747,14 +708,9 @@ export const products = [
     },
     "variants": [
       {
-        "id": "300g",
-        "label": "300 g",
-        "price": 180
-      },
-      {
-        "id": "600g",
-        "label": "600 g",
-        "price": 320
+        "id": "900g",
+        "label": "900 g",
+        "price": 450
       }
     ],
     "images": []

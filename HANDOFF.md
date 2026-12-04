@@ -262,3 +262,8 @@ Caveman reviewer iki tur çalıştı; bulgular düzeltildi.
 - Yerine `VideoWall` (NatureVideo.jsx): 3 video alanı, `src/data/site.js` → `VIDEOS` (src null iken "Video çok yakında").
 - Görseller yeniden: `scripts/photos/studio.py` sahne = krem fon + yandan ışık + kürsü; biçimler cut / circle / tile (MAP içinde ürün başına). Renk kayması için autocontrast preserve_tone.
 - Kartlar Balparmak'tan esinle: beyaz bölüm, çerçevesiz kart, 16 px yuvarlak görsel, ortalı ad + 2 satır not + fiyat + tam genişlik düğme.
+
+## Fiyat listesi ve 7 görselin yenilenmesi (2026-12-04)
+- Sahibin fiyatları veritabanında (28 ürünün hepsi fiyatlı). Boyutlar küçük gramajdan büyüğe; boyut kimlikleri `500g`, `1kg`, `1400g`, `20ml`. Eski sepetlerdeki eski boyut kimlikleri sepet açılınca düşer (CartContext eşleşmeyeni almaz).
+- studio.py `jar` biçimi: kavanoz maskesi satır satır doldurulur ve gövde genişliğine kırpılır (cam saydamlığı, parmak, tabure yansıması gider). Süzme çiçek, süzme sepet karakovan, sıvı menengiç, üzüm/bal pekmezi, arı ürünleri karışımı bu biçimde; çember bal `tile`. Arı ürünleri karışımında kalan parmak ucu `HAND_FIX` ile LaMa'yla silinir.
+- tests/catalog-live: "fiyatsız ürün satılamaz" testi artık katalogdaki veriye bağlı değil (geçici sahte ürün ekler).

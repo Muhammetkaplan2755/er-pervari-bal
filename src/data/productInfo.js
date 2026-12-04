@@ -64,7 +64,7 @@ export const productInfo = {
     'Blossom honey from the Pervari highlands, strained from the comb into an Er Pervari labelled glass jar. Runny and clear.',
     'عسل أزهار من مرتفعات بيرواري، يُصفّى من الشمع في برطمان زجاجي يحمل اسم إر بيرواري.'), honey(PERVARI)),
   'suzme-yayla': item('suzme-yayla', t3(
-    'Yayla balı, peteğinden süzülmüş; bezli cam kavanozda. [TEYİT: yöre ve gramaj]',
+    'Yayla balı, peteğinden süzülmüş; bezli cam kavanozda. [TEYİT: yöre]',
     'Highland honey strained from the comb, in a cloth-topped glass jar. [TEYİT]',
     'عسل المرتفعات المصفّى في برطمان زجاجي مغطّى بالقماش.'), honey()),
   'sepet-karakovan-suzme': item('sepet-karakovan-suzme', t3(
@@ -72,7 +72,7 @@ export const productInfo = {
     'Honey strained from basket karakovan comb, to enjoy by the spoon.',
     'عسل مصفّى من شمع كاراكوفان السلة، يؤكل بالملعقة.'), honey()),
   'kaya-bali-suzme': item('kaya-bali-suzme', t3(
-    'Kaya balının süzülmüş hâli, cam kavanozda. [TEYİT: yöre ve gramaj]',
+    'Kaya balının süzülmüş hâli, cam kavanozda. [TEYİT: yöre]',
     'Strained rock honey in a glass jar. [TEYİT]',
     'عسل الصخور المصفّى في برطمان زجاجي.'), honey()),
   kestane: item('kestane', t3(
@@ -104,15 +104,15 @@ export const productInfo = {
     'Dried bee pollen in a glass jar. Sprinkle over yoghurt, cereal or a spoonful of honey.',
     'حبوب لقاح مجففة في برطمان زجاجي. تُرشّ على اللبن أو العسل.'), [['pack', GLASS], ['keep', KEEP_DRY], ['allergen', POLLEN]]),
   balmumu: item('balmumu', t3(
-    'Yuvarlak kalıp bal mumu. Ev yapımı mum, ahşap ve deri bakımı gibi işlerde kullanılır. [TEYİT: ağırlık]',
+    'Yuvarlak kalıp bal mumu. Ev yapımı mum, ahşap ve deri bakımı gibi işlerde kullanılır.',
     'A round block of beeswax, for home-made candles and wood or leather care. [TEYİT]',
     'قالب مستدير من شمع العسل، للشموع المنزلية والعناية بالخشب والجلد.'), []),
   'dibek-kahvesi': item('dibek-kahvesi', t3(
-    'Dibek kahvesi, teneke kutuda. Taş dibekte dövülerek hazırlanan geleneksel kahve; cezvede pişirilir. [TEYİT: gramaj]',
+    'Dibek kahvesi, teneke kutuda. Taş dibekte dövülerek hazırlanan geleneksel kahve; cezvede pişirilir.',
     'Dibek coffee in a tin: a traditional coffee pounded in a stone mortar, brewed in a cezve. [TEYİT]',
     'قهوة الدبك في علبة معدنية، تُحضّر في الكنكة.'), [['keep', KEEP_DRY]]),
   'kurt-kahvesi': item('kurt-kahvesi', t3(
-    'Kürt kahvesi, teneke kutuda. Bölgenin geleneksel kahvelerinden; pişirme önerisi için bize sorun. [TEYİT: içerik ve gramaj]',
+    'Kürt kahvesi, teneke kutuda. Bölgenin geleneksel kahvelerinden; pişirme önerisi için bize sorun. [TEYİT: içerik]',
     'Kurdish coffee in a tin, a traditional coffee of the region. Ask us how to brew it. [TEYİT]',
     'القهوة الكردية في علبة معدنية. اسألنا عن طريقة التحضير.'), [['keep', KEEP_DRY]]),
   'sivi-menengic': item('sivi-menengic', t3(

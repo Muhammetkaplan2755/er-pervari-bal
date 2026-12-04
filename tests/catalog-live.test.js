@@ -22,10 +22,15 @@ describe('priceOrder — fiyat her zaman sunucuda hesaplanır', () => {
   })
 
   it('fiyatı girilmemiş ürün satılamaz (sunucu reddeder, sepete de eklenemez)', async () => {
-    const free = catalog.find((p) => !p.variants.some((x) => Number(x.price) > 0))
-    expect(free).toBeTruthy()
-    expect(await priceOrder([{ id: free.id, variant: free.variants[0].id, qty: 1 }])).toBeNull()
-    expect(findItem(free.id, free.variants[0].id)).toBeNull()
+    // Katalogdaki tüm ürünlerin fiyatı girilmiş olabilir: fiyatsız bir ürünü test süresince ekle.
+    const free = { id: 'test-fiyatsiz', category: 'bal', stock: 'in', name: { tr: 'Deneme' }, note: {}, variants: [{ id: 'tek', label: 'Adet', price: null }], images: [] }
+    catalog.push(free)
+    try {
+      expect(await priceOrder([{ id: free.id, variant: free.variants[0].id, qty: 1 }])).toBeNull()
+      expect(findItem(free.id, free.variants[0].id)).toBeNull()
+    } finally {
+      catalog.splice(catalog.indexOf(free), 1)
+    }
   })
 
   it.each([
