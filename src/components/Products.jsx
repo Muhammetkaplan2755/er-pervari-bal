@@ -6,7 +6,48 @@ import { useI18n } from '../i18n/I18nContext.jsx'
 import { productHref } from '../router.js'
 import ProductStage from './vitrin/ProductStage.jsx'
 import { photosOf } from './productPhotos.js'
+import { reducedMotion } from '../motion/scroll.js'
 import './Products.css'
+
+/* Birden fazla fotoğraflı üründe: telefonda parmakla kaydırılır, farede üstüne gelince
+   fotoğraflar sırayla değişir. Hareket azaltma açıksa geçiş animasyonsuz olur. */
+function CardPhotos({ id, list }) {
+  const track = useRef(null)
+  const timer = useRef(null)
+  const [idx, setIdx] = useState(0)
+  useEffect(() => () => clearInterval(timer.current), [])
+
+  const go = (i) => {
+    const el = track.current
+    if (!el) return
+    el.scrollTo({ left: i * el.clientWidth, behavior: reducedMotion() ? 'auto' : 'smooth' })
+  }
+  const start = (e) => {
+    if (e.pointerType !== 'mouse' || list.length < 2) return
+    let i = 0
+    const next = () => { i = (i + 1) % list.length; go(i) }
+    next()
+    timer.current = setInterval(next, 1400)
+  }
+  const stop = () => {
+    clearInterval(timer.current)
+    if (list.length > 1) go(0)
+  }
+
+  if (list.length < 2) return <ProductStage id={id} alt="" photo={list[0]} />
+  return (
+    <div className="lineup__slides" onPointerEnter={start} onPointerLeave={stop}>
+      {/* dir=ltr: kaydırma konumu Arapça (RTL) sayfada da aynı hesaplanır */}
+      <div className="lineup__track" ref={track} dir="ltr"
+        onScroll={(e) => setIdx(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
+        {list.map((p) => <ProductStage key={p} id={id} alt="" photo={p} />)}
+      </div>
+      <span className="lineup__dots" aria-hidden="true">
+        {list.map((p, i) => <i key={p} className={i === idx ? 'is-on' : ''} />)}
+      </span>
+    </div>
+  )
+}
 
 /* Ürün kartından boyut seçilip sepete eklenebilir veya ürün ayrıntılarına gidilebilir. */
 function LineupCard({ product }) {
@@ -14,7 +55,7 @@ function LineupCard({ product }) {
 
   const info = productInfo[product.id]
   const photos = photosOf(product, info)
-  const shot = photos.real && photos.list[0]
+  const shots = photos.real ? photos.list : []
   const { add } = useCart()
   const sizes = product.variants.filter(priced)
   const [sizeId, setSizeId] = useState(sizes[0]?.id)
@@ -37,8 +78,9 @@ function LineupCard({ product }) {
   return (
     <li className="lineup__card">
       <a className="lineup__media" href={productHref(product.id)} tabIndex={-1} aria-hidden="true">
-        <ProductStage id={product.id} alt="" photo={shot} />
+        <CardPhotos id={product.id} list={shots} />
       </a>
+      <div className="lineup__body">
       {product.stock !== 'in' && <span className={`lineup__badge badge--${product.stock}`}>{t(`shop.badge.${product.stock}`)}</span>}
       <h3 className="lineup__name">
         <a href={productHref(product.id)}>{pick(product.name)}</a>
@@ -62,6 +104,7 @@ function LineupCard({ product }) {
       <div className="lineup__actions">
         <a className="store-link lineup__view" href={productHref(product.id)}>{t('pd.view')}</a>
         <button type="button" className="btn btn--ink" disabled={!variant || product.stock === 'out'} onClick={onAdd} aria-live="polite">{label}</button>
+      </div>
       </div>
     </li>
   )

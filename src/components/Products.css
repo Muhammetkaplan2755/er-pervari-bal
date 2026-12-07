@@ -36,75 +36,105 @@
 
 .lineup__row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: clamp(20px, 2.4vw, 36px) clamp(16px, 2vw, 28px);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.lineup { background: #fff; }
-/* Balparmak tarzı kart: çerçevesiz, yuvarlak köşeli büyük görsel, altında ortalı ad, kısa not, fiyat, tam genişlik düğme. */
+.lineup { background: var(--cream); }
+/* Balparmak tarzı yatay kart: solda fotoğraf, sağda ad, açıklama, boyut, fiyat ve "Sepete ekle". */
 .lineup__card {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  gap: clamp(12px, 1.4vw, 18px);
+  padding: 12px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(47 37 28 / 0.06), 0 6px 20px rgb(47 37 28 / 0.06);
+}
+.lineup__body {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  min-inline-size: 0;
+  padding-block: 4px;
 }
-.lineup__card > :not(.lineup__media) { padding-inline: 6px; }
 
 .lineup__media {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: block;
+  align-self: start;
   width: 100%;
-  aspect-ratio: 1; /* stüdyo görselleri kare (scripts/photos/studio.py) */
+  aspect-ratio: 3 / 4; /* arılık çekimleri 3:4 (scripts/photos/yeni_fotolar.py) */
   overflow: hidden;
-  border-radius: 16px;
-  background: #fcfbf9;
+  border-radius: 12px;
+  background: var(--tile-2);
 }
-.lineup__media img { transition: transform 0.5s var(--ease-out); }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .lineup__card:hover .lineup__media img { transform: scale(1.03); }
+.lineup__slides, .lineup__track { height: 100%; }
+.lineup__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
 }
+.lineup__track::-webkit-scrollbar { display: none; }
+.lineup__track > .product-stage { flex: none; scroll-snap-align: start; }
+.lineup__dots {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  pointer-events: none;
+}
+.lineup__dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 0 2px rgb(0 0 0 / 0.35);
+  transition: background-color 0.25s var(--ease-out);
+}
+.lineup__dots i.is-on { background: #fff; }
+
 .lineup__badge {
-  margin-top: 18px;
   font-size: var(--text-small);
   font-weight: 600;
   color: var(--accent);
 }
 
 .lineup__name {
-  margin-top: 16px;
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.1rem, 1.3vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 .lineup__badge + .lineup__name { margin-top: 4px; }
 .lineup__name a:hover { color: var(--accent); }
 
 .lineup__note {
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  max-width: 30ch;
-  margin: 6px auto 0;
+  margin-top: 8px;
   font-size: var(--text-small);
   line-height: 1.5;
   color: var(--ink-soft);
-  text-wrap: balance;
 }
 .lineup__sizes {
-  margin-top: 14px;
+  margin-top: 12px;
   font-size: var(--text-small);
   color: var(--ink-faint);
 }
 .lineup__price {
-  margin-top: 6px;
+  margin-top: auto;
+  padding-top: 12px;
   font-family: var(--font-display);
   font-size: var(--text-lead);
   font-weight: 600;
@@ -113,18 +143,15 @@
 
 .lineup__actions {
   display: grid;
-  width: 100%;
-  gap: 12px;
-  margin-top: auto;
-  padding-top: 18px;
+  gap: 8px;
+  padding-top: 10px;
 }
-.lineup__view { justify-self: center; font-size: var(--text-small); }
+.lineup__view { justify-self: start; font-size: var(--text-small); }
 .lineup__actions .btn { width: 100%; justify-content: center; padding-inline: 6px; border-radius: 10px; white-space: normal; }
 .lineup__actions .btn:disabled { opacity: 0.55; cursor: default; }
 .lineup__choices {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 6px;
   min-inline-size: 0;
   max-width: 100%;
@@ -148,10 +175,10 @@
 }
 
 @media (max-width: 700px) {
-  .lineup__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
   .lineup__tabs { flex-wrap: wrap; }
   .lineup__tabs button { padding-inline: 12px; }
-  .lineup__actions { margin-block-start: auto; padding-block-start: 16px; }
+  .lineup__card { padding: 10px; gap: 12px; }
+  .lineup__note { -webkit-line-clamp: 3; }
 }
 
 :root[lang='ar'] .lineup__name { line-height: 1.3; }

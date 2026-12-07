@@ -8,36 +8,7 @@ const sizes = {
   petek: [1220, 1473],
   raflar: [1220, 1518],
   suzme: [1220, 1499],
-  // Gerçek ürün fotoğrafları (stüdyo: scripts/photos/studio.py) ve dükkân galerisi
-  'urun/fistik-1': [1220, 1220],
-  'urun/ari-sutu-1': [1220, 1220],
-  'urun/ari-urunleri-karisimi-1': [1220, 1220],
-  'urun/bal-pekmezi-1': [1220, 1220],
-  'urun/balmumu-1': [1220, 1220],
-  'urun/dibek-kahvesi-1': [1220, 1220],
-  'urun/ince-kabuklu-ceviz-1': [1220, 1220],
-  'urun/karakovan-1': [1220, 1220],
-  'urun/karakovan-2': [1220, 1220],
-  'urun/kaya-bali-1': [1220, 1220],
-  'urun/krem-1': [1220, 1220],
-  'urun/kurt-kahvesi-1': [1220, 1220],
-  'urun/cerceve-1': [1220, 1220],
-  'urun/polen-1': [1220, 1220],
-  'urun/polenli-pergali-bal-1': [1220, 1220],
-  'urun/propolis-1': [1220, 1220],
-  'urun/sepet-karakovan-1': [1220, 1220],
-  'urun/kaya-bali-suzme-1': [1220, 1220],
-  'urun/kestane-1': [1220, 1220],
-  'urun/cam-bali-1': [1220, 1220],
-  'urun/sepet-karakovan-suzme-1': [1220, 1220],
-  'urun/suzme-yayla-1': [1220, 1220],
-  'urun/suzme-1': [1220, 1220],
-  'urun/sivi-menengic-1': [1220, 1220],
-  'urun/menengic-kahvesi-1': [1220, 1220],
-  'urun/ceviz-1': [1220, 1220],
-  'urun/tahin-1': [1220, 1220],
-  'urun/cember-bal-1': [1220, 1220],
-  'urun/pekmez-1': [1220, 1220],
+  // Ürün fotoğrafları 3:4 (scripts/photos/yeni_fotolar.py); boyutları photo() içinde varsayılan.
   'galeri/dukkan-1': [1220, 1627],
   'galeri/dukkan-2': [1220, 1627],
   'galeri/dukkan-3': [1220, 1627],
@@ -51,7 +22,7 @@ const sizes = {
 }
 
 export function photo(name) {
-  const [width, height] = sizes[name]
+  const [width, height] = sizes[name] ?? (name.startsWith('urun/') ? [1220, 1627] : undefined)
   return {
     src: `/images/${name}.jpg`,
     srcSet: `/images/${name}-640.webp 640w, /images/${name}-1220.webp 1220w`,

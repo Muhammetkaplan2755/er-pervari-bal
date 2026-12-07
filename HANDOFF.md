@@ -271,3 +271,18 @@ Caveman reviewer iki tur çalıştı; bulgular düzeltildi.
 ## 8 kavanoz görseli Codex astra ile baştan (2026-12-04)
 - pekmez, bal-pekmezi, sivi-menengic, kestane, cam-bali, ari-urunleri-karisimi, suzme-yayla, sepet-karakovan-suzme: `scripts/photos/studio_fix.py` (studio.py'deki sahneyi kullanır; maske kontur/taban eğrisiyle temizlenir, bez kapak korunur). studio.py yeniden çalıştırılırsa bu 8'i ezer → ardından studio_fix.py çalıştırılmalı.
 - Arı ürünleri karışımında parmağın örttüğü dar sol kenar, kavanozun kendi sağ kenarından örneklenerek tamamlandı (küçük rötuş).
+
+## 2026-12-07 — Yeni ürün fotoğrafları (arılık çekimleri) + yatay kartlar
+- Kaynak: `Desktop/balccı` (sahibin arılık sahasında çektiği fotoğraflar). `scripts/photos/yeni_fotolar.py` olduğu gibi kullanır: yalnız 3:4 kırpma, boyut, hafif netlik; arka plan değişmez. Çıktı 1220x1627 (photo.js `urun/*` için varsayılan 3:4).
+- 27 ürün yeni fotoğrafla; çok fotoğraflı: kaya balı 4, sepet karakovan 4, polenli pergalı 2, arı ürünleri karışımı 2, yerli ceviz 2.
+- Karakovan balı: sonradan gelen `kara kovan.jpeg` ile tek fotoğraf (eski kare stüdyo görselleri silindi); ana sayfadaki "Karakovan, petek ve süzme bal" vitrini de bu fotoğrafı kullanıyor.
+- Klasörde aynı bayt fotoğraflar: süzme kaya balı = süzme kestane balı; bal pekmezi = üzüm pekmezi; "Sepet karakovan6" = "sepet karakovan". Ürün karşılığı olmayan: `bal dilme.jpeg` (Ballı dilme ürünü katalogda yok), ekran görüntüsü.
+- Kart: Balparmak tarzı yatay (solda foto, sağda ad/not/boyut/fiyat/Sepete ekle). Çok fotoğraflı kartta telefonda kaydırma, farede üstüne gelince fotoğraflar 1,4 sn'de sırayla döner, noktalar gösterir.
+- Uyarı: `studio.py` / `studio_fix.py` çalıştırılırsa bu görsellerin üzerine eski stüdyo görselini yazar.
+
+## 2026-12-07 — Yeni fiyat listesi + sıralama
+- Fiyatlar ve sıra Supabase'e yazıldı (`products.variants`, `products.sort`); `src/data/products.js` oradan üretildi (`node --env-file=.env.development.local scripts/sync-products.mjs`).
+- Sıra: süzme kavanoz ballar → petekler → arı ürünleri → kahvaltılık → kahve (sahibin listesindeki sırayla).
+- Listede olmadığı için kaldırılan boyutlar: çiçek ve yayla 500 g, karakovan ve çember 1400 g, bal mumu 500 g, tahin 900 g (→ 1 kg 400 ₺), sıvı menengiç 750 g (→ 500 g / 1 kg).
+- Kaya balı listede iki kez farklı boyutlarla geçti; birleştirildi: 250 / 300 / 500 / 750 g / 1 kg.
+- Ballı dilme yeniden açıldı (1 kg 600 ₺, kahvaltılık), fotoğrafı `bal dilme.jpeg`. Açıklaması (TEYİT: içerik).

@@ -5,7 +5,7 @@
 export const showcase = [
   {
     cat: 'bal',
-    img: 'urun/karakovan-2',
+    img: 'urun/karakovan-1',
     title: { tr: 'Karakovan, petek ve süzme bal', en: 'Karakovan, comb and strained honey', ar: 'عسل كاراكوفان والشمع والمصفّى' },
     body: {
       tr: 'Arının kendi ördüğü karakovan peteğinden tenekede petek bala, kestaneden çama, kaya balından sepet karakovan süzmesine. Peteği kaşıkla kesip çiğnemek isteyene de kavanozdan akıtmak isteyene de tezgâhta bir bal var.',

@@ -1,6 +1,6 @@
 /* Ürün sayfası içeriği: fotoğraflar, kısa açıklama, bilgi satırları.
    images: public/images içindeki fotoğraf adları (ilk fotoğraf ana görsel olur).
-   Fotoğraflar sahibin "fotiler bal" klasöründen, stüdyo görünümüne getirildi (scripts/photos/studio.py).
+   Fotoğraflar sahibin "balccı" klasöründeki arılık çekimleri (scripts/photos/yeni_fotolar.py).
    feedPhoto: true ise ilk fotoğraf ürünün kendisini gösteriyor demektir; Google ve Meta
    kataloglarına yalnızca bunlar gönderilir.
    Sağlık/şifa, "organik", "%100 doğal" iddiası yazılmaz (Türk Gıda Kodeksi; proje kuralı).
@@ -42,15 +42,15 @@ export const productInfo = {
   karakovan: item('karakovan', t3(
     'Hazır temel petek kullanılmadan, arının kendi ördüğü mumla oluşan doğal karakovan peteği. Kalın, düzensiz kesitli; balıyla birlikte mumu da çiğnenir.',
     'Natural karakovan comb built entirely by the bees, without a foundation sheet. Thick and irregular; you chew the wax together with the honey.',
-    'شمع كاراكوفان طبيعي يبنيه النحل بالكامل دون أساس جاهز. سميك وغير منتظم؛ يُمضغ الشمع مع العسل.'), comb(PERVARI), 2),
+    'شمع كاراكوفان طبيعي يبنيه النحل بالكامل دون أساس جاهز. سميك وغير منتظم؛ يُمضغ الشمع مع العسل.'), comb(PERVARI)),
   'sepet-karakovan': item('sepet-karakovan', t3(
     'Örme sepet biçimindeki geleneksel kovandan alınan petek bal; petek, temel levha olmadan arının kendi mumundan.',
     'Comb honey from a traditional woven-basket hive; the bees build the comb from their own wax, without a foundation sheet.',
-    'عسل بالشمع من خلية السلة التقليدية؛ يبني النحل الشمع بنفسه دون أساس.'), comb()),
+    'عسل بالشمع من خلية السلة التقليدية؛ يبني النحل الشمع بنفسه دون أساس.'), comb(), 4),
   'kaya-bali': item('kaya-bali', t3(
     'Petekli kaya balı. Bölge ve hasat bilgisi için bize sorun. [TEYİT]',
     'Rock honey in the comb. Ask us about region and harvest. [TEYİT]',
-    'عسل الصخور بالشمع. اسألنا عن المنطقة والقطف.'), comb()),
+    'عسل الصخور بالشمع. اسألنا عن المنطقة والقطف.'), comb(), 4),
   'cember-bal': item('cember-bal', t3(
     'Yuvarlak çember içinde örülmüş, bütün hâlinde petek bal. Kesilmeden, olduğu gibi satılır.',
     'A whole comb built inside a round frame, sold uncut as it is.',
@@ -58,7 +58,7 @@ export const productInfo = {
   'polenli-pergali-bal': item('polenli-pergali-bal', t3(
     'Hücrelerinde bal ile birlikte polen ve perga (arı ekmeği) bulunan petek bal. Renkli gözler polen ve pergadır.',
     'Comb honey with pollen and bee bread (perga) stored in the cells next to the honey. The coloured cells are pollen and perga.',
-    'عسل بالشمع تحتوي خلاياه على حبوب اللقاح وخبز النحل إلى جانب العسل.'), comb()),
+    'عسل بالشمع تحتوي خلاياه على حبوب اللقاح وخبز النحل إلى جانب العسل.'), comb(), 2),
   suzme: item('suzme', t3(
     'Pervari yaylasının çiçek balı, peteğinden süzülüp Er Pervari etiketli cam kavanoza dolduruluyor. Akışkan ve berrak.',
     'Blossom honey from the Pervari highlands, strained from the comb into an Er Pervari labelled glass jar. Runny and clear.',
@@ -94,7 +94,7 @@ export const productInfo = {
   'ari-urunleri-karisimi': item('ari-urunleri-karisimi', t3(
     'Arı ürünlerinin bir arada olduğu karışım, cam kavanozda. İçeriği için bize sorun. [TEYİT: içerik ve oranlar]',
     'A blend of bee products in a glass jar. Ask us about the contents. [TEYİT]',
-    'خليط من منتجات النحل في برطمان زجاجي. اسألنا عن المكونات.'), [['pack', GLASS], ['keep', KEEP_DRY], ['allergen', POLLEN]]),
+    'خليط من منتجات النحل في برطمان زجاجي. اسألنا عن المكونات.'), [['pack', GLASS], ['keep', KEEP_DRY], ['allergen', POLLEN]], 2),
   propolis: item('propolis', t3(
     'Propolis, küçük cam kavanozda. Arıların bitki reçinelerinden topladığı, keskin kokulu ve yapışkan bir maddedir.',
     'Propolis in a small glass jar: the sharp-smelling, sticky resin bees gather from plants.',
@@ -134,7 +134,7 @@ export const productInfo = {
   ceviz: item('ceviz', t3(
     'Yerli, kabuklu ceviz. Kırıp çerez olarak, kahvaltıda balla ya da tatlılarda. [TEYİT: yöre]',
     'Local walnuts in the shell: as a snack, with honey at breakfast or in desserts. [TEYİT]',
-    'جوز محلي بقشره: كوجبة خفيفة أو مع العسل أو في الحلويات.'), [['keep', KEEP_DRY], ['allergen', WALNUT]]),
+    'جوز محلي بقشره: كوجبة خفيفة أو مع العسل أو في الحلويات.'), [['keep', KEEP_DRY], ['allergen', WALNUT]], 2),
   pekmez: item('pekmez', t3(
     'Üzüm pekmezi. Tek başına ya da tahinle karıştırıp kahvaltıda; kış sofralarının klasiği.',
     'Grape molasses, on its own or mixed with tahini at breakfast; a winter classic.',
@@ -143,6 +143,10 @@ export const productInfo = {
     'Bal pekmezi, kavanozda. İçeriği ve kullanımı için bize sorun. [TEYİT]',
     'Bal pekmezi (molasses) in a jar. Ask us about contents and use. [TEYİT]',
     'دبس البال في برطمان. اسألنا عن المكونات والاستخدام.'), [['keep', t3('Oda sıcaklığında, ağzı kapalı.', 'Room temperature, lid closed.', 'في درجة حرارة الغرفة، مغلقًا.')]]),
+  'balli-dilme': item('balli-dilme', t3(
+    'Ballı dilme, küp küp kesilmiş hâlde kapalı kapta. İçeriği için bize sorun. [TEYİT: içerik]',
+    'Ballı dilme, cut into cubes, in a sealed tray. Ask us about the contents. [TEYİT]',
+    'باللي ديلمه مقطّع مكعبات في علبة مغلقة. اسألنا عن المكونات.'), [['keep', KEEP_DRY]]),
   tahin: item('tahin', t3(
     'Yerli tahin. Pekmez ya da balla karıştırıp kahvaltıda; humus ve tatlılarda. Üstte toplanan yağ doğaldır, karıştırarak kullanın.',
     'Local tahini: with molasses or honey at breakfast, in hummus and desserts. Oil on top is natural; stir before use.',
