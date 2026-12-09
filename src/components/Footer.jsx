@@ -48,7 +48,7 @@ export default function Footer() {
         {/* Satıcı künyesi (6563 sayılı Kanun md. 3). Yalnızca doldurulmuş alanlar görünür;
             boş ([TEYİT …]) alanlar build sırasında uyarı verir (scripts/prerender.mjs). */}
         <p className="footer__legal" lang="tr">
-          {[SELLER.title, SELLER.email, SELLER.taxOffice && SELLER.taxNo && `${SELLER.taxOffice} / ${SELLER.taxNo}`, SELLER.mersis && `MERSİS ${SELLER.mersis}`]
+          {[SELLER.title, SELLER.email, SELLER.taxNo && (SELLER.taxOffice ? `${SELLER.taxOffice} / ${SELLER.taxNo}` : `Vergi no ${SELLER.taxNo}`), SELLER.mersis && `MERSİS ${SELLER.mersis}`]
             .filter((v) => v && !String(v).includes('[TEYİT'))
             .join(' · ')}
         </p>

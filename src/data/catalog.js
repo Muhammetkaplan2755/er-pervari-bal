@@ -6,9 +6,9 @@
 
 import { products } from './products.js'
 
-/* Uluslararası biçimde, başında + ve boşluk olmadan: 0553 663 58 64 → 905536635864 */
-export const WHATSAPP_NUMBER = '905536635864'
-export const WHATSAPP_DISPLAY = '0553 663 58 64'
+/* Uluslararası biçimde, başında + ve boşluk olmadan: 0538 269 19 10 → 905382691910 (Zehra Eryılmaz) */
+export const WHATSAPP_NUMBER = '905382691910'
+export const WHATSAPP_DISPLAY = '0538 269 19 10'
 
 export const SHIPPING = {
   fee: 150, // ₺

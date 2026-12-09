@@ -58,7 +58,7 @@ ${rows}
 ${docHtml('on-bilgilendirme-formu')}
 ${docHtml('mesafeli-satis-sozlesmesi')}
 </div>
-<p style="font-size:12px;color:#6e5c46;margin:24px 0 0">${esc(SELLER.title)} · ${esc(SELLER.address)} · ${esc(SELLER.phone)} · ${esc(SELLER.email)}</p>
+<p style="font-size:12px;color:#6e5c46;margin:24px 0 0">${[SELLER.title, SELLER.address, SELLER.phone, SELLER.email].filter(Boolean).map(esc).join(' · ')}</p>
 </td></tr></table></td></tr></table></body></html>`
 }
 

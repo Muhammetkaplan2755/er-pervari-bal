@@ -36,8 +36,8 @@ export const S = {
   'hero.note1': { tr: "Gaziantep Bakırcılar Çarşısı'nda", en: 'In Gaziantep’s Coppersmiths’ Bazaar', ar: 'في سوق النحاسين بغازي عنتاب' },
   'hero.note2': { tr: '32A numaralı dükkan', en: 'shop number 32A', ar: 'المحل رقم 32A' },
   'hero.title1': { tr: "Pervari'nin balı,", en: 'Honey from Pervari,', ar: 'عسل بيرواري،' },
-  'hero.title2': { tr: "Antep'in", en: 'in Antep’s', ar: 'في سوق' },
-  'hero.title3': { tr: 'çarşısında', en: 'bazaar', ar: 'عنتاب' },
+  'hero.title2': { tr: "Gaziantep'in", en: 'in Gaziantep’s', ar: 'في سوق' },
+  'hero.title3': { tr: 'çarşısında', en: 'bazaar', ar: 'غازي عنتاب' },
   'film.visitBody': {
     tr: 'Gaziantep’te Bakırcılar Çarşısı, No: 32A’da tadabilirsiniz. WhatsApp siparişlerini Türkiye’nin her yerine gönderiyoruz.',
     en: 'Taste the honey at No. 32A in Gaziantep’s Coppersmiths’ Bazaar. We ship WhatsApp orders across Türkiye.',

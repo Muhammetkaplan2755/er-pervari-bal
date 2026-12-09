@@ -9,17 +9,18 @@
 
 export const SELLER = {
   brand: 'Er Pervari Bal',
-  title: '[TEYİT: şirket / şahıs işletmesi unvanı]',
-  address: 'Bakırcılar Çarşısı No: 32A, Gaziantep',
-  phone: '0553 663 58 64 [TEYİT: gerçek numara]',
-  email: '[TEYİT: e-posta adresi]',
-  taxOffice: '[TEYİT: vergi dairesi]',
-  taxNo: '[TEYİT: vergi / T.C. kimlik no]',
-  mersis: '[TEYİT: MERSİS no, varsa]',
-  shipWithin: '[TEYİT: örn. 1–3 iş günü]',
+  // Unvan, adres ve vergi kimlik no: Şahinbey Belediyesi işyeri açma ve çalışma ruhsatı (21.01.2026 - 44).
+  title: 'Zehra Eryılmaz — Er Pervari Bal (şahıs işletmesi)',
+  address: 'Alaybey Mah. Nacar Çarşı Cad. No: 32A (Bakırcılar Çarşısı), Şahinbey / Gaziantep',
+  phone: '0538 269 19 10',
+  email: '', // sahibi sonra ekleyecek; boşken e-posta satırları görünmez
+  taxOffice: '', // sahibi sonra ekleyecek
+  taxNo: '21053092316', // sahibine göre vergi levhasındaki no = T.C. kimlik no
+  mersis: null, // şahıs işletmesi: MERSİS numarası yok
+  shipWithin: '1–3 iş günü',
 }
 
-export const LEGAL_UPDATED = '2026-11-23'
+export const LEGAL_UPDATED = '2026-12-09'
 
 const S = SELLER
 
@@ -28,9 +29,9 @@ const sellerList = [
   `Marka: ${S.brand}`,
   `Adres: ${S.address}`,
   `Telefon: ${S.phone}`,
-  `E-posta: ${S.email}`,
-  `Vergi dairesi / no: ${S.taxOffice} / ${S.taxNo}`,
-  `MERSİS: ${S.mersis}`,
+  ...(S.email ? [`E-posta: ${S.email}`] : []),
+  S.taxOffice ? `Vergi dairesi / no: ${S.taxOffice} / ${S.taxNo}` : `Vergi no: ${S.taxNo}`,
+  ...(S.mersis ? [`MERSİS: ${S.mersis}`] : []),
 ]
 
 const caymaSections = [
@@ -38,7 +39,7 @@ const caymaSections = [
     h: 'Cayma hakkı',
     p: [
       'Alıcı, malı teslim aldığı günden itibaren 14 (on dört) gün içinde hiçbir gerekçe göstermeden ve cezai şart ödemeden sözleşmeden cayabilir.',
-      `Cayma bildirimi bu süre içinde ${S.email} adresine e-posta ile, ${S.phone} numarasına WhatsApp mesajıyla ya da yazılı olarak ${S.address} adresine yapılabilir. Bildirimde ad soyad, sipariş numarası ve iade edilecek ürün yazılmalıdır.`,
+      `Cayma bildirimi bu süre içinde ${S.email ? `${S.email} adresine e-posta ile, ` : ''}${S.phone} numarasına WhatsApp mesajıyla ya da yazılı olarak ${S.address} adresine yapılabilir. Bildirimde ad soyad, sipariş numarası ve iade edilecek ürün yazılmalıdır.`,
     ],
   },
   {
@@ -206,7 +207,7 @@ export const legalDocs = [
         h: 'Haklarınız (KVKK md. 11)',
         p: [
           'Kişisel verinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme, aktarıldığı tarafları öğrenme, itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz.',
-          `Başvurularınızı ${S.email} adresine e-posta ile veya ${S.address} adresine yazılı olarak iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz yanıtlanır.`,
+          `Başvurularınızı ${S.email ? `${S.email} adresine e-posta ile veya ` : ''}${S.address} adresine yazılı olarak iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz yanıtlanır.`,
         ],
       },
     ],

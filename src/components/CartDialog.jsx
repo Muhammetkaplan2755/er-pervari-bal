@@ -260,7 +260,7 @@ export default function CartDialog() {
                 <details className="cart__preinfo" lang="tr">
                   <summary>{t('cart.preinfo')}</summary>
                   <dl>
-                    <div><dt>Satıcı</dt><dd>{SELLER.title} ({SELLER.brand}), {SELLER.address} · {SELLER.phone} · {SELLER.email}</dd></div>
+                    <div><dt>Satıcı</dt><dd>{SELLER.title} ({SELLER.brand}), {[SELLER.address, SELLER.phone, SELLER.email].filter(Boolean).join(' · ')}</dd></div>
                     <div><dt>Ürünler</dt><dd>{cart.items.map((i) => `${i.qty} × ${trText(i.product.name)} ${trText(i.variant.label)} — ${formatTL(i.total)}`).join('; ')}</dd></div>
                     <div><dt>Toplam (KDV dahil)</dt><dd>{formatTL(cart.subtotal)} + kargo {cart.shipping === 0 ? 'ücretsiz' : formatTL(cart.shipping)} = {formatTL(cart.total)}</dd></div>
                     <div><dt>Ödeme</dt><dd>{card ? 'Kredi / banka kartı (iyzico, 3D Secure)' : PAYMENT_METHODS.find((m) => m.id === form.payment)?.tr}</dd></div>
