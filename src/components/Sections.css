@@ -112,8 +112,6 @@ figcaption {
 .footer__brand svg { width: 20px; height: 20px; color: var(--accent); }
 .footer__brand-col p { margin-top: 8px; }
 .footer__brand-col address { margin-top: 4px; font-style: normal; }
-.footer__legal { font-size: var(--text-small); line-height: 1.5; color: var(--ink-faint); }
-.footer__legal:empty { display: none; }
 .footer__col h2 { font-size: var(--text-small); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
 :root[lang='ar'] .footer__col h2 { text-transform: none; }
 .footer__col ul { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }

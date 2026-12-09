@@ -1,4 +1,3 @@
-import { SELLER } from '../data/legal.js'
 import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '../data/catalog.js'
 import { useI18n } from '../i18n/I18nContext.jsx'
 import { pageHref } from '../router.js'
@@ -45,13 +44,8 @@ export default function Footer() {
         <span className="footer__brand"><Logo /> Er Pervari Bal</span>
         <p>{t('foot.tagline')}</p>
         <address lang="tr">Bakırcılar Çarşısı, No: 32A, Gaziantep</address>
-        {/* Satıcı künyesi (6563 sayılı Kanun md. 3). Yalnızca doldurulmuş alanlar görünür;
-            boş ([TEYİT …]) alanlar build sırasında uyarı verir (scripts/prerender.mjs). */}
-        <p className="footer__legal" lang="tr">
-          {[SELLER.title, SELLER.email, SELLER.taxNo && (SELLER.taxOffice ? `${SELLER.taxOffice} / ${SELLER.taxNo}` : `Vergi no ${SELLER.taxNo}`), SELLER.mersis && `MERSİS ${SELLER.mersis}`]
-            .filter((v) => v && !String(v).includes('[TEYİT'))
-            .join(' · ')}
-        </p>
+        {/* Satıcı künyesi (ad, vergi no) sahibinin isteğiyle alt bilgiden kaldırıldı;
+            6563 sayılı Kanun md. 3 bilgileri yasal sayfalarda (src/data/legal.js) duruyor. */}
       </div>
 
       {cols.map((col) => (

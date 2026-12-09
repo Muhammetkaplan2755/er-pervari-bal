@@ -14,7 +14,7 @@ Google bunu fark edince profili askıya alabiliyor.
 1. https://business.google.com adresine dükkanın Google hesabıyla girin → "İşletmenizi ekleyin".
 2. İşletme adı: **Er Pervari Bal** (tabeladaki adla birebir aynı olsun; araya "en iyi bal" gibi kelime eklemeyin, kural ihlali).
 3. Adres: **Alaybey Mah. Nacar Çarşı Cad. No: 32A, Şahinbey / Gaziantep** (ruhsattaki adres; Bakırcılar Çarşısı). Haritadaki iğneyi dükkanın kapısına taşıyın.
-4. Telefon: **0538 269 19 10** (sitedeki ve WhatsApp sipariş numarasıyla aynı).
+4. Telefon: **0536 263 33 35** (sitedeki ve WhatsApp sipariş numarasıyla aynı).
 5. Web sitesi: **https://pervaribal.com.tr**
 6. Doğrulama: Google genelde video ya da posta kartıyla doğrular. Video istenirse: tabela, kapı numarası 32A, içerideki raflar ve kasa tek çekimde görünsün.
 
@@ -75,7 +75,7 @@ Profil açılınca Google size kısa bir "yorum bağlantısı" verir. Sipariş t
 Google; profil, site, Instagram, kargo etiketi ve rehber sitelerindeki bilgileri karşılaştırır. Hepsinde birebir aynı yazın:
 - Ad: **Er Pervari Bal**
 - Adres: **Alaybey Mah. Nacar Çarşı Cad. No: 32A (Bakırcılar Çarşısı), Şahinbey / Gaziantep**
-- Telefon: **0538 269 19 10**
+- Telefon: **0536 263 33 35**
 - Web: **https://pervaribal.com.tr**
 
 Instagram biyografisine site adresini ve "Bakırcılar Çarşısı No: 32A" bilgisini ekleyin.

@@ -12,7 +12,7 @@ export const SELLER = {
   // Unvan, adres ve vergi kimlik no: Şahinbey Belediyesi işyeri açma ve çalışma ruhsatı (21.01.2026 - 44).
   title: 'Zehra Eryılmaz — Er Pervari Bal (şahıs işletmesi)',
   address: 'Alaybey Mah. Nacar Çarşı Cad. No: 32A (Bakırcılar Çarşısı), Şahinbey / Gaziantep',
-  phone: '0538 269 19 10',
+  phone: '0536 263 33 35',
   email: '', // sahibi sonra ekleyecek; boşken e-posta satırları görünmez
   taxOffice: '', // sahibi sonra ekleyecek
   taxNo: '21053092316', // sahibine göre vergi levhasındaki no = T.C. kimlik no

@@ -87,7 +87,9 @@
   width: 36px;
   height: 36px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 16%);
+  /* Instagram marka degradesi */
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  color: #fff;
 }
 .hero__ig svg { width: 18px; height: 18px; }
 .hero__proof-text { display: grid; font-size: var(--text-small); line-height: 1.4; color: #f5f1ea; }
