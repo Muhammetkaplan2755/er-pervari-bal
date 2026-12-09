@@ -13,9 +13,9 @@ Google bunu fark edince profili askıya alabiliyor.
 **Kurulum**
 1. https://business.google.com adresine dükkanın Google hesabıyla girin → "İşletmenizi ekleyin".
 2. İşletme adı: **Er Pervari Bal** (tabeladaki adla birebir aynı olsun; araya "en iyi bal" gibi kelime eklemeyin, kural ihlali).
-3. Adres: **Bakırcılar Çarşısı No: 32A, Şahinbey / Gaziantep** (TEYİT: ilçe ve posta kodu). Haritadaki iğneyi dükkanın kapısına taşıyın.
-4. Telefon: dükkanın gerçek WhatsApp numarası (TEYİT — sitede şu an 0553 663 58 64 yer tutucu olarak duruyor; ikisi aynı olmalı).
-5. Web sitesi: alan adı alınınca girilecek. O zamana kadar Instagram adresi yazılabilir.
+3. Adres: **Alaybey Mah. Nacar Çarşı Cad. No: 32A, Şahinbey / Gaziantep** (ruhsattaki adres; Bakırcılar Çarşısı). Haritadaki iğneyi dükkanın kapısına taşıyın.
+4. Telefon: **0538 269 19 10** (sitedeki ve WhatsApp sipariş numarasıyla aynı).
+5. Web sitesi: **https://pervaribal.com.tr**
 6. Doğrulama: Google genelde video ya da posta kartıyla doğrular. Video istenirse: tabela, kapı numarası 32A, içerideki raflar ve kasa tek çekimde görünsün.
 
 **Kategori önerileri (TEYİT — Google'ın listesinden en yakınını seçin)**
@@ -74,28 +74,28 @@ Profil açılınca Google size kısa bir "yorum bağlantısı" verir. Sipariş t
 
 Google; profil, site, Instagram, kargo etiketi ve rehber sitelerindeki bilgileri karşılaştırır. Hepsinde birebir aynı yazın:
 - Ad: **Er Pervari Bal**
-- Adres: **Bakırcılar Çarşısı No: 32A, Gaziantep** (TEYİT: ilçe/posta kodu)
-- Telefon: gerçek numara (TEYİT)
+- Adres: **Alaybey Mah. Nacar Çarşı Cad. No: 32A (Bakırcılar Çarşısı), Şahinbey / Gaziantep**
+- Telefon: **0538 269 19 10**
+- Web: **https://pervaribal.com.tr**
 
 Instagram biyografisine site adresini ve "Bakırcılar Çarşısı No: 32A" bilgisini ekleyin.
 
-## 6. Alan adı alınınca (site tarafı hazır, sadece aç-kapa)
+## 6. Alan adı ve Search Console
 
-1. Alan adını alın (ör. erpervaribal.com — TEYİT, müsaitliğe bakın) ve siteyi Netlify ya da Vercel'e yükleyin (ikisinin ayarı projede hazır).
-2. `src/data/site.js` içindeki `SITE_URL`'yi doldurun, `npm run build` çalıştırın. Bu, otomatik olarak şunları üretir:
-   - her sayfa için canonical adres ve paylaşım bilgileri,
-   - `sitemap.xml` (tüm sayfalar ve ürünler),
-   - Google ve Meta için ürün listeleri (`dist/feeds/google-merchant.xml`, `dist/feeds/meta-catalog.csv`).
-3. `public/robots.txt` içindeki `Sitemap:` satırının başındaki `#`'yi kaldırıp alan adını yazın.
-4. **Google Search Console** (https://search.google.com/search-console): alan adını ekleyin, DNS ile doğrulayın, "Site haritaları"na `sitemap.xml` girin. Birkaç gün sonra hangi aramalarda göründüğünüzü buradan izlersiniz.
-5. **Google İşletme Profili**'ne web sitesi adresini girin.
+Site 2026-12-09'da **https://pervaribal.com.tr** adresinde yayına çıktı (Netlify; DNS Güzel Hosting'de).
+Canonical adresler, `sitemap.xml`, robots.txt'teki Sitemap satırı ve ürün feed'leri build'de otomatik üretiliyor.
+
+1. **Google Search Console** (https://search.google.com/search-console): "Alan" (Domain) mülkü olarak `pervaribal.com.tr` ekleyin.
+   Google'ın verdiği `google-site-verification=…` TXT kaydını Güzel Hosting → DNS Yönetimi'ne girin (Tür: TXT, Ad: `@`), sonra "Doğrula".
+2. "Site haritaları"na `https://pervaribal.com.tr/sitemap.xml` girin.
+3. "URL denetimi"nde ana sayfayı yazıp "Dizine eklenmesini iste" deyin. Birkaç gün sonra hangi aramalarda göründüğünüzü buradan izlersiniz.
+4. **Google İşletme Profili**'ne web sitesi adresini girin.
 
 ## 7. Google Alışveriş ve Meta (Instagram/WhatsApp) kataloğu
 
-- **Google Merchant Center** (https://merchants.google.com): işletmeyi ve alan adını doğrulayın → "Ürünler → Feed ekle" → `https://ALAN-ADINIZ/feeds/google-merchant.xml` adresini "zamanlanmış getirme" olarak verin. Ücretsiz listeleme ile ürünler Google Alışveriş sekmesinde görünür.
-  - Şu an fotoğrafı olmayan ürünler (polen, tahin, pekmez, fıstık, kutular) feed'e girmiyor; gerçek fotoğrafları gelince otomatik eklenir.
-  - Fiyatlar sitedeki fiyatlarla aynı olmalı (TEYİT — fiyatlar şu an geçici).
-- **Meta Commerce Manager**: katalog oluşturun → veri kaynağı olarak `https://ALAN-ADINIZ/feeds/meta-catalog.csv`. Aynı katalog WhatsApp Business kataloğu ve Instagram ürün etiketleri için kullanılabilir.
+- **Google Merchant Center** (https://merchants.google.com): işletmeyi ve alan adını doğrulayın → "Ürünler → Feed ekle" → `https://pervaribal.com.tr/feeds/google-merchant.xml` adresini "zamanlanmış getirme" olarak verin. Ücretsiz listeleme ile ürünler Google Alışveriş sekmesinde görünür.
+  - Feed her build'de veritabanındaki güncel fiyatlarla yeniden üretilir.
+- **Meta Commerce Manager**: katalog oluşturun → veri kaynağı olarak `https://pervaribal.com.tr/feeds/meta-catalog.csv`. Aynı katalog WhatsApp Business kataloğu ve Instagram ürün etiketleri için kullanılabilir.
 
 ## 8. Ölçmek
 
