@@ -2,6 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /yonetim
 Disallow: /odeme
-
-# Alan adı belli olunca ekleyin:
-# Sitemap: https://ALAN-ADI/sitemap.xml
+# Sitemap satırını build ekler (scripts/prerender.mjs, SITE_URL'den).
