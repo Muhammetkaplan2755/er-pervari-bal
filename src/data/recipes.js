@@ -9,7 +9,7 @@ export const recipes = [
     buy: [['suzme', '500g'], ['fistik', '500g']],
     title: { tr: 'Ballı fıstıklı içecek', en: 'Honey pistachio shake', ar: 'مشروب العسل بالفستق' },
     intro: {
-      tr: 'Dükkanda hazırladığımız içeceğin evde yapılan hali.',
+      tr: 'İş yerimizde hazırladığımız içeceğin evde yapılan hali.',
       en: 'The home version of the shake we make in the shop.',
       ar: 'نسخة منزلية من المشروب الذي نحضّره في المتجر.',
     },

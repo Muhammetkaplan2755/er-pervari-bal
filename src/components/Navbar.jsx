@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { useCart } from '../cart/CartContext.jsx'
-import { CATEGORIES, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '../data/catalog.js'
+import { CATEGORIES, SHIPPING, WHATSAPP_DISPLAY, WHATSAPP_LINK, formatTL } from '../data/catalog.js'
 import { LANGS, useI18n } from '../i18n/I18nContext.jsx'
 import { pageHref } from '../router.js'
-import { Bag, Close, Logo, Menu, WhatsApp } from './icons.jsx'
+import { Bag, Close, Menu, WhatsApp } from './icons.jsx'
 import './Navbar.css'
 
 const links = [
+  { key: 'nav.story', href: '/#hikaye' },
   { key: 'nav.karakovan', href: '/#karakovan' },
   { key: 'nav.recipes', href: pageHref('tarifler') },
   { key: 'nav.journal', href: pageHref('gunluk') },
@@ -77,18 +78,26 @@ export default function Navbar() {
   return (
     <>
       <div className="topbar">
-        <span lang="tr">Bakırcılar Çarşısı No: 32A, Gaziantep</span>
-        <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
+        {/* Kayan duyuru: ikinci kopya yalnızca döngüyü kesintisiz göstermek için (ekran okuyucuya gizli). */}
+        <div className="topbar__marquee">
+          {[false, true].map((copy) => (
+            <p key={String(copy)} className="topbar__track" aria-hidden={copy || undefined}>
+              <span>{t('top.ship', formatTL(SHIPPING.freeOver))}</span>
+              <span lang="tr">Bakırcılar Çarşısı No: 32A, Gaziantep</span>
+            </p>
+          ))}
+        </div>
+        <a className="topbar__wa" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
           <WhatsApp aria-hidden="true" />
           <span dir="ltr">{WHATSAPP_DISPLAY}</span>
         </a>
       </div>
 
-      <header className="nav">
+      <header className={`nav${open ? ' nav--open' : ''}`}>
         <div className="nav__bar">
           <a className="nav__brand" href="/">
-            <Logo className="nav__logo" />
-            <span>Er Pervari <b>Bal</b></span>
+            {/* Sahibin logosu (scripts/photos/logo.py ile zemini saydam). */}
+            <img className="nav__logo" src="/images/logo/er-pervari-logo.webp" width="720" height="429" alt="Er Pervari Bal" fetchPriority="high" />
           </a>
 
           <div className="nav__actions">
@@ -128,20 +137,33 @@ export default function Navbar() {
           </ul>
         </nav>
 
+        {/* Telefonda menü: ekranın solundan açılan panel (Arapçada sağdan); arkası karartılır. */}
         {open && (
-          <div className="nav__sheet" id="nav-sheet" ref={sheetRef}>
-            <ul>
-              {links.map((link) => (
-                <li key={link.key}>
-                  <a href={link.href} onClick={() => setOpen(false)}>{t(link.key)}</a>
-                </li>
-              ))}
-            </ul>
-            <LangSwitch className="nav__sheet-lang" />
-            <a className="btn btn--ink nav__sheet-cta" href="/#urunler" onClick={() => setOpen(false)}>
-              {t('nav.order')}
-            </a>
-          </div>
+          <>
+            <button type="button" className="nav__scrim" tabIndex={-1} aria-label={t('nav.menuClose')} onClick={() => setOpen(false)} />
+            <div className="nav__sheet" id="nav-sheet" ref={sheetRef} role="dialog" aria-modal="true" aria-label={t('nav.primary')}>
+              <div className="nav__sheet-head">
+                <img className="nav__sheet-logo" src="/images/logo/er-pervari-logo.webp" width="720" height="429" alt="" />
+                <button type="button" className="nav__burger" aria-label={t('nav.menuClose')} onClick={() => setOpen(false)}><Close /></button>
+              </div>
+              <ul className="nav__sheet-cats">
+                {CATEGORIES.map((cat) => (
+                  <li key={cat.id}><a href={catHref(cat.id)} onClick={() => setOpen(false)}>{pick(cat)}</a></li>
+                ))}
+              </ul>
+              <ul>
+                {links.map((link) => (
+                  <li key={link.key}>
+                    <a href={link.href} onClick={() => setOpen(false)}>{t(link.key)}</a>
+                  </li>
+                ))}
+              </ul>
+              <LangSwitch className="nav__sheet-lang" />
+              <a className="btn btn--ink nav__sheet-cta" href="/#urunler" onClick={() => setOpen(false)}>
+                {t('nav.order')}
+              </a>
+            </div>
+          </>
         )}
       </header>
     </>

@@ -6,6 +6,7 @@ import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import Karakovan from './components/Karakovan.jsx'
 import Products from './components/Products.jsx'
+import Story from './components/Story.jsx'
 import { ShopGallery, Showcase, TrustStrip } from './components/Showcase.jsx'
 import NatureVideo, { VideoWall } from './components/NatureVideo.jsx'
 import Quiz from './components/Quiz.jsx'
@@ -43,6 +44,7 @@ function Home() {
       <TrustStrip />
       <Products />
       <Showcase />
+      <Story />
       <NatureVideo />
       <Karakovan />
       <Quiz />

@@ -25,7 +25,9 @@ export const S = {
   'nav.recipes': { tr: 'Tarifler', en: 'Recipes', ar: 'وصفات' },
   'nav.journal': { tr: 'Günlük', en: 'Journal', ar: 'اليوميات' },
   'nav.faq': { tr: 'SSS', en: 'FAQ', ar: 'الأسئلة' },
-  'nav.visit': { tr: 'Dükkan', en: 'Shop', ar: 'المتجر' },
+  'nav.visit': { tr: 'İş yeri', en: 'Shop', ar: 'المتجر' },
+  'nav.story': { tr: 'Hikayemiz', en: 'Our story', ar: 'قصتنا' },
+  'top.ship': { tr: (min) => `${min} ve üzeri siparişlerde kargo ücretsiz`, en: (min) => `Free shipping on orders of ${min} or more`, ar: (min) => `شحن مجاني للطلبات من ${min} فأكثر` },
   'nav.order': { tr: 'Sipariş ver', en: 'Order now', ar: 'اطلب الآن' },
   'nav.cart': { tr: (n) => (n ? `Sepet, ${n} ürün` : 'Sepet, boş'), en: (n) => (n === 1 ? 'Cart, 1 item' : n ? `Cart, ${n} items` : 'Cart, empty'), ar: (n) => (n === 0 ? 'السلة فارغة' : n === 1 ? 'السلة، منتج واحد' : n === 2 ? 'السلة، منتجان' : n <= 10 ? `السلة، ${n} منتجات` : `السلة، ${n} منتجًا`) },
   'nav.menuOpen': { tr: 'Menüyü aç', en: 'Open menu', ar: 'افتح القائمة' },
@@ -34,7 +36,7 @@ export const S = {
 
   /* ---------- hero ---------- */
   'hero.note1': { tr: "Gaziantep Bakırcılar Çarşısı'nda", en: 'In Gaziantep’s Coppersmiths’ Bazaar', ar: 'في سوق النحاسين بغازي عنتاب' },
-  'hero.note2': { tr: '32A numaralı dükkan', en: 'shop number 32A', ar: 'المحل رقم 32A' },
+  'hero.note2': { tr: '32A numaralı iş yeri', en: 'shop number 32A', ar: 'المحل رقم 32A' },
   'hero.title1': { tr: "Pervari'nin balı,", en: 'Honey from Pervari,', ar: 'عسل بيرواري،' },
   'hero.title2': { tr: "Gaziantep'in", en: 'in Gaziantep’s', ar: 'في سوق' },
   'hero.title3': { tr: 'çarşısında', en: 'bazaar', ar: 'غازي عنتاب' },
@@ -70,8 +72,8 @@ export const S = {
   'kk.colFrame': { tr: 'Çerçeve', en: 'Frame', ar: 'الإطار' },
   'kk.photoAlt': { tr: 'Ahşap sepette yan yana dizilmiş, düzensiz kesitli karakovan petekleri', en: 'Karakovan combs with irregular cross-sections lined up in a wooden basket', ar: 'أقراص شمع كاراكوفان بمقاطع غير منتظمة مصفوفة في سلة خشبية' },
   'kk.photoCap': { tr: 'Karakovan petek: her dilimin kesiti farklı, çünkü her hücreyi arı kendisi ördü.', en: 'Karakovan comb: every slice looks different because the bees built each cell themselves.', ar: 'شمع كاراكوفان: كل شريحة مختلفة لأن النحل بنى كل خلية بنفسه.' },
-  'kk.frameAlt': { tr: 'Dükkan duvarında altıgen raflarda bal kavanozları, altında çerçeve petekler ve karakovan sepetleri', en: 'Honey jars on hexagonal shelves, framed combs below and karakovan baskets in front', ar: 'برطمانات عسل على رفوف سداسية، وتحتها إطارات الشمع وسلال كاراكوفان' },
-  'kk.frameCap': { tr: 'Duvarda çerçeve petekler, önde kubbeli sepetlerde karakovan. Dükkanda ikisini yan yana görüp seçebilirsiniz.', en: 'Framed combs on the wall, karakovan under the domed covers in front. In the shop you can compare them side by side.', ar: 'إطارات الشمع على الجدار، وكاراكوفان تحت الأغطية المقببة في الأمام. في المتجر يمكنك المقارنة بينهما.' },
+  'kk.frameAlt': { tr: 'İş yeri duvarında altıgen raflarda bal kavanozları, altında çerçeve petekler ve karakovan sepetleri', en: 'Honey jars on hexagonal shelves, framed combs below and karakovan baskets in front', ar: 'برطمانات عسل على رفوف سداسية، وتحتها إطارات الشمع وسلال كاراكوفان' },
+  'kk.frameCap': { tr: 'Duvarda çerçeve petekler, önde kubbeli sepetlerde karakovan. İş yerimizde ikisini yan yana görüp seçebilirsiniz.', en: 'Framed combs on the wall, karakovan under the domed covers in front. In the shop you can compare them side by side.', ar: 'إطارات الشمع على الجدار، وكاراكوفان تحت الأغطية المقببة في الأمام. في المتجر يمكنك المقارنة بينهما.' },
   'kk.keepLabel': { tr: 'Saklama:', en: 'Storage:', ar: 'الحفظ:' },
   'kk.keep': {
     tr: 'Oda sıcaklığında, ağzı kapalı kapta ve güneş almayan bir yerde saklayın. Buzdolabı balı daha çabuk şekerlendirir.',
@@ -79,10 +81,34 @@ export const S = {
     ar: 'احفظه في درجة حرارة الغرفة في وعاء مغلق بعيدًا عن الشمس. الثلاجة تُسرّع تبلور العسل.',
   },
 
+  /* ---------- hikayemiz (metin sahibinden, 2026-12-12) ---------- */
+  'story.eyebrow': { tr: 'Hikayemiz', en: 'Our story', ar: 'قصتنا' },
+  'story.title': { tr: "Pervari'nin yüksek yaylalarından", en: 'From the high pastures of Pervari', ar: 'من مراعي بيرواري العالية' },
+  'story.lede': {
+    tr: "Pervari'nin yüksek rakımlı yaylalarında, zengin bitki örtüsü arasında çalışan arılarımızın ürettiği doğal bal ve arı ürünlerini katkısız şekilde sizlere ulaştırıyoruz.",
+    en: 'We bring you the honey and bee products made by our bees on the high pastures of Pervari, among a rich variety of plants, with nothing added.',
+    ar: 'نوصل إليكم العسل ومنتجات النحل التي ينتجها نحلنا في مراعي بيرواري المرتفعة بين غطاء نباتي غني، دون أي إضافات.',
+  },
+  'story.place': {
+    tr: 'Pervari, Siirt ilinin kuzeydoğusunda yer alan, yüksek rakımlı ve dağlık bir ilçedir. İlçe merkezinin deniz seviyesinden yüksekliği yaklaşık 2100–2500 metredir.',
+    en: 'Pervari is a high, mountainous district in the north-east of Siirt province. The district centre lies at roughly 2,100–2,500 metres above sea level.',
+    ar: 'بيرواري منطقة جبلية مرتفعة في شمال شرق ولاية سيرت. يبلغ ارتفاع مركزها نحو 2100–2500 متر عن سطح البحر.',
+  },
+  'story.flowers': {
+    tr: "Pervari'nin yüksek rakımlı yaylalarında (özellikle Herekol Dağı ve Çemikari Yaylası çevresinde) arıcılığa ve balın aromasına doğrudan etki eden başlıca çiçekler:",
+    en: 'On the high pastures of Pervari (especially around Mount Herekol and the Çemikari plateau), the main flowers that shape beekeeping and the aroma of the honey are:',
+    ar: 'في مراعي بيرواري المرتفعة (خاصة حول جبل هيريكول وهضبة جميكاري)، أهم الأزهار التي تؤثر مباشرة في تربية النحل ونكهة العسل هي:',
+  },
+  'story.flowerList': {
+    tr: ['Geven', 'Yabani kekik', 'Üçgül', 'Yonca', 'Adaçayı', 'Ballıbaba', 'Peygamber çiçeği', 'Kenger'],
+    en: ['Milkvetch (geven)', 'Wild thyme', 'Clover', 'Alfalfa', 'Sage', 'Dead-nettle', 'Cornflower', 'Kenger (gundelia)'],
+    ar: ['القتاد', 'الزعتر البري', 'البرسيم', 'الفصة', 'المريمية', 'القراص الميت', 'زهرة الذرة', 'الكنغر'],
+  },
+
   /* ---------- products ---------- */
   'pr.title': { tr: 'Tezgahta ne var?', en: 'What’s on the counter?', ar: 'ماذا على البسطة؟' },
   'pr.desc': {
-    tr: 'Baldan başlayıp kahvaltı sofrasına uzanan kısa bir liste. Hepsini dükkanda görerek seçebilirsiniz.',
+    tr: 'Baldan başlayıp kahvaltı sofrasına uzanan kısa bir liste. Hepsini iş yerimizde görerek seçebilirsiniz.',
     en: 'A short list that starts with honey and ends at the breakfast table. You can see everything before you choose in the shop.',
     ar: 'قائمة قصيرة تبدأ بالعسل وتنتهي على مائدة الفطور. يمكنك رؤية كل شيء قبل الاختيار في المتجر.',
   },
@@ -239,7 +265,7 @@ export const S = {
   /* ---------- faq ---------- */
   'faq.title1': { tr: 'Sık sorulan', en: 'Frequently asked', ar: 'الأسئلة' },
   'faq.title2': { tr: 'sorular', en: 'questions', ar: 'الشائعة' },
-  'faq.desc': { tr: 'Dükkanda en çok sorulanlar. Cevabını bulamadığınız soruyu WhatsApp’tan sorabilirsiniz.', en: 'What people ask most at the counter. Anything else, ask us on WhatsApp.', ar: 'أكثر ما يُسأل عنه في المتجر. لأي سؤال آخر راسلنا عبر واتساب.' },
+  'faq.desc': { tr: 'İş yerimizde en çok sorulanlar. Cevabını bulamadığınız soruyu WhatsApp’tan sorabilirsiniz.', en: 'What people ask most at the counter. Anything else, ask us on WhatsApp.', ar: 'أكثر ما يُسأل عنه في المتجر. لأي سؤال آخر راسلنا عبر واتساب.' },
 
   /* ---------- reviews ---------- */
   'rev.title1': { tr: 'Müşterilerimiz', en: 'What customers', ar: 'ماذا يقول' },
@@ -254,7 +280,7 @@ export const S = {
     ar: 'اللافتة مكتوب عليها «Er Pervari — Eryılmaz Bal Dünyası». أقراص الشمع تحت الأغطية المقببة عند الباب، والبرطمانات على رفوف سداسية في الداخل.',
   },
   'visit.route': { tr: 'Yol tarifi al', en: 'Get directions', ar: 'احصل على الاتجاهات' },
-  'visit.photoAlt': { tr: 'Er Pervari Bal dükkanının girişi, önde kubbeli sepetlerde petek bal', en: 'Entrance of the Er Pervari Bal shop with comb honey under domed covers', ar: 'مدخل متجر إر بيرواري مع شمع العسل تحت أغطية مقببة' },
+  'visit.photoAlt': { tr: 'Er Pervari Bal iş yerinin girişi, önde kubbeli sepetlerde petek bal', en: 'Entrance of the Er Pervari Bal shop with comb honey under domed covers', ar: 'مدخل متجر إر بيرواري مع شمع العسل تحت أغطية مقببة' },
   'visit.mapLoad': { tr: 'Haritayı göster', en: 'Show the map', ar: 'اعرض الخريطة' },
   'visit.mapNote': { tr: 'Harita Google Haritalar’dan yüklenir.', en: 'The map loads from Google Maps.', ar: 'تُحمَّل الخريطة من خرائط Google.' },
   'visit.mapTitle': { tr: 'Bakırcılar Çarşısı, Gaziantep haritası', en: 'Map of the Coppersmiths’ Bazaar, Gaziantep', ar: 'خريطة سوق النحاسين، غازي عنتاب' },
@@ -270,7 +296,7 @@ export const S = {
   /* ---------- pages ---------- */
   'gd.title1': { tr: 'Bal', en: 'Honey', ar: 'دليل' },
   'gd.title2': { tr: 'rehberi', en: 'guide', ar: 'العسل' },
-  'gd.desc': { tr: 'Karakovan, sahte bal ve şekerlenme üzerine, dükkanda en çok sorulan sorulara açık ve dürüst cevaplar.', en: 'Plain, honest answers to the questions we hear most at the counter: karakovan, fake honey and crystallisation.', ar: 'إجابات واضحة وصادقة عن أكثر الأسئلة شيوعًا في المتجر: كاراكوفان، العسل المغشوش، والتبلور.' },
+  'gd.desc': { tr: 'Karakovan, sahte bal ve şekerlenme üzerine, iş yerimizde en çok sorulan sorulara açık ve dürüst cevaplar.', en: 'Plain, honest answers to the questions we hear most at the counter: karakovan, fake honey and crystallisation.', ar: 'إجابات واضحة وصادقة عن أكثر الأسئلة شيوعًا في المتجر: كاراكوفان، العسل المغشوش، والتبلور.' },
   'gd.eyebrow': { tr: 'Bal rehberi', en: 'Honey guide', ar: 'دليل العسل' },
   'gd.read': { tr: 'Yazıyı oku', en: 'Read the article', ar: 'اقرأ المقال' },
   'gd.more': { tr: 'Diğer rehber yazıları', en: 'More guides', ar: 'مقالات أخرى' },
@@ -288,7 +314,7 @@ export const S = {
   'rec.serves': { tr: (n) => `${n} kişilik`, en: (n) => `Serves ${n}`, ar: (n) => `لـ ${n} أشخاص` },
   'rec.buy': { tr: 'Malzemeleri sipariş et', en: 'Order the ingredients', ar: 'اطلب المكونات' },
 
-  'jr.title1': { tr: 'Dükkandan ve', en: 'From the shop', ar: 'من المتجر' },
+  'jr.title1': { tr: 'İş yerimizden ve', en: 'From the shop', ar: 'من المتجر' },
   'jr.title2': { tr: 'yayladan', en: 'and the highlands', ar: 'والمرتفعات' },
   'jr.desc': { tr: 'Hasat, tezgah ve kovanlardan notlar. Daha sık paylaşımlar Instagram’da.', en: 'Notes from the harvest, the counter and the hives. More often on Instagram.', ar: 'ملاحظات من الحصاد والبسطة والخلايا. المزيد على إنستغرام.' },
 

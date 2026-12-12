@@ -1,4 +1,4 @@
-import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '../data/catalog.js'
+import { WHATSAPP_DISPLAY, WHATSAPP_LINK } from '../data/catalog.js'
 import { useI18n } from '../i18n/I18nContext.jsx'
 import { pageHref } from '../router.js'
 import { Logo, SHOP } from './icons.jsx'
@@ -60,7 +60,7 @@ export default function Footer() {
       <div className="footer__col">
         <h2>{t('foot.contact')}</h2>
         <ul>
-          <li><a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" dir="ltr">WhatsApp {WHATSAPP_DISPLAY}</a></li>
+          <li><a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" dir="ltr">WhatsApp {WHATSAPP_DISPLAY}</a></li>
           <li><a href={SHOP.instagram} target="_blank" rel="noopener noreferrer" dir="ltr">Instagram {SHOP.handle}</a></li>
           <li><a href={SHOP.maps} target="_blank" rel="noopener noreferrer">{t('visit.route')}</a></li>
         </ul>

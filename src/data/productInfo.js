@@ -36,13 +36,13 @@ const comb = (origin) => [...(origin ? [['origin', origin]] : []), ['keep', KEEP
 
 export const productInfo = {
   cerceve: item('cerceve', t3(
-    'Arının ördüğü petek gözlerinde, mumla kapatılmış hâliyle petek bal. Kesilmiş parça hâlinde, kapalı kapta.',
-    'Comb honey still sealed in the wax cells the bees built. Cut pieces in a sealed tray.',
-    'عسل في خلايا الشمع التي بناها النحل وأغلقها. قطع في علبة مغلقة.'), comb(PERVARI)),
+    "Pervari'nin zengin bitki örtüsüne sahip yüksek yaylalarında, doğal koşullarda üretilen Er Pervari petek balı hiçbir katkı maddesi içermez. Arılarımız, bölgenin endemik çiçeklerinden topladıkları nektarı doğal peteklerde olgunlaştırır; ürünümüz en doğal hâliyle sofranıza ulaşır.",
+    "Er Pervari comb honey is produced in natural conditions on the high, richly vegetated pastures of Pervari and contains no additives. Our bees ripen the nectar of the region’s endemic flowers in natural comb, and it reaches your table just as it is.",
+    "يُنتَج عسل الشمع من إر بيرواري في ظروف طبيعية في مراعي بيرواري المرتفعة ذات الغطاء النباتي الغني، ولا يحتوي على أي إضافات. ينضج نحلنا رحيق الأزهار المستوطنة في شمع طبيعي."), comb(PERVARI)),
   karakovan: item('karakovan', t3(
-    'Hazır temel petek kullanılmadan, arının kendi ördüğü mumla oluşan doğal karakovan peteği. Kalın, düzensiz kesitli; balıyla birlikte mumu da çiğnenir.',
-    'Natural karakovan comb built entirely by the bees, without a foundation sheet. Thick and irregular; you chew the wax together with the honey.',
-    'شمع كاراكوفان طبيعي يبنيه النحل بالكامل دون أساس جاهز. سميك وغير منتظم؛ يُمضغ الشمع مع العسل.'), comb(PERVARI)),
+    "Pervari'nin zengin bitki örtüsüne sahip yüksek yaylalarında, doğal koşullarda üretilen Er Pervari karakovan petek balı hiçbir katkı maddesi içermez. Arılarımız, bölgenin endemik çiçeklerinden topladıkları nektarı doğal peteklerde olgunlaştırır; ürünümüz en doğal hâliyle sofranıza ulaşır.",
+    "Er Pervari karakovan comb honey is produced in natural conditions on the high, richly vegetated pastures of Pervari and contains no additives. Our bees ripen the nectar of the region’s endemic flowers in natural comb, and it reaches your table just as it is.",
+    "يُنتَج عسل كاراكوفان بالشمع من إر بيرواري في ظروف طبيعية في مراعي بيرواري المرتفعة ذات الغطاء النباتي الغني، ولا يحتوي على أي إضافات. ينضج نحلنا رحيق الأزهار المستوطنة في شمع طبيعي، ويصل إلى مائدتك كما هو."), comb(PERVARI)),
   'sepet-karakovan': item('sepet-karakovan', t3(
     'Örme sepet biçimindeki geleneksel kovandan alınan petek bal; petek, temel levha olmadan arının kendi mumundan.',
     'Comb honey from a traditional woven-basket hive; the bees build the comb from their own wax, without a foundation sheet.',
@@ -52,21 +52,21 @@ export const productInfo = {
     'Rock honey in the comb. Ask us about region and harvest. [TEYİT]',
     'عسل الصخور بالشمع. اسألنا عن المنطقة والقطف.'), comb(), 4),
   'cember-bal': item('cember-bal', t3(
-    'Yuvarlak çember içinde örülmüş, bütün hâlinde petek bal. Kesilmeden, olduğu gibi satılır.',
-    'A whole comb built inside a round frame, sold uncut as it is.',
-    'قرص شمع كامل مبني داخل إطار دائري، يُباع كما هو دون تقطيع.'), comb()),
+    "Pervari'nin zengin bitki örtüsüne sahip yüksek yaylalarında, doğal koşullarda üretilen Er Pervari karakovan petek balı hiçbir katkı maddesi içermez. Arılarımız, bölgenin endemik çiçeklerinden topladıkları nektarı doğal peteklerde olgunlaştırır; ürünümüz en doğal hâliyle sofranıza ulaşır.",
+    "Er Pervari karakovan comb honey is produced in natural conditions on the high, richly vegetated pastures of Pervari and contains no additives. Our bees ripen the nectar of the region’s endemic flowers in natural comb, and it reaches your table just as it is.",
+    "يُنتَج عسل كاراكوفان بالشمع من إر بيرواري في ظروف طبيعية في مراعي بيرواري المرتفعة ذات الغطاء النباتي الغني، ولا يحتوي على أي إضافات. ينضج نحلنا رحيق الأزهار المستوطنة في شمع طبيعي، ويصل إلى مائدتك كما هو."), comb(PERVARI)),
   'polenli-pergali-bal': item('polenli-pergali-bal', t3(
-    'Hücrelerinde bal ile birlikte polen ve perga (arı ekmeği) bulunan petek bal. Renkli gözler polen ve pergadır.',
-    'Comb honey with pollen and bee bread (perga) stored in the cells next to the honey. The coloured cells are pollen and perga.',
-    'عسل بالشمع تحتوي خلاياه على حبوب اللقاح وخبز النحل إلى جانب العسل.'), comb(), 2),
+    "Pervari'nin zengin bitki örtüsüne sahip yüksek yaylalarında, doğal koşullarda üretilen Er Pervari petek balı hiçbir katkı maddesi içermez. Arılarımız, bölgenin endemik çiçeklerinden topladıkları nektarı polen ve pergalı doğal peteklerde olgunlaştırır; ürünümüz en doğal hâliyle sofranıza ulaşır.",
+    "Er Pervari comb honey is produced in natural conditions on the high, richly vegetated pastures of Pervari and contains no additives. Our bees ripen the nectar of the region’s endemic flowers in natural comb that also holds pollen and perga (bee bread).",
+    "يُنتَج عسل الشمع من إر بيرواري في ظروف طبيعية في مراعي بيرواري المرتفعة، ولا يحتوي على أي إضافات. ينضج نحلنا رحيق الأزهار في شمع طبيعي يحتوي على حبوب اللقاح وخبز النحل."), comb(), 2),
   suzme: item('suzme', t3(
-    'Pervari yaylasının çiçek balı, peteğinden süzülüp Er Pervari etiketli cam kavanoza dolduruluyor. Akışkan ve berrak.',
-    'Blossom honey from the Pervari highlands, strained from the comb into an Er Pervari labelled glass jar. Runny and clear.',
-    'عسل أزهار من مرتفعات بيرواري، يُصفّى من الشمع في برطمان زجاجي يحمل اسم إر بيرواري.'), honey(PERVARI)),
+    "Siirt Pervari Herekol Dağı'nın yüksek rakımlı yaylalarında, zengin bitki örtüsü arasında çalışan arıların standart kovanlarda ürettiği çiçek balıdır. Arıların farklı kır çiçekleri ve yöresel bitkilerden topladığı nektar, petek gözlerinde olgunlaştıktan sonra özenle süzülerek kavanozlanır.",
+    "Blossom honey made in standard hives by bees working among the rich vegetation of the high pastures of Mount Herekol, Pervari (Siirt). The nectar of wild flowers and local plants ripens in the comb cells, then is carefully strained and jarred.",
+    "عسل أزهار ينتجه النحل في خلايا عادية بين الغطاء النباتي الغني في مراعي جبل هيريكول المرتفعة في بيرواري (سيرت). ينضج الرحيق في خلايا الشمع ثم يُصفّى بعناية ويُعبّأ."), honey(PERVARI)),
   'suzme-yayla': item('suzme-yayla', t3(
-    'Yayla balı, peteğinden süzülmüş; bezli cam kavanozda. [TEYİT: yöre]',
-    'Highland honey strained from the comb, in a cloth-topped glass jar. [TEYİT]',
-    'عسل المرتفعات المصفّى في برطمان زجاجي مغطّى بالقماش.'), honey()),
+    "Siirt Pervari Herekol Dağı'nın yüksek rakımlı yaylalarında, zengin bitki örtüsü arasında çalışan arıların standart kovanlarda ürettiği çiçek balıdır. Arıların farklı kır çiçekleri ve yöresel bitkilerden topladığı nektar, petek gözlerinde olgunlaştıktan sonra özenle süzülerek kavanozlanır.",
+    "Blossom honey made in standard hives by bees working among the rich vegetation of the high pastures of Mount Herekol, Pervari (Siirt). The nectar of wild flowers and local plants ripens in the comb cells, then is carefully strained and jarred.",
+    "عسل أزهار ينتجه النحل في خلايا عادية بين الغطاء النباتي الغني في مراعي جبل هيريكول المرتفعة في بيرواري (سيرت). ينضج الرحيق في خلايا الشمع ثم يُصفّى بعناية ويُعبّأ."), honey(PERVARI)),
   'sepet-karakovan-suzme': item('sepet-karakovan-suzme', t3(
     'Sepet karakovan peteğinden süzülmüş bal; peteksiz, kaşıkla tüketmek için.',
     'Honey strained from basket karakovan comb, to enjoy by the spoon.',
@@ -88,21 +88,21 @@ export const productInfo = {
     'Honey crystallised under control into a silky texture you cut with a spoon and spread without dripping.',
     'عسل متبلور بشكل مضبوط بقوام حريري يُقطع بالملعقة ويُدهن دون أن يسيل.'), honey()),
   'ari-sutu': item('ari-sutu', t3(
-    'Arı sütü, küçük cam kavanozda. Krem kıvamlı, ekşimsi tatlı bir arı ürünüdür; buzdolabında saklanır.',
-    'Royal jelly in a small glass jar: a creamy, sour-tasting bee product kept in the fridge.',
-    'غذاء ملكات النحل في برطمان زجاجي صغير، يُحفظ في الثلاجة.'), [['pack', GLASS], ['keep', KEEP_COLD], ['allergen', POLLEN]]),
+    "Er Pervari saf arı sütü, işçi arılar tarafından kovanda üretilen, yoğun kıvamlı ve kendine özgü aromaya sahip bir arı ürünüdür. Özenle toplanarak soğuk zincir koşullarında muhafaza edilir ve tazeliğini koruyacak biçimde ambalajlanır.",
+    "Er Pervari pure royal jelly is a thick bee product with a distinctive aroma, made in the hive by worker bees. It is carefully collected, kept in the cold chain and packed to stay fresh.",
+    "غذاء ملكات النحل الخالص من إر بيرواري منتج كثيف القوام ذو نكهة مميزة تنتجه الشغالات في الخلية. يُجمع بعناية ويُحفظ ضمن سلسلة التبريد ويُعبّأ ليبقى طازجًا."), [['pack', GLASS], ['keep', KEEP_COLD], ['allergen', POLLEN]]),
   'ari-urunleri-karisimi': item('ari-urunleri-karisimi', t3(
     'Arı ürünlerinin bir arada olduğu karışım, cam kavanozda. İçeriği için bize sorun. [TEYİT: içerik ve oranlar]',
     'A blend of bee products in a glass jar. Ask us about the contents. [TEYİT]',
     'خليط من منتجات النحل في برطمان زجاجي. اسألنا عن المكونات.'), [['pack', GLASS], ['keep', KEEP_DRY], ['allergen', POLLEN]], 2),
   propolis: item('propolis', t3(
-    'Propolis, küçük cam kavanozda. Arıların bitki reçinelerinden topladığı, keskin kokulu ve yapışkan bir maddedir.',
-    'Propolis in a small glass jar: the sharp-smelling, sticky resin bees gather from plants.',
-    'بروبوليس في برطمان زجاجي صغير: راتنج يجمعه النحل من النباتات.'), [['pack', GLASS], ['keep', KEEP_DRY], ['allergen', POLLEN]]),
+    "Soğuk sıkım zeytinyağı bazlı saf propolis.",
+    "Pure propolis in a cold-pressed olive oil base.",
+    "بروبوليس خالص بقاعدة زيت زيتون معصور على البارد."), [['pack', GLASS], ['keep', KEEP_DRY], ['allergen', POLLEN]]),
   polen: item('polen', t3(
-    'Kurutulmuş arı poleni, cam kavanozda. Yoğurda, kahvaltılık gevreğe ya da bir kaşık balın üstüne serpilir.',
-    'Dried bee pollen in a glass jar. Sprinkle over yoghurt, cereal or a spoonful of honey.',
-    'حبوب لقاح مجففة في برطمان زجاجي. تُرشّ على اللبن أو العسل.'), [['pack', GLASS], ['keep', KEEP_DRY], ['allergen', POLLEN]]),
+    "Er Pervari saf arı poleni, arıların Pervari Herekol Dağı'nın zengin endemik bitki örtüsündeki çiçeklerden topladığı polenlerin özenle hazırlanıp ambalajlanmasıyla elde edilen bir arı ürünüdür.",
+    "Er Pervari pure bee pollen: pollen the bees gather from the flowers of the rich endemic vegetation of Mount Herekol, Pervari, carefully prepared and packed.",
+    "حبوب لقاح النحل الخالصة من إر بيرواري: يجمعها النحل من أزهار الغطاء النباتي المستوطن الغني في جبل هيريكول ببيرواري، وتُحضّر وتُعبّأ بعناية."), [['origin', PERVARI], ['pack', GLASS], ['keep', KEEP_DRY], ['allergen', POLLEN]]),
   balmumu: item('balmumu', t3(
     'Yuvarlak kalıp bal mumu. Ev yapımı mum, ahşap ve deri bakımı gibi işlerde kullanılır.',
     'A round block of beeswax, for home-made candles and wood or leather care. [TEYİT]',

@@ -186,7 +186,9 @@ export default function Product({ id, query }) {
             <section key={h.tr} lang={body[lang] ? undefined : 'en'} dir={body[lang] ? undefined : 'ltr'}>
               {/* Uzun anlatım tr/en yazıldı; Arapça sayfada İngilizcesi gösterilir. */}
               <h2>{h[lang] ?? h.en}</h2>
-              <p>{body[lang] ?? body.en}</p>
+              {Array.isArray(body[lang] ?? body.en)
+                ? <ul>{(body[lang] ?? body.en).map((line) => <li key={line}>{line}</li>)}</ul>
+                : <p>{body[lang] ?? body.en}</p>}
             </section>
           ))}
         </div>

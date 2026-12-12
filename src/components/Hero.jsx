@@ -19,8 +19,6 @@ export default function Hero() {
       </div>
 
       <div className="hero__inner">
-        {/* Sahibin logosu (scripts/photos/logo.py ile zemini saydam). */}
-        <img className="hero__logo" src="/images/logo/er-pervari-logo.webp" width="720" height="429" alt="Er Pervari Bal" fetchPriority="high" />
         <h1 className="hero__title">
           {t('hero.title1')}<br />
           {t('hero.title2')} {t('hero.title3')}

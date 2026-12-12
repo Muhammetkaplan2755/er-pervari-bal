@@ -2,8 +2,7 @@
 .topbar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
+  justify-content: space-between;
   gap: 4px 18px;
   min-height: 36px;
   padding: 6px var(--gutter);
@@ -16,6 +15,37 @@
 }
 .topbar a { display: inline-flex; align-items: center; gap: 6px; text-decoration: underline; text-underline-offset: 3px; }
 .topbar svg { width: 15px; height: 15px; }
+.topbar__wa { flex: none; white-space: nowrap; }
+
+/* Kayan duyuru (kargo sınırı + adres). Hareket azaltmada durur, ilk kopya ortada görünür. */
+.topbar__marquee {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.topbar__track {
+  display: flex;
+  flex: none;
+  gap: 48px;
+  margin: 0;
+  padding-inline-end: 48px;
+  white-space: nowrap;
+  animation: topbar-scroll 22s linear infinite;
+}
+.topbar__track span::before { content: '•'; margin-inline-end: 48px; opacity: 0.5; }
+.topbar__track span:first-child::before { content: none; }
+.topbar__marquee:hover .topbar__track { animation-play-state: paused; }
+@keyframes topbar-scroll { to { transform: translateX(-100%); } }
+:root[dir='rtl'] .topbar__track { animation-name: topbar-scroll-rtl; }
+@keyframes topbar-scroll-rtl { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .topbar__track { animation: none; }
+  .topbar__track[aria-hidden] { display: none; }
+  .topbar__marquee { justify-content: center; mask-image: none; }
+  .topbar__track { flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; }
+}
 
 .nav {
   position: sticky;
@@ -45,7 +75,8 @@
   letter-spacing: -0.02em;
 }
 .nav__brand b { font-weight: 400; color: var(--accent-strong, #8c4a12); }
-.nav__logo { width: 1.25em; height: 1.25em; }
+.nav__logo { width: auto; height: 52px; }
+@media (max-width: 640px) { .nav__logo { height: 44px; } }
 
 .nav__actions { display: flex; align-items: center; gap: 10px; }
 .nav__cta { padding: 0.66em 1.2em; font-size: var(--text-small); font-weight: 550; }
@@ -113,17 +144,43 @@
 
 .nav__burger { display: grid; }
 
-.nav__sheet {
-  position: absolute;
-  inset: 100% 12px auto;
-  margin-top: 8px;
-  padding: 16px;
-  border: 1px solid rgb(47 37 28 / 12%);
-  border-radius: 6px;
-  background: #fff;
-  box-shadow: 0 16px 40px rgb(47 37 28 / 18%);
+/* Soldan açılan menü paneli (RTL'de inset-inline-start sayesinde sağdan). */
+.nav--open { z-index: 100; }
+.nav__scrim {
+  position: fixed;
+  inset: 0;
+  background: rgb(31 24 18 / 45%);
+  animation: nav-fade 0.25s var(--ease-out);
 }
+.nav__sheet {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: min(86vw, 360px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 16px 24px;
+  background: #fff;
+  box-shadow: 16px 0 40px rgb(47 37 28 / 22%);
+  animation: nav-in 0.3s var(--ease-out);
+}
+:root[dir='rtl'] .nav__sheet { animation-name: nav-in-rtl; }
+@keyframes nav-in { from { transform: translateX(-100%); } }
+@keyframes nav-in-rtl { from { transform: translateX(100%); } }
+@keyframes nav-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nav__sheet, .nav__scrim { animation: none; } }
+.nav__sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgb(47 37 28 / 10%);
+}
+.nav__sheet-logo { width: auto; height: 48px; }
 .nav__sheet ul { margin: 0 0 14px; padding: 0; list-style: none; display: grid; gap: 2px; }
+.nav__sheet .nav__sheet-cats { padding-bottom: 12px; border-bottom: 1px solid rgb(47 37 28 / 10%); }
+.nav__sheet-cats a { font-weight: 600; }
 .nav__sheet a:not(.btn) { display: block; padding: 12px 10px; border-radius: 4px; font-size: var(--text-body); }
 .nav__sheet a:not(.btn):hover { background: var(--cream, #faf6ef); }
 .nav__sheet-cta { width: 100%; justify-content: center; }

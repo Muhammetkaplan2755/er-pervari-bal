@@ -46,12 +46,12 @@ export const showcase = [
 ]
 
 export const gallery = {
-  title: { tr: 'Dükkândan kareler', en: 'From the shop', ar: 'من المتجر' },
+  title: { tr: 'İş yerimizden kareler', en: 'From the shop', ar: 'من المتجر' },
   lede: {
     tr: 'Bakırcılar Çarşısı No: 32A. Altıgen raflar, petek dolapları, kavanoz kavanoz bal.',
     en: 'Bakırcılar Çarşısı No: 32A. Hexagon shelves, comb cabinets and jar after jar of honey.',
     ar: 'سوق النحاسين رقم 32A. رفوف سداسية وخزائن الشمع وبرطمانات العسل.',
   },
-  alt: { tr: 'Er Pervari Bal dükkânından bir kare', en: 'A view of the Er Pervari Bal shop', ar: 'لقطة من متجر إر بيرواري للعسل' },
+  alt: { tr: 'Er Pervari Bal iş yerinden bir kare', en: 'A view of the Er Pervari Bal shop', ar: 'لقطة من متجر إر بيرواري للعسل' },
   photos: Array.from({ length: 10 }, (_, i) => `galeri/dukkan-${i + 1}`),
 }

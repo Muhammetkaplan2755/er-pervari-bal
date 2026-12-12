@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CARRIERS, WHATSAPP_NUMBER } from '../data/catalog.js'
+import { CARRIERS, WHATSAPP_LINK } from '../data/catalog.js'
 import { useI18n } from '../i18n/I18nContext.jsx'
 import Page from './Page.jsx'
 
@@ -50,7 +50,7 @@ export default function Tracking() {
         <button type="submit" className="btn btn--ink lookup__go">{t('tk.submit')}</button>
       </form>
       <p className="page__help">
-        <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">{t('tk.help')}</a>
+        <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">{t('tk.help')}</a>
       </p>
     </Page>
   )

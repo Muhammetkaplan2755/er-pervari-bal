@@ -9,6 +9,9 @@ import { products } from './products.js'
 /* Uluslararası biçimde, başında + ve boşluk olmadan: 0536 263 33 35 → 905362633335 */
 export const WHATSAPP_NUMBER = '905362633335'
 export const WHATSAPP_DISPLAY = '0536 263 33 35'
+/* Genel WhatsApp bağlantılarında hazır gelen mesaj (her dilde Türkçe; sahibinin metni). */
+export const WHATSAPP_GREETING = 'Merhaba, ER PERVARİ BAL ürünleri hakkında bilgi almak istiyorum. 🍯'
+export const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_GREETING)}`
 
 export const SHIPPING = {
   fee: 150, // ₺

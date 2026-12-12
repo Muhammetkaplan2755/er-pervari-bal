@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from '../data/catalog.js'
+import { WHATSAPP_DISPLAY, WHATSAPP_LINK } from '../data/catalog.js'
 import { useI18n } from '../i18n/I18nContext.jsx'
 import { ArrowRight, Instagram, Pin, SHOP, WhatsApp } from './icons.jsx'
 import { photo } from './photo.js'
@@ -44,7 +44,7 @@ export default function Visit() {
             {t('visit.route')}
             <span className="hero__go-dot" aria-hidden="true"><ArrowRight /></span>
           </a>
-          <a className="btn btn--ghost" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn--ghost" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
             <WhatsApp className="visit__ig" />
             <span dir="ltr">{WHATSAPP_DISPLAY}</span>
           </a>

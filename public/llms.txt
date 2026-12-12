@@ -8,7 +8,7 @@
 - [Ürünler](/#urunler): Tezgahtaki ürünler.
 - [Sipariş](/#siparis): Fiyat listesi, sepet ve WhatsApp ile sipariş.
 - [Sık sorulan sorular](/#sss): Kristalleşme, saklama, kargo, ödeme.
-- [Dükkan](/#dukkan): Adres ve iletişim.
+- [İş yeri](/#dukkan): Adres ve iletişim.
 - [Tarifler](/tarifler): Ballı tarifler.
 - [Günlük](/gunluk): Dükkandan ve yayladan notlar.
 - [Parti sorgula](/parti): Kavanozdaki parti koduyla hasat bilgisi.

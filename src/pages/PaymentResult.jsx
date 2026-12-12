@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useCart } from '../cart/CartContext.jsx'
-import { WHATSAPP_NUMBER } from '../data/catalog.js'
+import { WHATSAPP_LINK, WHATSAPP_NUMBER } from '../data/catalog.js'
 import { useI18n } from '../i18n/I18nContext.jsx'
 import Page from './Page.jsx'
 
@@ -32,7 +32,7 @@ export default function PaymentResult({ query }) {
   return (
     <Page id="odeme" eyebrow={t('pay.failEyebrow')} title1={t('pay.failTitle1')} title2={t('pay.failTitle2')} desc={t('pay.failDesc')}>
       <button type="button" className="btn btn--ink page__cta" onClick={cart.open}>{t('pay.retry')}</button>
-      <p className="page__help"><a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">{t('pay.failWa')}</a></p>
+      <p className="page__help"><a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">{t('pay.failWa')}</a></p>
     </Page>
   )
 }

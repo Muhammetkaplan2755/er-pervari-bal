@@ -17,7 +17,7 @@ export const NATURE_VIDEO = null
    boşken dükkân fotoğrafı üstünde "Video çok yakında" görünür. Başlıkları sahibi değiştirebilir. */
 export const VIDEOS = [
   // Haber görüntüsü: GRT / İHA, "Dede mirası Pervari balı Gaziantep'te" (sahibin gönderdiği kayıt).
-  { title: { tr: 'Dükkânımız haberde', en: 'Our shop in the news', ar: 'متجرنا في الأخبار' }, placeholder: 'galeri/dukkan-1', src: '/film/haber/haber.mp4', poster: '/film/haber/poster.webp' },
+  { title: { tr: 'İş yerimiz haberde', en: 'Our shop in the news', ar: 'متجرنا في الأخبار' }, placeholder: 'galeri/dukkan-1', src: '/film/haber/haber.mp4', poster: '/film/haber/poster.webp' },
   { title: { tr: 'Kovanlarımızdan', en: 'From our hives', ar: 'من خلايانا' }, placeholder: 'galeri/dukkan-4', src: null, poster: null },
   { title: { tr: 'Petekten kavanoza', en: 'From comb to jar', ar: 'من الشمع إلى البرطمان' }, placeholder: 'galeri/dukkan-6', src: null, poster: null },
 ]

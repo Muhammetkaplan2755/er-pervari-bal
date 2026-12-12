@@ -57,7 +57,7 @@ export function ShopGallery() {
 export function TrustStrip() {
   const { t, pick } = useI18n()
   const items = [
-    [Pin, pick({ tr: 'Dükkânımız', en: 'Our shop', ar: 'متجرنا' }), 'Bakırcılar Çarşısı No: 32A, Gaziantep'],
+    [Pin, pick({ tr: 'İş yerimiz', en: 'Our shop', ar: 'متجرنا' }), 'Bakırcılar Çarşısı No: 32A, Gaziantep'],
     [WhatsApp, pick({ tr: 'WhatsApp’tan sipariş', en: 'Order on WhatsApp', ar: 'اطلب عبر واتساب' }), pick({ tr: 'Sorunuzu yazın; siparişinizi WhatsApp’tan onaylıyoruz.', en: 'Send us your question; we confirm orders on WhatsApp.', ar: 'أرسل سؤالك؛ نؤكد الطلبات عبر واتساب.' })],
     [Bag, t('pd.shipTitle'), `${t('pd.shipFee', formatTL(SHIPPING.fee), formatTL(SHIPPING.freeOver))} ${t('pd.shipTime')}`],
     [Bag, t('pd.payTitle'), t('pd.pay')],

@@ -12,7 +12,39 @@ const H = {
   cook: { tr: 'Nasıl pişirilir?', en: 'How to brew' },
   comb: { tr: 'Petek nasıl yenir?', en: 'How to eat comb' },
   ask: { tr: 'Sorunuz mu var?', en: 'Questions?' },
+  features: { tr: 'Ürün özellikleri', en: 'Product features' },
+  serve: { tr: 'Tüketim önerisi', en: 'How to enjoy it' },
+  warn: { tr: 'Uyarı', en: 'Warning' },
+  whyKK: { tr: 'Neden Er Pervari karakovan petek balı?', en: 'Why Er Pervari karakovan comb honey?' },
 }
+
+/* Sahibinin 2026-12-12'de verdiği ürün metinleri. Metindeki "%100 doğal" ifadeleri proje
+   kuralı gereği alınmadı; geri kalanı sahibinin sözleriyle. Gövde dizi ise madde listesi olur. */
+const SUZME_OWNER = [
+  [H.use, {
+    tr: 'Pervari’nin özgün florasını yansıtan bu bal; dengeli aroması, akışkan kıvamı ve yumuşak içimiyle günlük tüketime uygundur. Kahvaltılarda, içeceklerde, yoğurt ve çeşitli tariflerde kullanılabilir.',
+    en: 'Reflecting the flora of Pervari, this honey has a balanced aroma, a runny texture and a smooth taste for everyday use: at breakfast, in drinks, with yoghurt and in all kinds of recipes.',
+  }],
+  [H.features, {
+    tr: ['Siirt Pervari yöresinde üretilir.', 'Standart arı kovanlarında elde edilir.', 'Olgunlaşan peteklerden süzülerek hazırlanır.', 'Dengeli aromaya ve doğal çiçek kokusuna sahiptir.', 'İlave şeker, koruyucu ve katkı maddesi içermez.', 'Doğal yapısı nedeniyle zamanla kristalleşebilir.'],
+    en: ['Produced in Pervari, Siirt.', 'Made in standard beehives.', 'Strained from ripened comb.', 'Balanced aroma and a natural floral scent.', 'No added sugar, preservatives or additives.', 'May crystallise over time, as honey naturally does.'],
+  }],
+  [H.keep, {
+    tr: 'Serin, kuru ve doğrudan güneş ışığı almayan bir yerde, kapağı kapalı olarak saklayınız. Yüksek sıcaklıktan, nemden ve yabancı kokulardan koruyunuz. Kristalleşmesi durumunda 45 °C’de ısıtarak çözebilirsiniz.',
+    en: 'Keep closed in a cool, dry place out of direct sunlight, away from heat, damp and strong smells. If it crystallises, warm it at 45 °C to make it runny again.',
+  }],
+]
+const KK_OWNER = [
+  [H.whyKK, {
+    tr: ['Katkısız', 'Doğal petek yapısıyla birlikte tüketilir', 'Pervari yaylalarının zengin florasından elde edilir', 'Koruyucu ve ilave şeker içermez', 'Geleneksel üretim yöntemleriyle hazırlanır'],
+    en: ['No additives', 'Eaten together with its natural comb', 'From the rich flora of the Pervari pastures', 'No preservatives or added sugar', 'Made the traditional way'],
+  }],
+  [H.features, {
+    tr: ['Ürün tipi: Karakovan petek balı', 'Menşei: Siirt / Pervari', 'İçindekiler: Petek bal', 'Katkı maddesi: Yok', 'Koruyucu: Yok', 'İlave şeker: Yok', 'Saklama: Serin ve kuru ortam', 'Üretim: Geleneksel karakovan'],
+    en: ['Type: Karakovan comb honey', 'Origin: Siirt / Pervari', 'Ingredients: Comb honey', 'Additives: None', 'Preservatives: None', 'Added sugar: None', 'Storage: Cool, dry place', 'Production: Traditional karakovan'],
+  }],
+  [H.keep, { tr: 'Serin, kuru ve güneş görmeyen bir ortamda muhafaza ediniz.', en: 'Keep in a cool, dry place out of the sun.' }],
+]
 
 const HONEY_USE = [H.use, {
   tr: 'Kahvaltıda ekmek, tereyağı ya da kaymakla; yoğurdun, meyvenin, yulafın üstünde; ılık (kaynar değil) çaya ve süte karıştırarak. Balı yüksek ısıda pişirmek kokusunu ve tadını değiştirir; tatlılara pişirme bittikten sonra eklemek daha iyidir.',
@@ -39,7 +71,7 @@ const COMB_KEEP = [H.keep, {
   en: 'Keep it in its closed box at room temperature, out of the sun. Do not refrigerate; cover the cut face so it does not dry out.',
 }]
 const ASK = [H.ask, {
-  tr: 'Ürün, gramaj ve gönderim hakkında her sorunuzu WhatsApp’tan yazabilir ya da Bakırcılar Çarşısı No: 32A’daki dükkânımıza uğrayabilirsiniz.',
+  tr: 'Ürün, gramaj ve gönderim hakkında her sorunuzu WhatsApp’tan yazabilir ya da Bakırcılar Çarşısı No: 32A’daki iş yerimize uğrayabilirsiniz.',
   en: 'Message us on WhatsApp with any question about the product, sizes or delivery, or visit our shop at Bakırcılar Çarşısı No: 32A, Gaziantep.',
 }]
 const COFFEE_KEEP = [H.keep, {
@@ -58,7 +90,7 @@ export const productMore = {
   ],
   karakovan: [
     [H.what, { tr: 'Karakovanda arıya hazır temel petek verilmez; peteğin tamamını arı kendi mumundan örer. Bu yüzden petek kalın, düzensiz ve yumuşaktır, kovan başına çıkan bal da çerçeve kovana göre azdır.', en: 'In a karakovan the bees get no foundation sheet; they build the whole comb from their own wax. The comb is thick, irregular and soft, and each hive yields less honey than a frame hive.' }],
-    COMB_EAT, COMB_KEEP, BABY, ASK,
+    ...KK_OWNER, COMB_EAT, BABY, ASK,
   ],
   'sepet-karakovan': [
     [H.what, { tr: 'Sepet karakovan, örme sepet biçimindeki geleneksel kovanlardır; arı peteğini temel levha olmadan kendi örer. Petek, sepetin biçimini alır. [TEYİT: bölge ve satış şekli]', en: 'A basket karakovan is a traditional woven-basket hive; the bees build their comb without a foundation sheet, and it takes the shape of the basket. [TEYİT]' }],
@@ -68,7 +100,7 @@ export const productMore = {
     [H.what, { tr: 'Kaya balı, dağlık bölgelerde kaya oyuklarına ve yarıklarına yerleşen arı kolonilerinden alınan bal olarak bilinir. Bölge, hasat ve satış şekli için bize sorun. [TEYİT]', en: 'Rock honey is known as honey taken from bee colonies living in rock hollows and crevices in mountain areas. Ask us about region, harvest and how it is sold. [TEYİT]' }],
     HONEY_USE, HONEY_KEEP, BABY, ASK,
   ],
-  suzme: [HONEY_USE, HONEY_KEEP, HONEY_CRYSTAL, BABY, ASK],
+  suzme: [...SUZME_OWNER, BABY, ASK],
   'sepet-karakovan-suzme': [
     [H.what, { tr: 'Sepet karakovan peteğinden süzülmüş bal. Peteği istemeyen, karakovan balını kaşıkla tüketmek isteyenler için.', en: 'Honey strained from basket karakovan comb, for those who want karakovan honey by the spoon rather than in the comb. [TEYİT]' }],
     HONEY_USE, HONEY_KEEP, HONEY_CRYSTAL, BABY, ASK,
@@ -87,7 +119,18 @@ export const productMore = {
   ],
   'ari-sutu': [
     [H.what, { tr: 'Arı sütü, genç işçi arıların salgıladığı, krem kıvamlı bir arı ürünüdür; kovanda larvalar ve kraliçe arı bununla beslenir. Tadı ekşimsi ve keskindir.', en: 'Royal jelly is a creamy bee product secreted by young worker bees; it feeds the larvae and the queen. It tastes sour and sharp.' }],
-    [H.keep, { tr: 'Buzdolabında, ağzı kapalı saklayın; kavanoza temiz ve kuru kaşık sokun. Güneşte ve oda sıcaklığında bekletmeyin.', en: 'Keep it closed in the fridge and use a clean, dry spoon. Do not leave it in the sun or at room temperature.' }],
+    [H.features, {
+      tr: ['Saf arı sütüdür.', 'İlave şeker, koruyucu ve katkı maddesi içermez.', 'Kendine özgü yoğun kıvam ve aromaya sahiptir.', 'Soğuk zincir koşullarında muhafaza edilir.', 'Küçük porsiyonlar hâlinde tüketime uygundur.'],
+      en: ['Pure royal jelly.', 'No added sugar, preservatives or additives.', 'A distinctive thick texture and aroma.', 'Kept in the cold chain.', 'Best taken in small portions.'],
+    }],
+    [H.serve, {
+      tr: 'Keskin ve karakteristik tadı nedeniyle ürünle birlikte verilen ölçü kaşığıyla küçük miktarlarda doğrudan tüketilebilir ya da bal ile karıştırılabilir. Kullanım miktarı için ürün ambalajındaki önerilere uyunuz.',
+      en: 'Because of its sharp, characteristic taste, take it in small amounts with the measuring spoon provided, or mix it with honey. Follow the amounts on the pack.',
+    }],
+    [H.keep, {
+      tr: 'Buzdolabında, 0–4 °C arasında ve kapağı sıkıca kapalı olarak saklayınız. Doğrudan güneş ışığına ve yüksek sıcaklığa maruz bırakmayınız. Soğuk zincirin korunmasına dikkat ediniz.',
+      en: 'Keep tightly closed in the fridge at 0–4 °C, away from direct sunlight and heat. Keep the cold chain unbroken.',
+    }],
     BABY, ASK,
   ],
   propolis: [
@@ -97,9 +140,23 @@ export const productMore = {
   ],
   polen: [
     [H.what, { tr: 'Polen, arıların çiçeklerden toplayıp bacaklarında küçük topaklar hâlinde kovana taşıdığı çiçek tozudur; kovan girişinde toplanıp kurutulur. Renkleri, toplandığı çiçeğe göre sarıdan turuncuya, kahveye değişir.', en: 'Bee pollen is the flower dust bees carry back to the hive as small pellets on their legs; it is collected at the hive entrance and dried. Its colour, from yellow to orange and brown, depends on the flowers.' }],
-    [H.use, { tr: 'Yoğurda, kahvaltılık gevreğe ya da bir kaşık balın üstüne serpilir; ağızda yavaşça çiğnenir.', en: 'Sprinkle over yoghurt, cereal or a spoonful of honey and chew slowly.' }],
-    [H.keep, { tr: 'Ağzı sıkıca kapalı, serin ve kuru yerde saklayın; nem alırsa topaklanır.', en: 'Keep tightly closed in a cool, dry place; damp makes it clump.' }],
-    BABY, ASK,
+    [H.use, {
+      tr: 'Kendine özgü aroması, renk çeşitliliği ve granüllü yapısıyla doğrudan tüketilebilir; yoğurt, süt, kefir, smoothie ve kahvaltılık karışımlara eklenebilir. Polen tanelerinin renk ve boyutlarının farklılık göstermesi, toplandıkları çiçeklerin doğal çeşitliliğinden kaynaklanır.',
+      en: 'With its own aroma, range of colours and granular texture it can be eaten as it is, or added to yoghurt, milk, kefir, smoothies and breakfast mixes. The grains differ in colour and size because they come from many different flowers.',
+    }],
+    [H.features, {
+      tr: ['Siirt Pervari yöresinden elde edilir.', 'Saf arı polenidir.', 'İlave şeker, koruyucu ve katkı maddesi içermez.', 'Farklı çiçek kaynaklarından gelen doğal renk çeşitliliğine sahiptir.', 'Günlük tüketime uygun, granüllü yapıdadır.'],
+      en: ['From Pervari, Siirt.', 'Pure bee pollen.', 'No added sugar, preservatives or additives.', 'Naturally varied colours from many flower sources.', 'Granular, suitable for everyday use.'],
+    }],
+    [H.keep, {
+      tr: 'Serin, kuru ve doğrudan güneş ışığı almayan bir yerde, kapağı sıkıca kapalı olarak saklayınız. Nemden, yüksek sıcaklıktan ve yabancı kokulardan koruyunuz.',
+      en: 'Keep tightly closed in a cool, dry place out of direct sunlight, away from damp, heat and strong smells.',
+    }],
+    [H.warn, {
+      tr: 'Arı ve arı ürünlerine alerjisi olan kişiler tüketmemelidir. Hamileler, emzirenler, çocuklar ve düzenli ilaç kullanan kişiler tüketmeden önce sağlık uzmanına danışmalıdır. 1 yaşından küçük çocuklara verilmemelidir.',
+      en: 'Not for people allergic to bees or bee products. Pregnant or breastfeeding women, children and people on regular medication should consult a health professional first. Do not give to children under one year old.',
+    }],
+    ASK,
   ],
   balmumu: [
     [H.what, { tr: 'Bal mumu, arıların petek örmek için salgıladığı mumdur. Yuvarlak kalıp hâlinde ve petek temel levhası olarak satılır.', en: 'Beeswax is the wax bees secrete to build comb. Sold as a round block and as comb foundation sheet.' }],
@@ -142,16 +199,13 @@ export const productMore = {
   ],
   'cember-bal': [
     [H.what, { tr: 'Çember bal, arının yuvarlak bir çemberin içine ördüğü bütün petektir; kesilmeden, petek gözleri kapalı hâliyle satılır. Sofrada bütün olarak sunulup dilimlenebilir.', en: 'Round comb honey is a whole comb the bees build inside a round frame, sold uncut with its cells still capped. Serve it whole and slice at the table.' }],
-    COMB_EAT, COMB_KEEP, BABY, ASK,
+    ...KK_OWNER, COMB_EAT, BABY, ASK,
   ],
   'polenli-pergali-bal': [
     [H.what, { tr: 'Perga (arı ekmeği), arıların poleni petek gözlerine doldurup bal ve kendi salgılarıyla sıkıştırarak sakladığı besindir. Bu petekte bal gözlerinin yanında renkli polen ve perga gözleri de vardır; tadı balın tatlılığına ekşimsi, hafif buruk bir not ekler.', en: 'Perga (bee bread) is pollen the bees pack into the cells and preserve with honey and their own secretions. This comb holds coloured pollen and perga cells next to the honey; they add a sour, slightly tangy note to the sweetness.' }],
     COMB_EAT, COMB_KEEP, BABY, ASK,
   ],
-  'suzme-yayla': [
-    [H.what, { tr: 'Yayla balı, yüksek rakımlı yaylalardaki çiçeklerden toplanan baldır; tadı ve rengi o yılın çiçeklerine göre değişir. Peteğinden süzülmüş, bezli cam kavanozda. [TEYİT: yöre]', en: 'Highland honey comes from flowers in high mountain pastures; its taste and colour change with each year\'s flowers. Strained from the comb, in a cloth-topped glass jar. [TEYİT]' }],
-    HONEY_USE, HONEY_KEEP, HONEY_CRYSTAL, BABY, ASK,
-  ],
+  'suzme-yayla': [...SUZME_OWNER, BABY, ASK],
   krem: [
     [H.what, { tr: 'Krem bal, balın kontrollü şekilde ince kristallerle şekerlendirilmesiyle elde edilir. Kristaller ince ve düzenli olduğu için ağızda kumlu değil ipeksi hissedilir; kaşıkla kesilir, ekmeğe sürülünce damlamaz.', en: 'Creamed honey is honey crystallised under control into very fine crystals, so it feels silky rather than grainy. You cut it with a spoon and it spreads on bread without dripping.' }],
     [H.keep, { tr: 'Oda sıcaklığında, ağzı kapalı. Sıcakta yumuşar; serin yerde kıvamını korur.', en: 'Room temperature, lid closed. It softens in heat and keeps its texture in a cool place.' }],

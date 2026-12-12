@@ -71,7 +71,7 @@ export const featured = [
     img: 'icecek',
     pos: '50% 62%',
     name: { tr: 'Ballı fıstıklı içecek', en: 'Honey pistachio shake', ar: 'مشروب العسل بالفستق' },
-    note: { tr: 'Bal, Antep fıstığı ve meyveyle dükkanda hazırlanır, kenarı fıstıkla kaplanır.', en: 'Made in the shop with honey, Antep pistachios and fruit, the rim coated in pistachio.', ar: 'يُحضَّر في المتجر بالعسل وفستق عنتاب والفاكهة، وحافته مغطاة بالفستق.' },
+    note: { tr: 'Bal, Antep fıstığı ve meyveyle iş yerimizde hazırlanır, kenarı fıstıkla kaplanır.', en: 'Made in the shop with honey, Antep pistachios and fruit, the rim coated in pistachio.', ar: 'يُحضَّر في المتجر بالعسل وفستق عنتاب والفاكهة، وحافته مغطاة بالفستق.' },
     alt: { tr: 'Kenarları Antep fıstığıyla kaplı iki bardak içecek, yanında petek bal, muz ve çilek', en: 'Two pistachio-rimmed shakes with comb honey, banana and strawberries', ar: 'كوبان بحافة من الفستق مع شمع عسل وموز وفراولة' },
   },
   {
@@ -79,7 +79,7 @@ export const featured = [
     pos: '50% 74%',
     name: { tr: 'Tahin, pekmez ve Antep fıstığı', en: 'Tahini, molasses and Antep pistachios', ar: 'طحينة ودبس وفستق عنتاب' },
     note: { tr: "Kahvaltı sofrasında balın yanına yakışanlar; fıstık Antep'in kendi fıstığı.", en: 'What belongs next to honey on the breakfast table; the pistachios are Antep’s own.', ar: 'ما يليق بجانب العسل على مائدة الفطور؛ والفستق من عنتاب نفسها.' },
-    alt: { tr: 'Dükkan önündeki tezgahta tahin ve pekmez kavanozları ile Antep fıstığı', en: 'Tahini and molasses jars with Antep pistachios on the counter outside the shop', ar: 'برطمانات طحينة ودبس مع فستق عنتاب على البسطة أمام المتجر' },
+    alt: { tr: 'İş yeri önündeki tezgahta tahin ve pekmez kavanozları ile Antep fıstığı', en: 'Tahini and molasses jars with Antep pistachios on the counter outside the shop', ar: 'برطمانات طحينة ودبس مع فستق عنتاب على البسطة أمام المتجر' },
   },
 ]
 
