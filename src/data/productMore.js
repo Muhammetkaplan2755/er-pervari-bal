@@ -40,8 +40,8 @@ const KK_OWNER = [
     en: ['No additives', 'Eaten together with its natural comb', 'From the rich flora of the Pervari pastures', 'No preservatives or added sugar', 'Made the traditional way'],
   }],
   [H.features, {
-    tr: ['Ürün tipi: Karakovan petek balı', 'Menşei: Siirt / Pervari', 'İçindekiler: Petek bal', 'Katkı maddesi: Yok', 'Koruyucu: Yok', 'İlave şeker: Yok', 'Saklama: Serin ve kuru ortam', 'Üretim: Geleneksel karakovan'],
-    en: ['Type: Karakovan comb honey', 'Origin: Siirt / Pervari', 'Ingredients: Comb honey', 'Additives: None', 'Preservatives: None', 'Added sugar: None', 'Storage: Cool, dry place', 'Production: Traditional karakovan'],
+    tr: ['Ürün tipi: Fenni karakovan petek balı', 'Menşei: Siirt / Pervari', 'İçindekiler: Petek bal', 'Katkı maddesi: Yok', 'Koruyucu: Yok', 'İlave şeker: Yok', 'Saklama: Serin ve kuru ortam', 'Üretim: Geleneksel karakovan'],
+    en: ['Type: Fenni karakovan comb honey', 'Origin: Siirt / Pervari', 'Ingredients: Comb honey', 'Additives: None', 'Preservatives: None', 'Added sugar: None', 'Storage: Cool, dry place', 'Production: Traditional karakovan'],
   }],
   [H.keep, { tr: 'Serin, kuru ve güneş görmeyen bir ortamda muhafaza ediniz.', en: 'Keep in a cool, dry place out of the sun.' }],
 ]
