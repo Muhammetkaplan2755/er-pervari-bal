@@ -13,7 +13,6 @@ const KEEP_HONEY = {
 }
 const KEEP_DRY = { tr: 'Serin ve kuru yerde, ağzı kapalı.', en: 'Cool, dry place, sealed.', ar: 'في مكان بارد وجاف، مغلقًا.' }
 const KEEP_COLD = { tr: 'Buzdolabında, ağzı kapalı.', en: 'In the fridge, lid closed.', ar: 'في الثلاجة، مغلقًا.' }
-const GLASS = { tr: 'Cam kavanoz', en: 'Glass jar', ar: 'برطمان زجاجي' }
 const PERVARI = { tr: 'Pervari, Siirt', en: 'Pervari, Siirt', ar: 'بيرواري، سيرت' }
 
 /* Alerjen bilgisi (Türk Gıda Kodeksi Etiketleme Yönetmeliği, uzaktan satışta satın almadan önce
@@ -31,7 +30,7 @@ const item = (id, desc, facts, more = 1) => ({
   desc,
   facts,
 })
-const honey = (origin) => [...(origin ? [['origin', origin]] : []), ['pack', GLASS], ['keep', KEEP_HONEY], ['allergen', POLLEN]]
+const honey = (origin) => [...(origin ? [['origin', origin]] : []), ['keep', KEEP_HONEY], ['allergen', POLLEN]]
 const comb = (origin) => [...(origin ? [['origin', origin]] : []), ['keep', KEEP_HONEY], ['allergen', POLLEN]]
 
 export const productInfo = {
@@ -72,15 +71,15 @@ export const productInfo = {
     'Honey strained from basket karakovan comb, to enjoy by the spoon.',
     'عسل مصفّى من شمع كاراكوفان السلة، يؤكل بالملعقة.'), honey()),
   'kaya-bali-suzme': item('kaya-bali-suzme', t3(
-    'Kaya balının süzülmüş hâli, cam kavanozda. [TEYİT: yöre]',
-    'Strained rock honey in a glass jar. [TEYİT]',
-    'عسل الصخور المصفّى في برطمان زجاجي.'), honey()),
+    'Kaya balının süzülmüş hâli. [TEYİT: yöre]',
+    'Strained rock honey. [TEYİT]',
+    'عسل الصخور المصفّى.'), honey()),
   kestane: item('kestane', t3(
-    'Kestane balı: koyu renkli, belirgin kokulu, hafif buruk tatlı. Bezli cam kavanozda.',
-    'Chestnut honey: dark, strongly aromatic, slightly bitter. In a cloth-topped glass jar.',
+    'Kestane balı: koyu renkli, belirgin kokulu, hafif buruk tatlı.',
+    'Chestnut honey: dark, strongly aromatic, slightly bitter.',
     'عسل الكستناء: داكن، قوي الرائحة، مائل إلى المرارة قليلًا.'), honey()),
   'cam-bali': item('cam-bali', t3(
-    'Çam balı: arıların çam ağaçlarındaki tatlı salgıdan ürettiği salgı balı. Çiçek balına göre daha az tatlı, geç şekerlenir.',
+    'Çam balı: arıların çam ağaçlarındaki tatlı salgıdan ürettiği salgı balı. Çiçek balına göre daha az tatlı, geç kristalleşir.',
     'Pine honey: a honeydew honey made from the sweet secretion on pine trees. Less sweet than blossom honey and slow to crystallise.',
     'عسل الصنوبر: عسل الندوة من إفرازات أشجار الصنوبر. أقل حلاوة ويتبلور ببطء.'), honey()),
   krem: item('krem', t3(
@@ -90,39 +89,40 @@ export const productInfo = {
   'ari-sutu': item('ari-sutu', t3(
     "Er Pervari saf arı sütü, işçi arılar tarafından kovanda üretilen, yoğun kıvamlı ve kendine özgü aromaya sahip bir arı ürünüdür. Özenle toplanarak soğuk zincir koşullarında muhafaza edilir ve tazeliğini koruyacak biçimde ambalajlanır.",
     "Er Pervari pure royal jelly is a thick bee product with a distinctive aroma, made in the hive by worker bees. It is carefully collected, kept in the cold chain and packed to stay fresh.",
-    "غذاء ملكات النحل الخالص من إر بيرواري منتج كثيف القوام ذو نكهة مميزة تنتجه الشغالات في الخلية. يُجمع بعناية ويُحفظ ضمن سلسلة التبريد ويُعبّأ ليبقى طازجًا."), [['pack', GLASS], ['keep', KEEP_COLD], ['allergen', POLLEN]]),
+    "غذاء ملكات النحل الخالص من إر بيرواري منتج كثيف القوام ذو نكهة مميزة تنتجه الشغالات في الخلية. يُجمع بعناية ويُحفظ ضمن سلسلة التبريد ويُعبّأ ليبقى طازجًا."), [['keep', KEEP_COLD], ['allergen', POLLEN]]),
   'ari-urunleri-karisimi': item('ari-urunleri-karisimi', t3(
-    'Arı ürünlerinin bir arada olduğu karışım, cam kavanozda. İçeriği için bize sorun. [TEYİT: içerik ve oranlar]',
-    'A blend of bee products in a glass jar. Ask us about the contents. [TEYİT]',
-    'خليط من منتجات النحل في برطمان زجاجي. اسألنا عن المكونات.'), [['pack', GLASS], ['keep', KEEP_DRY], ['allergen', POLLEN]], 2),
+    'Arı ürünlerinin bir arada olduğu karışım. İçeriği için bize sorun. [TEYİT: içerik ve oranlar]',
+    'A blend of bee products. Ask us about the contents. [TEYİT]',
+    'خليط من منتجات النحل. اسألنا عن المكونات.'), [['keep', KEEP_DRY], ['allergen', POLLEN]], 2),
   propolis: item('propolis', t3(
     "Soğuk sıkım zeytinyağı bazlı saf propolis.",
     "Pure propolis in a cold-pressed olive oil base.",
-    "بروبوليس خالص بقاعدة زيت زيتون معصور على البارد."), [['pack', GLASS], ['keep', KEEP_DRY], ['allergen', POLLEN]]),
+    "بروبوليس خالص بقاعدة زيت زيتون معصور على البارد."), [['keep', KEEP_DRY], ['allergen', POLLEN]]),
   polen: item('polen', t3(
     "Er Pervari saf arı poleni, arıların Pervari Herekol Dağı'nın zengin endemik bitki örtüsündeki çiçeklerden topladığı polenlerin özenle hazırlanıp ambalajlanmasıyla elde edilen bir arı ürünüdür.",
     "Er Pervari pure bee pollen: pollen the bees gather from the flowers of the rich endemic vegetation of Mount Herekol, Pervari, carefully prepared and packed.",
-    "حبوب لقاح النحل الخالصة من إر بيرواري: يجمعها النحل من أزهار الغطاء النباتي المستوطن الغني في جبل هيريكول ببيرواري، وتُحضّر وتُعبّأ بعناية."), [['origin', PERVARI], ['pack', GLASS], ['keep', KEEP_DRY], ['allergen', POLLEN]]),
+    "حبوب لقاح النحل الخالصة من إر بيرواري: يجمعها النحل من أزهار الغطاء النباتي المستوطن الغني في جبل هيريكول ببيرواري، وتُحضّر وتُعبّأ بعناية."), [['origin', PERVARI], ['keep', KEEP_DRY], ['allergen', POLLEN]]),
   balmumu: item('balmumu', t3(
     'Yuvarlak kalıp bal mumu. Ev yapımı mum, ahşap ve deri bakımı gibi işlerde kullanılır.',
     'A round block of beeswax, for home-made candles and wood or leather care. [TEYİT]',
     'قالب مستدير من شمع العسل، للشموع المنزلية والعناية بالخشب والجلد.'), []),
   'dibek-kahvesi': item('dibek-kahvesi', t3(
-    'Dibek kahvesi, teneke kutuda. Taş dibekte dövülerek hazırlanan geleneksel kahve; cezvede pişirilir.',
-    'Dibek coffee in a tin: a traditional coffee pounded in a stone mortar, brewed in a cezve. [TEYİT]',
-    'قهوة الدبك في علبة معدنية، تُحضّر في الكنكة.'), [['keep', KEEP_DRY]]),
+    'Dibek kahvesi: taş dibekte dövülerek hazırlanan geleneksel kahve; cezvede pişirilir.',
+    'Dibek coffee: a traditional coffee pounded in a stone mortar, brewed in a cezve. [TEYİT]',
+    'قهوة الدبك، تُحضّر في الكنكة.'), [['keep', KEEP_DRY]]),
   'kurt-kahvesi': item('kurt-kahvesi', t3(
-    'Kürt kahvesi, teneke kutuda. Bölgenin geleneksel kahvelerinden; pişirme önerisi için bize sorun. [TEYİT: içerik]',
-    'Kurdish coffee in a tin, a traditional coffee of the region. Ask us how to brew it. [TEYİT]',
-    'القهوة الكردية في علبة معدنية. اسألنا عن طريقة التحضير.'), [['keep', KEEP_DRY]]),
+    'Kürt kahvesi, bölgenin geleneksel kahvelerinden; pişirme önerisi için bize sorun. [TEYİT: içerik]',
+    'Kurdish coffee, a traditional coffee of the region. Ask us how to brew it. [TEYİT]',
+    'القهوة الكردية. اسألنا عن طريقة التحضير.'), [['keep', KEEP_DRY]]),
   'sivi-menengic': item('sivi-menengic', t3(
-    'Sıvı menengiç kahvesi, cam kavanozda macun kıvamında. Sıcak süt ya da suyla karıştırılarak hazırlanır. [TEYİT: kullanım oranı]',
-    'Menengiç coffee as a paste in a glass jar, stirred into hot milk or water. [TEYİT]',
-    'معجون قهوة المننجج في برطمان زجاجي، يُخلط مع الحليب أو الماء الساخن.'), [['pack', GLASS], ['keep', KEEP_DRY]]),
+    'Sıvı menengiç kahvesi, macun kıvamında. Sıcak süt ya da suyla karıştırılarak hazırlanır. [TEYİT: kullanım oranı]',
+    'Menengiç coffee as a paste, stirred into hot milk or water. [TEYİT]',
+    'معجون قهوة المننجج، يُخلط مع الحليب أو الماء الساخن.'), [['keep', KEEP_DRY]]),
   'menengic-kahvesi': item('menengic-kahvesi', t3(
-    'Taze çekilmiş, iri öğütülmüş menengiç kahvesi. Menengiç (yabani fıstık) tanelerinden; cezvede sütle ya da suyla pişirilir.',
-    'Freshly and coarsely ground menengiç (wild pistachio) coffee, brewed in a cezve with milk or water.',
-    'قهوة المننجج المطحونة حديثًا بشكل خشن، تُحضّر في الكنكة مع الحليب أو الماء.'), [['keep', KEEP_DRY]]),
+    // Sahibin metni (2026-12-13).
+    'Menengiç (Pistacia terebinthus), yöreye göre çitlembik, bıttım, çedene, melengiç gibi isimlerle de bilinen, Antep fıstığıyla akraba yabani bir ağaçtır. Özellikle Akdeniz, Ege ve Güneydoğu Anadolu’nun (Gaziantep dahil) kurak, taşlık bölgelerinde doğal olarak yetişir. Küçük, yağlı meyveleri toplanır, kurutulur, kavrulur ve öğütülerek kullanılır.',
+    'Menengiç (Pistacia terebinthus), also known locally as çitlembik, bıttım, çedene or melengiç, is a wild tree related to the pistachio. It grows naturally in the dry, stony lands of the Mediterranean, the Aegean and south-eastern Anatolia, Gaziantep included. Its small, oily fruits are picked, dried, roasted and ground.',
+    'المننجج (Pistacia terebinthus)، ويُعرف محليًا بأسماء مثل جتلمبيك وبطّم، شجرة برية من أقارب الفستق. تنمو طبيعيًا في الأراضي الجافة الصخرية في البحر المتوسط وبحر إيجه وجنوب شرق الأناضول، ومنها غازي عنتاب. تُقطف ثمارها الصغيرة الزيتية وتُجفف وتُحمّص وتُطحن.'), [['keep', KEEP_DRY]]),
   fistik: item('fistik', t3(
     'Ana çatlak Siirt fıstığı: kabuğu kendiliğinden açılmış, iri ve dolgun taneli. Kabuklu.',
     'Naturally split Siirt pistachios: large, plump kernels in shells that opened on their own.',
@@ -140,9 +140,9 @@ export const productInfo = {
     'Grape molasses, on its own or mixed with tahini at breakfast; a winter classic.',
     'دبس العنب، وحده أو مع الطحينة في الفطور.'), [['keep', t3('Oda sıcaklığında, ağzı kapalı.', 'Room temperature, lid closed.', 'في درجة حرارة الغرفة، مغلقًا.')]]),
   'bal-pekmezi': item('bal-pekmezi', t3(
-    'Bal pekmezi, kavanozda. İçeriği ve kullanımı için bize sorun. [TEYİT]',
-    'Bal pekmezi (molasses) in a jar. Ask us about contents and use. [TEYİT]',
-    'دبس البال في برطمان. اسألنا عن المكونات والاستخدام.'), [['keep', t3('Oda sıcaklığında, ağzı kapalı.', 'Room temperature, lid closed.', 'في درجة حرارة الغرفة، مغلقًا.')]]),
+    'Bal pekmezi. İçeriği ve kullanımı için bize sorun. [TEYİT]',
+    'Bal pekmezi (molasses). Ask us about contents and use. [TEYİT]',
+    'دبس البال. اسألنا عن المكونات والاستخدام.'), [['keep', t3('Oda sıcaklığında, ağzı kapalı.', 'Room temperature, lid closed.', 'في درجة حرارة الغرفة، مغلقًا.')]]),
   'balli-dilme': item('balli-dilme', t3(
     'Ballı dilme, küp küp kesilmiş hâlde kapalı kapta. İçeriği için bize sorun. [TEYİT: içerik]',
     'Ballı dilme, cut into cubes, in a sealed tray. Ask us about the contents. [TEYİT]',

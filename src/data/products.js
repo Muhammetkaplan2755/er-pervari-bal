@@ -11,9 +11,9 @@ export const products = [
       "tr": "Süzme çiçek balı"
     },
     "note": {
-      "ar": "في برطمان زجاجي يحمل اسم إر بيرواري.",
-      "en": "In an Er Pervari labelled glass jar.",
-      "tr": "Er Pervari etiketli cam kavanozda."
+      "ar": "",
+      "en": "",
+      "tr": ""
     },
     "variants": [
       {
@@ -34,9 +34,9 @@ export const products = [
       "tr": "Süzme yayla balı"
     },
     "note": {
-      "ar": "في برطمان زجاجي مغطّى بالقماش.",
-      "en": "In a cloth-topped glass jar.",
-      "tr": "Bezli cam kavanozda."
+      "ar": "",
+      "en": "",
+      "tr": ""
     },
     "variants": [
       {
@@ -57,9 +57,9 @@ export const products = [
       "tr": "Süzme saf kestane balı"
     },
     "note": {
-      "ar": "في برطمان زجاجي مغطّى بالقماش.",
-      "en": "In a cloth-topped glass jar.",
-      "tr": "Bezli cam kavanozda."
+      "ar": "",
+      "en": "",
+      "tr": ""
     },
     "variants": [
       {
@@ -85,9 +85,9 @@ export const products = [
       "tr": "Süzme saf çam balı"
     },
     "note": {
-      "ar": "في برطمان زجاجي مغطّى بالقماش.",
-      "en": "In a cloth-topped glass jar.",
-      "tr": "Bezli cam kavanozda."
+      "ar": "",
+      "en": "",
+      "tr": ""
     },
     "variants": [
       {
@@ -113,9 +113,9 @@ export const products = [
       "tr": "Krem bal"
     },
     "note": {
-      "ar": "في برطمان زجاجي، بقوام يُقطع بالملعقة.",
-      "en": "In a glass jar, thick enough to cut with a spoon.",
-      "tr": "Cam kavanozda, kaşıkla kesilen kıvamda."
+      "ar": "بقوام يُقطع بالملعقة.",
+      "en": "Thick enough to cut with a spoon.",
+      "tr": "Kaşıkla kesilen kıvamda."
     },
     "variants": [
       {
@@ -141,9 +141,9 @@ export const products = [
       "tr": "Süzme sepet karakovan balı"
     },
     "note": {
-      "ar": "في برطمان زجاجي.",
-      "en": "In a glass jar.",
-      "tr": "Cam kavanozda."
+      "ar": "",
+      "en": "",
+      "tr": ""
     },
     "variants": [
       {
@@ -169,9 +169,9 @@ export const products = [
       "tr": "Süzme kaya balı"
     },
     "note": {
-      "ar": "في برطمان زجاجي.",
-      "en": "In a glass jar.",
-      "tr": "Cam kavanozda."
+      "ar": "",
+      "en": "",
+      "tr": ""
     },
     "variants": [
       {
@@ -370,9 +370,9 @@ export const products = [
       "tr": "Arı ürünleri karışımı"
     },
     "note": {
-      "ar": "خليط في برطمان زجاجي.",
-      "en": "A blend in a glass jar.",
-      "tr": "Cam kavanozda karışım."
+      "ar": "خليط من منتجات النحل.",
+      "en": "A blend of bee products.",
+      "tr": "Arı ürünleri karışımı."
     },
     "variants": [
       {
@@ -393,9 +393,9 @@ export const products = [
       "tr": "Arı sütü"
     },
     "note": {
-      "ar": "في برطمان زجاجي صغير.",
-      "en": "In a small glass jar.",
-      "tr": "Küçük cam kavanozda."
+      "ar": "",
+      "en": "",
+      "tr": ""
     },
     "variants": [
       {
@@ -416,9 +416,9 @@ export const products = [
       "tr": "Propolis"
     },
     "note": {
-      "ar": "في برطمان زجاجي صغير.",
-      "en": "In a small glass jar.",
-      "tr": "Küçük cam kavanozda."
+      "ar": "",
+      "en": "",
+      "tr": ""
     },
     "variants": [
       {
@@ -439,9 +439,9 @@ export const products = [
       "tr": "Polen"
     },
     "note": {
-      "ar": "حبوب لقاح مجففة في برطمان زجاجي.",
-      "en": "Dried pollen in a glass jar.",
-      "tr": "Cam kavanozda kurutulmuş polen."
+      "ar": "حبوب لقاح مجففة.",
+      "en": "Dried pollen.",
+      "tr": "Kurutulmuş polen."
     },
     "variants": [
       {
@@ -485,9 +485,9 @@ export const products = [
       "tr": "Bal pekmezi"
     },
     "note": {
-      "ar": "في برطمان.",
-      "en": "In a jar.",
-      "tr": "Kavanozda."
+      "ar": "",
+      "en": "",
+      "tr": ""
     },
     "variants": [
       {
@@ -531,9 +531,9 @@ export const products = [
       "tr": "Üzüm pekmezi"
     },
     "note": {
-      "ar": "في برطمان.",
-      "en": "In a jar.",
-      "tr": "Kavanozda."
+      "ar": "",
+      "en": "",
+      "tr": ""
     },
     "variants": [
       {
@@ -554,9 +554,9 @@ export const products = [
       "tr": "Yerli tahin"
     },
     "note": {
-      "ar": "في برطمان.",
-      "en": "In a jar.",
-      "tr": "Kavanozda."
+      "ar": "",
+      "en": "",
+      "tr": ""
     },
     "variants": [
       {
@@ -674,9 +674,9 @@ export const products = [
       "tr": "Sıvı menengiç kahvesi"
     },
     "note": {
-      "ar": "في برطمان زجاجي، بقوام المعجون.",
-      "en": "In a glass jar, as a paste.",
-      "tr": "Cam kavanozda, macun kıvamında."
+      "ar": "بقوام المعجون.",
+      "en": "As a paste.",
+      "tr": "Macun kıvamında."
     },
     "variants": [
       {
@@ -702,9 +702,9 @@ export const products = [
       "tr": "Kürt kahvesi"
     },
     "note": {
-      "ar": "في علبة معدنية.",
-      "en": "In a tin.",
-      "tr": "Teneke kutuda."
+      "ar": "",
+      "en": "",
+      "tr": ""
     },
     "variants": [
       {
@@ -725,9 +725,9 @@ export const products = [
       "tr": "Dibek kahvesi"
     },
     "note": {
-      "ar": "في علبة معدنية.",
-      "en": "In a tin.",
-      "tr": "Teneke kutuda."
+      "ar": "",
+      "en": "",
+      "tr": ""
     },
     "variants": [
       {

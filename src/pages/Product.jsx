@@ -57,7 +57,7 @@ function Related({ product }) {
           <li key={p.id}>
             <a href={productHref(p.id)}>
               <strong>{pick(p.name)}</strong>
-              <span>{pick(p.note)}</span>
+              {pick(p.note) && <span>{pick(p.note)}</span>}
               <em>{p.variants.some(priced) ? formatTL(Math.min(...p.variants.filter(priced).map((v) => v.price))) : t('price.soon')}</em>
             </a>
           </li>
@@ -121,7 +121,7 @@ export default function Product({ id, query }) {
 
         <div className="pd__buy">
           <h1 className="pd__title store-title">{name}</h1>
-          <p className="pd__note">{pick(CATEGORIES.find((cat) => cat.id === product.category))} · {pick(product.note)}</p>
+          <p className="pd__note">{pick(CATEGORIES.find((cat) => cat.id === product.category))}{pick(product.note) && ` · ${pick(product.note)}`}</p>
 
           {product.variants.length > 1 && (
             <fieldset className="pd__sizes">

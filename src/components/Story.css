@@ -1,4 +1,4 @@
-/* Hikayemiz: tek sütun metin, altta yayla çiçekleri etiket olarak. */
+/* Hikayemiz: tek sütun metin; yayla çiçekleri metnin içinde. */
 .story {
   position: relative;
   z-index: 1;
@@ -8,20 +8,3 @@
 .story__inner { max-width: 760px; margin-inline: auto; }
 .story .store-lede { margin-block: 20px 0; }
 .story__text { margin-top: 18px; font-size: var(--text-body); line-height: 1.65; color: var(--ink-soft); }
-.story__flowers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.story__flowers li {
-  padding: 6px 14px;
-  border: 1px solid var(--hair-soft);
-  border-radius: 999px;
-  background: #fff;
-  font-size: var(--text-small);
-  font-weight: 550;
-  color: var(--ink);
-}

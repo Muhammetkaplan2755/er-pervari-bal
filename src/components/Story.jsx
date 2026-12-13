@@ -13,9 +13,6 @@ export default function Story() {
         <p className="store-lede">{t('story.lede')}</p>
         <p className="story__text">{t('story.place')}</p>
         <p className="story__text">{t('story.flowers')}</p>
-        <ul className="story__flowers">
-          {t('story.flowerList').map((name) => <li key={name}>{name}</li>)}
-        </ul>
       </div>
     </section>
   )

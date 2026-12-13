@@ -338,3 +338,16 @@
 .board__link { text-decoration: underline; text-decoration-thickness: .055em; }
 .board__row + .board__row { margin-block-start: 8px; }
 .cart__x, .stepper button, .cart__preinfo { background: #35261c; }
+
+/* Sepet sahibin isteğiyle beyaz zeminde: renkler theme-light değişkenlerinden (CartDialog.jsx). */
+.cart { background: #fff; }
+.cart .cart__foot { background: var(--paper); border-top: 1px solid var(--hair); }
+.cart .field input, .cart .field textarea { border-color: rgb(47 37 28 / 30%); background: #fff; }
+.cart .field input[aria-invalid='true'], .cart .field textarea[aria-invalid='true'] { border-color: #c0392b; }
+.cart .field__err { color: #a12a1a; }
+.cart .cart__hint, .cart .cart__consent a, .cart .cart__privacy a, .cart .cart__sent button { color: var(--accent); }
+.cart .chips label { background: var(--tile-2); }
+.cart .chips label:hover { background: #e6dccb; }
+.cart .chips label.is-on { background: rgb(242 165 22 / 20%); color: var(--ink); }
+.cart .cart__x, .cart .stepper button, .cart .cart__preinfo { background: var(--tile-2); }
+.cart .cart__line + .cart__line { border-top: 1px solid var(--hair-soft); }

@@ -85,7 +85,7 @@ function LineupCard({ product }) {
       <h3 className="lineup__name">
         <a href={productHref(product.id)}>{pick(product.name)}</a>
       </h3>
-      <p className="lineup__note">{pick(product.note)}</p>
+      {pick(product.note) && <p className="lineup__note">{pick(product.note)}</p>}
       {sizes.length > 1 ? (
         <fieldset className="lineup__sizes lineup__choices">
           <legend className="sr-only">{pick(product.name)} — {t('ln.sizes')}</legend>
@@ -110,13 +110,12 @@ function LineupCard({ product }) {
   )
 }
 
-// "Tümü" ilk sekme: sipariş listesi kaldırıldı, tüm ürünler burada görünür (Balparmak "Tüm ürünler" gibi).
+// Sekme şeridi sahibin isteğiyle kaldırıldı; menüdeki kategori bağlantıları (/#kat-<id>) listeyi süzer.
 const TABS = [{ id: 'tumu', tr: 'Tümü', en: 'All', ar: 'الكل' }, ...CATEGORIES]
 
 export default function Products() {
   const { t, pick } = useI18n()
   const [tab, setTab] = useState(TABS[0].id)
-  const tabs = useRef([])
 
   // Menüdeki kategori bağlantıları (/#kat-<id>) ilgili sekmeyi açar.
   useEffect(() => {
@@ -131,47 +130,17 @@ export default function Products() {
     return () => window.removeEventListener('hashchange', open)
   }, [])
 
-  // Arrow keys move between tabs (WAI-ARIA tabs pattern, automatic activation).
-  const onKey = (e, i) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
-    if (!step) return
-    e.preventDefault()
-    const rtl = document.documentElement.dir === 'rtl' ? -1 : 1
-    const next = (i + step * rtl + TABS.length) % TABS.length
-    setTab(TABS[next].id)
-    tabs.current[next]?.focus()
-  }
-
   const items = tab === 'tumu' ? catalog : catalog.filter((p) => p.category === tab)
 
   return (
     <section className="lineup theme-light" id="urunler" aria-labelledby="urunler-title">
       <header className="store-intro">
-        <h2 className="store-title" id="urunler-title">{t('pr.title')}</h2>
-        <p className="store-lede">{t('pr.desc')}</p>
+        <h2 className="store-title" id="urunler-title">{tab === 'tumu' ? t('pr.title') : pick(TABS.find((c) => c.id === tab))}</h2>
+        {tab !== 'tumu' && (
+          <button type="button" className="store-link lineup__all" onClick={() => setTab('tumu')}>{t('pr.all')}</button>
+        )}
       </header>
-
-      <div className="lineup__tabs" role="tablist" aria-label={t('ln.tabs')}>
-        {TABS.map((cat, i) => (
-          <button
-            key={cat.id}
-            ref={(el) => { tabs.current[i] = el }}
-            type="button"
-            role="tab"
-            id={`ln-tab-${cat.id}`}
-            aria-selected={tab === cat.id}
-            aria-controls="ln-panel"
-            tabIndex={tab === cat.id ? 0 : -1}
-            className={tab === cat.id ? 'is-on' : ''}
-            onClick={() => setTab(cat.id)}
-            onKeyDown={(e) => onKey(e, i)}
-          >
-            {pick(cat)}
-          </button>
-        ))}
-      </div>
-
-      <div id="ln-panel" role="tabpanel" aria-labelledby={`ln-tab-${tab}`} className="lineup__panel">
+      <div className="lineup__panel">
         <ul className="lineup__row" key={tab}>
           {items.map((product) => <LineupCard key={product.id} product={product} />)}
         </ul>

@@ -1,35 +1,11 @@
-/* Lineup: light store section, segmented tabs, product columns. */
+/* Lineup: light store section, product columns. */
 .lineup {
   position: relative;
   z-index: 1;
   padding: clamp(56px, 7vw, 96px) var(--gutter);
 }
 
-/* Segmented control */
-.lineup__tabs {
-  display: flex;
-  width: fit-content;
-  max-width: 100%;
-  margin: clamp(24px, 3vw, 36px) auto 0;
-  padding: 4px;
-  overflow-x: auto;
-  border-radius: 3px;
-  background: var(--tile-2);
-}
-.lineup__tabs button {
-  flex: none;
-  padding: 10px 22px;
-  border-radius: 3px;
-  font-size: var(--text-small);
-  font-weight: 500;
-  color: var(--ink-soft);
-  transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
-}
-.lineup__tabs button:hover { color: var(--ink); }
-.lineup__tabs button.is-on {
-  background: var(--brown);
-  color: var(--gold);
-}
+.lineup__all { display: inline-flex; margin-top: 10px; }
 .theme-light :focus-visible { outline-color: var(--accent); }
 
 .lineup__panel { max-width: 1320px; margin: clamp(36px, 4vw, 56px) auto 0; }
@@ -175,8 +151,6 @@
 }
 
 @media (max-width: 700px) {
-  .lineup__tabs { flex-wrap: wrap; }
-  .lineup__tabs button { padding-inline: 12px; }
   /* Telefonda iki ürün yan yana: fotoğraf üstte, bilgiler altta. */
   .lineup__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .lineup__card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding: 8px; gap: 8px; border-radius: 12px; }

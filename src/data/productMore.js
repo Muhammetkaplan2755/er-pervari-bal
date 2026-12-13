@@ -51,11 +51,11 @@ const HONEY_USE = [H.use, {
   en: 'At breakfast with bread, butter or clotted cream; over yoghurt, fruit or oats; stirred into warm (not boiling) tea or milk. High heat changes the aroma and taste of honey, so add it to desserts after cooking.',
 }]
 const HONEY_KEEP = [H.keep, {
-  tr: 'Ağzı kapalı, oda sıcaklığında ve güneş almayan bir yerde saklayın. Buzdolabı gerekmez; soğukta daha çabuk şekerlenir. Kavanoza ıslak kaşık sokmayın.',
+  tr: 'Ağzı kapalı, oda sıcaklığında ve güneş almayan bir yerde saklayın. Buzdolabı gerekmez; soğukta daha çabuk kristalleşir. Kavanoza ıslak kaşık sokmayın.',
   en: 'Keep it closed, at room temperature and out of the sun. No fridge needed; cold makes it crystallise faster. Never put a wet spoon in the jar.',
 }]
 const HONEY_CRYSTAL = [H.crystal, {
-  tr: 'Bal zamanla şekerlenebilir; bu doğal bir süreçtir ve balın bozulduğu anlamına gelmez. Kavanozu 40 °C’yi geçmeyen ılık suya koyup ara ara karıştırarak yeniden akışkan hâle getirebilirsiniz.',
+  tr: 'Bal zamanla kristalleşir; bu doğal bir süreçtir ve balın bozulduğu anlamına gelmez. Kavanozu 40 °C’yi geçmeyen ılık suya koyup ara ara karıştırarak yeniden akışkan hâle getirebilirsiniz.',
   en: 'Honey may crystallise over time; this is natural and does not mean it has gone off. Stand the jar in warm water (below 40 °C) and stir now and then to make it runny again.',
 }]
 const BABY = [H.note, {
@@ -114,7 +114,7 @@ export const productMore = {
     HONEY_USE, HONEY_KEEP, HONEY_CRYSTAL, BABY, ASK,
   ],
   'cam-bali': [
-    [H.what, { tr: 'Çam balı bir salgı balıdır: arılar çiçek nektarı yerine çam ağaçlarının üzerindeki tatlı salgıyı toplar. Çiçek balına göre daha koyu, daha az tatlıdır ve geç şekerlenir. [TEYİT: bölge]', en: 'Pine honey is a honeydew honey: instead of nectar, the bees collect the sweet secretion found on pine trees. It is darker and less sweet than blossom honey and crystallises slowly. [TEYİT]' }],
+    [H.what, { tr: 'Çam balı bir salgı balıdır: arılar çiçek nektarı yerine çam ağaçlarının üzerindeki tatlı salgıyı toplar. Çiçek balına göre daha koyu, daha az tatlıdır ve geç kristalleşir. [TEYİT: bölge]', en: 'Pine honey is a honeydew honey: instead of nectar, the bees collect the sweet secretion found on pine trees. It is darker and less sweet than blossom honey and crystallises slowly. [TEYİT]' }],
     HONEY_USE, HONEY_KEEP, BABY, ASK,
   ],
   'ari-sutu': [

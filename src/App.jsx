@@ -41,7 +41,6 @@ function Home() {
   return (
     <>
       <Hero />
-      <TrustStrip />
       <Products />
       <Showcase />
       <Story />
@@ -53,6 +52,8 @@ function Home() {
       <Faq />
       <ShopGallery />
       <Visit />
+      {/* Alışveriş bilgileri sahibin isteğiyle sayfanın sonunda. */}
+      <TrustStrip />
     </>
   )
 }

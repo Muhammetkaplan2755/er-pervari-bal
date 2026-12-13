@@ -28,7 +28,7 @@ export const faq = [
   {
     q: { tr: 'Balı nasıl saklamalıyım?', en: 'How should I store honey?', ar: 'كيف أحفظ العسل؟' },
     a: {
-      tr: 'Ağzı kapalı kapta, oda sıcaklığında ve güneş almayan bir yerde saklayın. Buzdolabı balı daha çabuk şekerlendirir. Kavanoza ıslak kaşık sokmamaya dikkat edin.',
+      tr: 'Ağzı kapalı kapta, oda sıcaklığında ve güneş almayan bir yerde saklayın. Buzdolabında bal daha çabuk kristalleşir. Kavanoza ıslak kaşık sokmamaya dikkat edin.',
       en: 'In a closed jar, at room temperature, out of the sun. The fridge makes it crystallise faster. Keep wet spoons out of the jar.',
       ar: 'في وعاء مغلق، في درجة حرارة الغرفة، بعيدًا عن الشمس. الثلاجة تُسرّع التبلور. لا تُدخل ملعقة مبللة في البرطمان.',
     },

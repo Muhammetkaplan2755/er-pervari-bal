@@ -189,7 +189,7 @@ export default function CartDialog() {
   return (
     <dialog
       ref={ref}
-      className="cart"
+      className="cart theme-light"
       aria-labelledby="cart-title"
       onClose={cart.close}
       onClick={(e) => { if (e.target === ref.current) cart.close() }}

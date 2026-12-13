@@ -3,10 +3,9 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-rows: 1fr auto;
-  min-height: clamp(520px, 78svh, 820px);
+  min-height: clamp(420px, 62svh, 680px);
   overflow: hidden;
-  padding: clamp(48px, 7vw, 96px) var(--gutter) 22px;
+  padding: clamp(48px, 7vw, 96px) var(--gutter);
   background: var(--ground-deep);
   color: #fff;
   text-align: center;
@@ -53,69 +52,7 @@
   text-wrap: balance;
 }
 
-.hero__cta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 18px 24px;
-  margin-top: 8px;
-}
-.hero__go { font-size: var(--text-small); }
-.hero__go-dot {
-  display: grid;
-  place-items: center;
-  width: 2.55em;
-  height: 2.55em;
-  border-radius: 999px;
-  background: var(--brown, #2f251c);
-  color: var(--gold, #f2d38c);
-}
-.hero__go-dot svg { width: 1.15em; height: 1.15em; }
-[dir='rtl'] .hero__go-dot svg { transform: scaleX(-1); }
-
-.hero__proof { display: flex; align-items: center; gap: 10px; text-align: start; }
-.hero__proof:hover strong { color: var(--gold, #f2d38c); }
-.hero__ig {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  /* Instagram marka degradesi */
-  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
-  color: #fff;
-}
-.hero__ig svg { width: 18px; height: 18px; }
-.hero__proof-text { display: grid; font-size: var(--text-small); line-height: 1.4; color: #f5f1ea; }
-.hero__proof-text strong { font-weight: 550; transition: color 0.3s var(--ease-out); }
-
-.hero__foot {
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  padding-top: 28px;
-}
-.hero__partners-label { font-size: var(--text-small); color: #f5f1ea; }
-.hero__partners {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px clamp(16px, 2vw, 28px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.hero__partners li {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: var(--text-small);
-  color: #fff;
-}
-.hero__partners li svg { width: 15px; height: 15px; color: var(--gold, #f2d38c); }
-
 @media (max-width: 560px) {
-  .hero { min-height: 560px; }
+  .hero { min-height: 440px; }
   .hero__title { letter-spacing: -0.02em; }
 }

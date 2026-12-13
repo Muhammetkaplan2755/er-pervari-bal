@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useCart } from '../cart/CartContext.jsx'
-import { CATEGORIES, SHIPPING, WHATSAPP_DISPLAY, WHATSAPP_LINK, formatTL } from '../data/catalog.js'
+import { CATEGORIES, WHATSAPP_DISPLAY, WHATSAPP_LINK, WHATSAPP_NUMBER } from '../data/catalog.js'
 import { LANGS, useI18n } from '../i18n/I18nContext.jsx'
 import { pageHref } from '../router.js'
-import { Bag, Close, Menu, WhatsApp } from './icons.jsx'
+import { Bag, Close, Instagram, Menu, Phone, SHOP, WhatsApp } from './icons.jsx'
+import ProductSearch from './ProductSearch.jsx'
 import './Navbar.css'
 
 const links = [
@@ -15,7 +16,7 @@ const links = [
   { key: 'nav.visit', href: '/#dukkan' },
 ]
 
-// Kategori şeridi: ürünler bölümünde ilgili sekmeyi açar (Products.jsx: #kat-<id>).
+// Menüdeki kategori bağlantıları ürün listesini o kategoriye süzer (Products.jsx: #kat-<id>).
 const catHref = (id) => `/#kat-${id}`
 
 function LangSwitch({ className = '' }) {
@@ -38,8 +39,8 @@ function LangSwitch({ className = '' }) {
   )
 }
 
-/* Mağaza başlığı: ince duyuru şeridi (adres + WhatsApp), beyaz ana bar (logo, dil, sipariş, sepet)
-   ve koyu kahve kategori şeridi. Ana bar ile kategori şeridi sayfanın üstüne yapışık kalır. */
+/* Mağaza başlığı: kahve tonlu slogan şeridi, beyaz ana bar (logo + ad, dil, sipariş, sepet, menü)
+   ve altında ürün arama çubuğu. Kategoriler menüde. Ana bar ile arama sayfanın üstüne yapışık kalır. */
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const cart = useCart()
@@ -60,44 +61,24 @@ export default function Navbar() {
     return () => { document.body.style.overflow = '' }
   }, [open])
 
-  // Close the sheet on Escape, and when the viewport grows past the burger breakpoint.
+  // Close the sheet on Escape.
   useEffect(() => {
     if (!open) return
-    const mq = window.matchMedia('(min-width: 1080px)')
-    const close = () => setOpen(false)
-    const onKey = (e) => { if (e.key === 'Escape') close() }
-    const onMq = (e) => { if (e.matches) close() }
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
     window.addEventListener('keydown', onKey)
-    mq.addEventListener('change', onMq)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      mq.removeEventListener('change', onMq)
-    }
+    return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
   return (
     <>
-      <div className="topbar">
-        {/* Kayan duyuru: ikinci kopya yalnızca döngüyü kesintisiz göstermek için (ekran okuyucuya gizli). */}
-        <div className="topbar__marquee">
-          {[false, true].map((copy) => (
-            <p key={String(copy)} className="topbar__track" aria-hidden={copy || undefined}>
-              <span>{t('top.ship', formatTL(SHIPPING.freeOver))}</span>
-              <span lang="tr">Bakırcılar Çarşısı No: 32A, Gaziantep</span>
-            </p>
-          ))}
-        </div>
-        <a className="topbar__wa" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
-          <WhatsApp aria-hidden="true" />
-          <span dir="ltr">{WHATSAPP_DISPLAY}</span>
-        </a>
-      </div>
-
+      {/* Sahibin isteğiyle şeritte yalnızca tek satır slogan var (kahve tonlarında). */}
+      <p className="topbar">{t('top.slogan')}</p>
       <header className={`nav${open ? ' nav--open' : ''}`}>
         <div className="nav__bar">
           <a className="nav__brand" href="/">
             {/* Sahibin logosu (scripts/photos/logo.py ile zemini saydam). */}
-            <img className="nav__logo" src="/images/logo/er-pervari-logo.webp" width="720" height="429" alt="Er Pervari Bal" fetchPriority="high" />
+            <img className="nav__logo" src="/images/logo/er-pervari-logo.webp" width="720" height="429" alt="" fetchPriority="high" />
+            <span className="nav__name">Er Pervari Bal</span>
           </a>
 
           <div className="nav__actions">
@@ -126,16 +107,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        <nav className="nav__cats" aria-label={t('nav.primary')}>
-          <ul>
-            {CATEGORIES.map((cat) => (
-              <li key={cat.id}><a href={catHref(cat.id)}>{pick(cat)}</a></li>
-            ))}
-            {links.map((link) => (
-              <li key={link.key} className="nav__cats-page"><a href={link.href}>{t(link.key)}</a></li>
-            ))}
-          </ul>
-        </nav>
+        <div className="nav__search"><ProductSearch /></div>
 
         {/* Telefonda menü: ekranın solundan açılan panel (Arapçada sağdan); arkası karartılır. */}
         {open && (
@@ -159,9 +131,17 @@ export default function Navbar() {
                 ))}
               </ul>
               <LangSwitch className="nav__sheet-lang" />
-              <a className="btn btn--ink nav__sheet-cta" href="/#urunler" onClick={() => setOpen(false)}>
-                {t('nav.order')}
-              </a>
+              <div className="nav__service">
+                <p>{t('nav.service')}</p>
+                <a className="nav__phone" href={`tel:+${WHATSAPP_NUMBER}`}>
+                  <Phone aria-hidden="true" />
+                  <span dir="ltr">{WHATSAPP_DISPLAY}</span>
+                </a>
+                <ul className="nav__social">
+                  <li><a href={SHOP.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram /></a></li>
+                  <li><a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><WhatsApp /></a></li>
+                </ul>
+              </div>
             </div>
           </>
         )}

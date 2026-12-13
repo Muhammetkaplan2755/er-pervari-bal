@@ -6,29 +6,25 @@ import { Bag, Pin, WhatsApp } from './icons.jsx'
 import { photo } from './photo.js'
 import './Showcase.css'
 
-/* Kategori vitrinleri: büyük fotoğraf + anlatım + o kategorinin ürünleri (sırayla sağ/sol). */
+/* Kategori vitrinleri: fotoğraf kareleri; fotoğraf kategoriye (ya da gösterdiği ürüne) gider.
+   Altında yalnızca sahibin istediği metin: kahvede menengiç açıklaması, kahvaltılıkta ürün adı. */
 export function Showcase() {
   const { pick } = useI18n()
   return (
     <section className="showcase theme-light" aria-label={pick({ tr: 'Kategoriler', en: 'Categories', ar: 'الفئات' })}>
-      {showcase.map((s) => (
-        <article key={s.cat} className="showcase__row" id={`vitrin-${s.cat}`}>
-          <figure className="showcase__photo">
-            <img {...photo(s.img)} sizes="(min-width: 900px) 50vw, 100vw" alt={pick(s.title)} loading="lazy" decoding="async" />
+      {showcase.map((s) => {
+        const product = s.product && catalog.find((p) => p.id === s.product)
+        const name = pick(product ? product.name : CATEGORIES.find((c) => c.id === s.cat))
+        return (
+          <figure key={s.cat} className="showcase__tile" id={`vitrin-${s.cat}`}>
+            <a className="showcase__photo" href={product ? productHref(product.id) : `/#kat-${s.cat}`}>
+              <img {...photo(s.img)} sizes="(min-width: 800px) 50vw, 100vw" alt={name} loading="lazy" decoding="async" />
+            </a>
+            {s.body && <figcaption className="showcase__body">{pick(s.body)}</figcaption>}
+            {!s.body && product && <figcaption className="showcase__name">{name}</figcaption>}
           </figure>
-          <div className="showcase__copy">
-            <p className="store-eyebrow">{pick(CATEGORIES.find((c) => c.id === s.cat))}</p>
-            <h2 className="showcase__title">{pick(s.title)}</h2>
-            <p className="showcase__body">{pick(s.body)}</p>
-            <ul className="showcase__chips">
-              {catalog.filter((p) => p.category === s.cat).map((p) => (
-                <li key={p.id}><a href={productHref(p.id)}>{pick(p.name)}</a></li>
-              ))}
-            </ul>
-            <a className="store-link" href={`/#kat-${s.cat}`}>{pick({ tr: 'Ürünleri gör', en: 'See the products', ar: 'عرض المنتجات' })}</a>
-          </div>
-        </article>
-      ))}
+        )
+      })}
     </section>
   )
 }

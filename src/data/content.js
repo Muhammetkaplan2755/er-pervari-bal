@@ -1,38 +1,5 @@
 /* Section content in three languages. */
 
-export const counter = [
-  { tr: 'Petek bal', en: 'Comb honey', ar: 'عسل بالشمع' },
-  { tr: 'Karakovan balı', en: 'Karakovan honey', ar: 'عسل كاراكوفان' },
-  { tr: 'Süzme çiçek bal', en: 'Strained blossom honey', ar: 'عسل أزهار مصفّى' },
-  { tr: 'Kestane balı', en: 'Chestnut honey', ar: 'عسل الكستناء' },
-  { tr: 'Arı ürünleri', en: 'Bee products', ar: 'منتجات النحل' },
-  { tr: 'Siirt fıstığı', en: 'Siirt pistachios', ar: 'فستق سيرت' },
-]
-
-/* Karakovan vs. frame hive — the one comparison a customer actually asks about at the counter. */
-export const compare = [
-  {
-    topic: { tr: 'Petek mumu', en: 'Comb wax', ar: 'شمع القرص' },
-    karakovan: { tr: 'Mumun tamamını arı kendisi örer; kovana hazır temel petek konmaz.', en: 'The bees make all of the wax; no foundation sheet goes into the hive.', ar: 'ينتج النحل الشمع كله؛ لا يوضع أساس شمعي جاهز في الخلية.' },
-    cerceve: { tr: 'Arı, fabrikada basılmış temel petek levhasının üzerine örer.', en: 'The bees build on a factory-pressed foundation sheet.', ar: 'يبني النحل فوق صفيحة أساس مصنوعة في المصنع.' },
-  },
-  {
-    topic: { tr: 'Hasat', en: 'Harvest', ar: 'الحصاد' },
-    karakovan: { tr: 'Genellikle yılda bir kez, yaz sonu ile sonbahar arasında.', en: 'Usually once a year, between late summer and autumn.', ar: 'عادة مرة في السنة، بين أواخر الصيف والخريف.' },
-    cerceve: { tr: 'Sezon içinde birden fazla kez alınabilir.', en: 'Can be taken several times in a season.', ar: 'يمكن قطفه عدة مرات في الموسم.' },
-  },
-  {
-    topic: { tr: 'Görünüş', en: 'Look', ar: 'الشكل' },
-    karakovan: { tr: 'Kalın, düzensiz, kenarları yuvarlak petek; çerçeve izi yoktur.', en: 'Thick, irregular comb with rounded edges and no frame marks.', ar: 'قرص سميك غير منتظم بحواف مستديرة وبلا أثر إطار.' },
-    cerceve: { tr: 'Düz, eşit hücreli, dört kenarı tahta çerçeveyle sınırlı.', en: 'Flat, even cells, bordered on four sides by a wooden frame.', ar: 'مستوٍ بخلايا متساوية، يحده إطار خشبي من الجهات الأربع.' },
-  },
-  {
-    topic: { tr: 'Fiyat', en: 'Price', ar: 'السعر' },
-    karakovan: { tr: 'Arı mumu da kendisi ürettiği için verim düşük, fiyat daha yüksek.', en: 'Lower yield because the bees also make the wax, so it costs more.', ar: 'إنتاج أقل لأن النحل يصنع الشمع أيضًا، لذا سعره أعلى.' },
-    cerceve: { tr: 'Verim daha yüksek, fiyat daha uygun.', en: 'Higher yield, friendlier price.', ar: 'إنتاج أعلى وسعر أنسب.' },
-  },
-]
-
 export const traits = [
   {
     title: { tr: 'Mumuyla yenir', en: 'Eaten with the wax', ar: 'يؤكل مع شمعه' },
@@ -48,7 +15,7 @@ export const traits = [
   },
   {
     title: { tr: 'Kristalleşmesi doğaldır', en: 'Crystallising is natural', ar: 'التبلور أمر طبيعي' },
-    body: { tr: 'Bal zamanla şekerlenebilir. Kavanozu 40 °C altı ılık suya koyun; kaynar su ve mikrodalga kullanmayın.', en: 'Honey can crystallise over time. Stand the jar in warm water below 40 °C; no boiling water or microwave.', ar: 'قد يتبلور العسل مع الوقت. ضع البرطمان في ماء دافئ أقل من 40 °م؛ لا ماء مغلي ولا ميكروويف.' },
+    body: { tr: 'Bal zamanla kristalleşir. Kavanozu 40 °C altı ılık suya koyun; kaynar su ve mikrodalga kullanmayın.', en: 'Honey can crystallise over time. Stand the jar in warm water below 40 °C; no boiling water or microwave.', ar: 'قد يتبلور العسل مع الوقت. ضع البرطمان في ماء دافئ أقل من 40 °م؛ لا ماء مغلي ولا ميكروويف.' },
   },
 ]
 
