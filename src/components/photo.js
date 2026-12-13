@@ -14,9 +14,9 @@ const sizes = {
   'galeri/dukkan-3': [1220, 1627],
   'galeri/dukkan-4': [1220, 1627],
   'galeri/dukkan-5': [1220, 1627],
-  'galeri/dukkan-6': [1220, 1627],
+  'galeri/dukkan-6': [1220, 1626],
   'galeri/dukkan-7': [1220, 1627],
-  'galeri/dukkan-8': [1220, 1627],
+  'galeri/dukkan-8': [1220, 1626],
   'galeri/dukkan-9': [1220, 1627],
   'galeri/dukkan-10': [1220, 915],
 }

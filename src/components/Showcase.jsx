@@ -2,7 +2,8 @@ import { CATEGORIES, SHIPPING, catalog, formatTL } from '../data/catalog.js'
 import { gallery, showcase } from '../data/showcase.js'
 import { useI18n } from '../i18n/I18nContext.jsx'
 import { productHref } from '../router.js'
-import { Bag, Pin, WhatsApp } from './icons.jsx'
+import { useEffect, useRef, useState } from 'react'
+import { Bag, Close, Pin, WhatsApp } from './icons.jsx'
 import { photo } from './photo.js'
 import './Showcase.css'
 
@@ -31,7 +32,15 @@ export function Showcase() {
 
 /* Dükkândan kareler: sahibin çektiği dükkân fotoğrafları. */
 export function ShopGallery() {
-  const { pick } = useI18n()
+  const { pick, t } = useI18n()
+  const [open, setOpen] = useState(null)
+  const ref = useRef(null)
+  // Native <dialog>: showModal gives Escape-to-close and an inert page behind it (CartDialog ile aynı).
+  useEffect(() => {
+    const d = ref.current
+    if (open && !d.open) d.showModal()
+    if (!open && d.open) d.close()
+  }, [open])
   return (
     <section className="gallery theme-light" aria-labelledby="galeri-title">
       <header className="store-intro">
@@ -41,10 +50,17 @@ export function ShopGallery() {
       <ul className="gallery__grid">
         {gallery.photos.map((name) => (
           <li key={name}>
-            <img {...photo(name)} sizes="(min-width: 900px) 20vw, 50vw" alt={pick(gallery.alt)} loading="lazy" decoding="async" />
+            <button type="button" className="gallery__open" onClick={() => setOpen(name)} aria-label={pick({ tr: 'Fotoğrafı büyüt', en: 'Enlarge photo', ar: 'تكبير الصورة' })}>
+              <img {...photo(name)} sizes="(min-width: 900px) 20vw, 50vw" alt={pick(gallery.alt)} loading="lazy" decoding="async" />
+            </button>
           </li>
         ))}
       </ul>
+      {/* Büyük görünüm: herhangi bir yere dokununca kapanır. */}
+      <dialog ref={ref} className="lightbox" onClose={() => setOpen(null)} onClick={() => setOpen(null)}>
+        {open && <img {...photo(open)} sizes="100vw" alt={pick(gallery.alt)} />}
+        <button type="button" className="lightbox__x" aria-label={t('cart.close')}><Close /></button>
+      </dialog>
     </section>
   )
 }

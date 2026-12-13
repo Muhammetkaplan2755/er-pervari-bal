@@ -24,7 +24,7 @@ Instagram: @erpervari_bal. Kullanıcı Türkçe konuşuyor; açıklamaları Tür
 - `src/components/` — Navbar (dil seçici, sepet), Hero, Karakovan, Products, Quiz (bal seçici), Shop (fiyat listesi), CartDialog (native `<dialog>`, WhatsApp siparişi), Faq, Reviews, Visit (tıkla-yükle Google harita), Footer, `photo.js` (WebP srcset), `whatsapp.js`, `icons.jsx`.
 - `src/pages/` — Product, Recipes, Journal, Batch, Tracking, Corporate, NotFound, Page (ortak çerçeve).
 - `scripts/prerender.mjs` — build sonrası her sayfa/ürün için `dist/<yol>/index.html` (başlık, açıklama, canonical, Product + BreadcrumbList JSON-LD), `404.html`, `sitemap.xml`, `feeds/google-merchant.xml`, `feeds/meta-catalog.csv`.
-- `public/` — `images/*.jpg` + `*-640.webp`/`*-1220.webp`, `robots.txt`, `llms.txt`, `_redirects` (Netlify), `favicon.svg`. Kökte `vercel.json`.
+- `public/` — `images/*.jpg` + `*-640.webp`/`*-1220.webp`, `robots.txt`, `llms.txt`, `_redirects` (Netlify), `favicon.ico` + `icon-192/512.png` + `apple-touch-icon.png` (gerçek logodan, `scripts/photos/favicon.py`). Kökte `vercel.json`.
 - Orijinal fotoğraf yedekleri: `C:\Users\USER\Desktop\balci-orijinal-fotolar\`.
 
 ## 3D petek (hero)
