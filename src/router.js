@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 /* Path router. Real URLs (/urun/suzme, /tarifler) so every page can be indexed by Google,
    listed in the product feed and shared on its own; "/#karakovan" is an anchor on the home page.
    The build writes a static index.html for each route (scripts/prerender.mjs), and unknown paths
-   fall back to index.html on the host (public/_redirects, vercel.json). */
+   fall back to index.html on the host (wrangler.jsonc, vercel.json). */
 export const PAGES = ['tarifler', 'gunluk', 'rehber', 'parti', 'takip', 'kurumsal', 'urun', 'yasal', 'odeme', 'yonetim']
 
 const HOME = (anchor = '') => ({ page: '', params: [], anchor, query: new URLSearchParams() })

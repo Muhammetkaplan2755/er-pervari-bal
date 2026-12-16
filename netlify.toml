@@ -1,5 +1,5 @@
 # Netlify ayarı (panelde ayrıca bir şey seçmeye gerek yok). Rehber: YAYIN.md
-# Yönlendirmeler public/_redirects, güvenlik başlıkları public/_headers dosyasında.
+# Site artık Cloudflare'da (wrangler.jsonc); bu dosya yedek olarak duruyor. Güvenlik başlıkları public/_headers dosyasında.
 [build]
   command = "npm run build"
   publish = "dist"
@@ -14,3 +14,44 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# Yönlendirmeler public/_redirects yerine burada: Cloudflare o dosyayı da okur ve bu kuralları desteklemez.
+[[redirects]]
+  from = "/api/odeme-baslat"
+  to = "/.netlify/functions/odeme-baslat"
+  status = 200
+
+[[redirects]]
+  from = "/api/odeme-sonuc"
+  to = "/.netlify/functions/odeme-sonuc"
+  status = 200
+
+[[redirects]]
+  from = "/api/iyzico-bildirim"
+  to = "/.netlify/functions/iyzico-bildirim"
+  status = 200
+
+[[redirects]]
+  from = "/api/siparis"
+  to = "/.netlify/functions/siparis"
+  status = 200
+
+[[redirects]]
+  from = "/api/yonetim/:action"
+  to = "/.netlify/functions/yonetim?action=:action"
+  status = 200
+
+[[redirects]]
+  from = "/yonetim/*"
+  to = "/yonetim/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/parti/*"
+  to = "/parti/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

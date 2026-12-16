@@ -24,7 +24,7 @@ Instagram: @erpervari_bal. Kullanıcı Türkçe konuşuyor; açıklamaları Tür
 - `src/components/` — Navbar (dil seçici, sepet), Hero, Karakovan, Products, Quiz (bal seçici), Shop (fiyat listesi), CartDialog (native `<dialog>`, WhatsApp siparişi), Faq, Reviews, Visit (tıkla-yükle Google harita), Footer, `photo.js` (WebP srcset), `whatsapp.js`, `icons.jsx`.
 - `src/pages/` — Product, Recipes, Journal, Batch, Tracking, Corporate, NotFound, Page (ortak çerçeve).
 - `scripts/prerender.mjs` — build sonrası her sayfa/ürün için `dist/<yol>/index.html` (başlık, açıklama, canonical, Product + BreadcrumbList JSON-LD), `404.html`, `sitemap.xml`, `feeds/google-merchant.xml`, `feeds/meta-catalog.csv`.
-- `public/` — `images/*.jpg` + `*-640.webp`/`*-1220.webp`, `robots.txt`, `llms.txt`, `_redirects` (Netlify), `favicon.ico` + `icon-192/512.png` + `apple-touch-icon.png` (gerçek logodan, `scripts/photos/favicon.py`). Kökte `vercel.json`.
+- `public/` — `images/*.jpg` + `*-640.webp`/`*-1220.webp`, `robots.txt`, `llms.txt`, `favicon.ico` + `icon-192/512.png` + `apple-touch-icon.png` (gerçek logodan, `scripts/photos/favicon.py`). Kökte `vercel.json`.
 - Orijinal fotoğraf yedekleri: `C:\Users\USER\Desktop\balci-orijinal-fotolar\`.
 
 ## 3D petek (hero)
@@ -128,7 +128,7 @@ Caveman reviewer iki tur çalıştı; bulgular düzeltildi.
 ## Kartla ödeme + yasal sayfalar (2026-11-23) — TASLAK, canlıda KAPALI
 - **Akış:** sepette "Kredi / banka kartı" → `POST /api/odeme-baslat` (`server/payment.js` tutarı `catalog.js`'ten yeniden hesaplar, iyzico Checkout Form başlatır) → müşteri iyzico'nun sayfasında 3D Secure ile öder → iyzico `/api/odeme-sonuc`'a döner → sonuç iyzico'dan sorgulanır → `/odeme?durum=basarili&no=EP…` (sepet boşalır) ya da `/odeme?durum=hata`. Kart bilgisi siteye hiç gelmez.
 - **Aç/kapa:** `VITE_KART_ODEME=1` build sırasında. Yoksa sepet eskisi gibi yalnızca WhatsApp. `.env.development.local` yerelde açık tutar (yalnızca `npm run dev`); `.env.example` tüm değişkenleri anlatır.
-- **Barındırma:** Netlify → `netlify/functions/odeme-*.mjs` + `public/_redirects` /api kuralları. Vercel → `api/odeme-*.js`. Geliştirme → `vite.config.js` içindeki `payment-api` eklentisi.
+- **Barındırma:** Cloudflare Workers → `cloudflare/worker.js` + `wrangler.jsonc` (Netlify yedek: `netlify/functions` + `netlify.toml` yönlendirmeleri). Vercel → `api/odeme-*.js`. Geliştirme → `vite.config.js` içindeki `payment-api` eklentisi.
 - **Test durumu:** doğrulama (onay, boş sepet, e-posta), sunucu fiyat hesabı, hata/başarı sayfaları denendi. iyzico'ya istek gidiyor; sahte anahtarla "api bilgileri bulunamadı" döndü. **2026-11-24 sandbox anahtarıyla uçtan uca denendi:** test kartı 5528 7900 0000 0008 ile 1.850 TL → `/odeme?durum=basarili`, sepet boşaldı; red kartı 4111 1111 1111 1129 → iyzico kendi sayfasında "Kart limiti yetersiz" deyip yeniden denetiyor. Sandbox sayfasında 3D Secure isteğe bağlı kutucuk; canlıda 3DS zorunluluğu iyzico hesap ayarından teyit edilmeli.
 - **TEYİT:** `identityNumber` yer tutucu `11111111111` (mali müşavire sor); taksit kapalı (`enabledInstallments: [1]`); dükkân siparişi iyzico panelinden + iyzico e-postasından görür (ayrı bildirim yok). Sipariş notu kartlı ödemede iyzico'ya gitmiyor.
 - **Yasal sayfalar:** `src/data/legal.js` → `/yasal` ve 5 metin (mesafeli satış, ön bilgilendirme, iade/cayma, KVKK, gizlilik/çerez). Altbilgide "Yasal" sütunu. `SELLER` içindeki `[TEYİT: …]` alanları (unvan, vergi no, e-posta, MERSİS, kargoya verme süresi) doldurulmalı; avukat/mali müşavir kontrolü şart. Kartlı ödemede onay kutusu ön bilgilendirme + sözleşmeye bağlanır.
@@ -137,7 +137,7 @@ Caveman reviewer iki tur çalıştı; bulgular düzeltildi.
 ## Yönetici paneli + WhatsApp bildirimleri (2026-11-24) — KOD HAZIR, HESAPLAR KURULMADI
 - **Kurulum rehberi:** `KURULUM-YONETIM.md` (Supabase, Meta WhatsApp şablonları, Netlify env, ilk kullanım).
 - **Veri:** Supabase. Şema `supabase/schema.sql` (RLS: ziyaretçi yalnızca aktif ürün okur; sipariş/maliyet/ayar yalnızca `admins`). Mevcut ürünler `supabase/seed.sql` (üret: `node scripts/make-seed.mjs`).
-- **Ürünler:** liste artık `src/data/products.js`; `catalog.js` buradan alır. Build ilk adımı `scripts/sync-products.mjs` VITE_SUPABASE_* varsa veritabanından bu dosyayı yeniden yazar (okuyamazsa build durur — eski fiyatla yayına çıkmamak için). Panel "Siteye yayınla" → `NETLIFY_BUILD_HOOK`. Ödeme ekranı fiyatı canlı veritabanından alır (`server/catalog-live.js`); tarayıcıdaki toplam farklıysa 409 `price_changed`.
+- **Ürünler:** liste artık `src/data/products.js`; `catalog.js` buradan alır. Build ilk adımı `scripts/sync-products.mjs` VITE_SUPABASE_* varsa veritabanından bu dosyayı yeniden yazar (okuyamazsa build durur — eski fiyatla yayına çıkmamak için). Panel "Siteye yayınla" → `BUILD_HOOK`. Ödeme ekranı fiyatı canlı veritabanından alır (`server/catalog-live.js`); tarayıcıdaki toplam farklıysa 409 `price_changed`.
 - **Siparişler:** kart → `odeme_bekliyor` kaydı, iyzico sonucu `odendi` + komisyon (`iyziCommissionRateAmount + iyziCommissionFee`) + payout. WhatsApp → sepet `/api/siparis`'e arkadan yollar (`beklemede`, sipariş no mesaja eklenir; honeypot + IP başına 10 dk'da 3).
 - **Bildirim:** `server/whatsapp.js`, Meta Cloud API şablonları `siparis_bildirimi` (6 değişken) ve `haftalik_rapor` (7). Numaralar panel Ayarlar'dan (`settings.notify_numbers`) + `WHATSAPP_NOTIFY`. Haftalık: `netlify/functions/haftalik-rapor.mjs` (pzt 06:00 UTC); Vercel için `api/haftalik-rapor.js` + `vercel.json` crons.
 - **Panel:** `/yonetim` (lazy chunk, ana pakette Supabase yok), `src/admin/` (Admin.jsx, api.js, report.js — rapor hesabı sunucuyla ortak).
@@ -286,3 +286,12 @@ Caveman reviewer iki tur çalıştı; bulgular düzeltildi.
 - Listede olmadığı için kaldırılan boyutlar: çiçek ve yayla 500 g, karakovan ve çember 1400 g, bal mumu 500 g, tahin 900 g (→ 1 kg 400 ₺), sıvı menengiç 750 g (→ 500 g / 1 kg).
 - Kaya balı listede iki kez farklı boyutlarla geçti; birleştirildi: 250 / 300 / 500 / 750 g / 1 kg.
 - Ballı dilme yeniden açıldı (1 kg 600 ₺, kahvaltılık), fotoğrafı `bal dilme.jpeg`. Açıklaması (TEYİT: içerik).
+
+## Cloudflare'a taşıma (2026-12-16)
+- **Neden:** Netlify ücretsiz kotası doldu, site `503 usage_exceeded` verdi (her yayın 15 kredi, 1 GB trafik 20 kredi, ayda 300). Sahip ücretsiz bir yere taşınmasını istedi.
+- **Nasıl:** tek Worker (`cloudflare/worker.js`): `/api/*`, `/parti/*`, `/yonetim/*`, `/film/*.mp4` Worker'dan; kalan her şey statik (sınırsız, ücretsiz). 4 zamanlanmış görev `wrangler.jsonc` crons (UTC; Cloudflare'da 1 = pazar, o yüzden MON/SUN).
+- **Video:** Cloudflare statik dosyada Range desteklemez, Safari oynatamaz → Worker 206 üretir; boyutlar build'de `dist/film/boyutlar.json`.
+- **`public/_redirects` EKLEMEYİN:** Cloudflare bu dosyayı da okur; Netlify kuralları `netlify.toml` içinde.
+- **Ücretsiz sınırlar:** Worker'a günde 100.000 istek, istek başına 10 ms işlemci ve 50 dış istek, dosya başına 25 MiB.
+- **Yerel deneme:** `npm run build` → `npx wrangler dev`. Test: `tests/worker.test.js`.
+- **Durum:** kod hazır ve yerelde denendi; hesap, anahtarlar ve nameserver değişikliği sahipte (YAYIN.md 2, 4, 5).

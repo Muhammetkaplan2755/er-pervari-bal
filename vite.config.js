@@ -11,14 +11,14 @@ const beeLoader = () => ({
 })
 
 /* Geliştirmede /api/odeme-* isteklerini server/payment.js'e yönlendirir; canlıda
-   aynı işi netlify/functions veya api/ (Vercel) yapar. .env.local'daki IYZICO_*
+   aynı işi cloudflare/worker.js, netlify/functions veya api/ (Vercel) yapar. .env.local'daki IYZICO_*
    değerleri yalnızca bu sunucu tarafında okunur, tarayıcıya gitmez. */
 function paymentApi(mode) {
   return {
     name: 'payment-api',
     configureServer(server) {
       Object.assign(process.env, loadEnv(mode, process.cwd(), 'IYZICO_'), loadEnv(mode, process.cwd(), 'PUBLIC_ORIGIN'))
-      Object.assign(process.env, loadEnv(mode, process.cwd(), ['SUPABASE_', 'VITE_SUPABASE_', 'WHATSAPP_', 'NETLIFY_BUILD_HOOK', 'CALLMEBOT', 'BREVO_', 'MAIL_', 'TELEGRAM_', 'RETENTION_']))
+      Object.assign(process.env, loadEnv(mode, process.cwd(), ['SUPABASE_', 'VITE_SUPABASE_', 'WHATSAPP_', 'BUILD_HOOK', 'CALLMEBOT', 'BREVO_', 'MAIL_', 'TELEGRAM_', 'RETENTION_']))
       const routes = {
         '/api/odeme-baslat': ['/server/payment.js', 'startPayment'],
         '/api/odeme-sonuc': ['/server/payment.js', 'finishPayment'],

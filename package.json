@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/sync-products.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "lint": "oxlint src server scripts api netlify tests vite.config.js",
+    "lint": "oxlint src server scripts api netlify cloudflare tests vite.config.js",
     "preview": "vite preview",
     "kontrol": "node scripts/kontrol.mjs",
     "seed": "node scripts/make-seed.mjs",
@@ -30,6 +30,7 @@
     "@vitejs/plugin-react": "^6.1.0",
     "oxlint": "^1.79.0",
     "vite": "^8.2.2",
-    "vitest": "5.1.0"
+    "vitest": "5.1.0",
+    "wrangler": "4.170.0"
   }
 }

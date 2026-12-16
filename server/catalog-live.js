@@ -65,6 +65,7 @@ export function cleanBuyer(b = {}, { needEmail = false } = {}) {
 }
 
 /* Ziyaretçi IP'si — yalnızca platformun kendisinin koyduğu değere güvenilir:
+   Cloudflare: cf-connecting-ip (cloudflare/worker.js ctx.ip olarak geçirir).
    Netlify: fonksiyona verilen context.ip (adaptör ctx.ip olarak geçirir).
    Vercel: x-real-ip (Vercel istemcinin gönderdiğini ezer).
    Yerel geliştirme: bağlantı adresi yok, x-forwarded-for ya da 127.0.0.1.

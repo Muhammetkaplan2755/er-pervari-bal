@@ -1,0 +1,21 @@
+// Cloudflare Workers ayarı. Rehber: YAYIN.md. Gizli anahtarlar burada DEĞİL, Cloudflare panelinde (Secrets).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "er-pervari-bal",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Panelden girilen düz değişkenler yeni yayında silinmesin.
+  "keep_vars": true,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Adresler sonda "/" olmadan (canonical ve sitemap ile aynı).
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/film/*.mp4", "/parti/*", "/yonetim/*"]
+  },
+  // Saatler UTC. Cloudflare'da 1 = pazar olduğu için gün adları yazıldı. Görevler: cloudflare/worker.js JOBS.
+  "triggers": { "crons": ["*/15 * * * *", "0 0 * * *", "0 6 * * MON", "0 2 * * SUN"] }
+}

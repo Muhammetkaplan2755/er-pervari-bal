@@ -188,7 +188,7 @@ export const legalDocs = [
         h: 'Hizmet sağlayıcılar ve yurt dışına aktarım',
         p: ['Siteyi ve sipariş kayıtlarını aşağıdaki hizmet sağlayıcılar aracılığıyla işletiyoruz. Bunların sunucuları Türkiye dışında olabilir; aktarım KVKK md. 9 ve ilgili yönetmelikteki güvencelere göre yapılır. [TEYİT: standart sözleşme / Kurum bildirimi durumu avukatla netleştirilmeli]'],
         list: [
-          'Netlify (site barındırma ve sipariş işlemleri) — ABD.',
+          'Cloudflare (site barındırma ve sipariş işlemleri) — ABD.',
           'Supabase (sipariş kayıtları ve yönetici paneli) — [TEYİT: proje bölgesi, örn. AB / Frankfurt].',
           'Sipariş bildirimi (WhatsApp): mesaja yalnızca sipariş numarası, ürünler, tutar ve il/ilçe yazılır; adınız, telefonunuz ve adresiniz gönderilmez.',
           'iyzico (kartla ödeme) — Türkiye.',

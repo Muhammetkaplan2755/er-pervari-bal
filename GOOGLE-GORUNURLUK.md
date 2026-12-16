@@ -82,7 +82,7 @@ Instagram biyografisine site adresini ve "Bakırcılar Çarşısı No: 32A" bilg
 
 ## 6. Alan adı ve Search Console
 
-Site 2026-12-09'da **https://pervaribal.com.tr** adresinde yayına çıktı (Netlify; DNS Güzel Hosting'de).
+Site 2026-12-09'da **https://pervaribal.com.tr** adresinde yayına çıktı (Cloudflare'a taşınıyor; rehber YAYIN.md).
 Canonical adresler, `sitemap.xml`, robots.txt'teki Sitemap satırı ve ürün feed'leri build'de otomatik üretiliyor.
 
 1. **Google Search Console** (https://search.google.com/search-console): "Alan" (Domain) mülkü olarak `pervaribal.com.tr` ekleyin.

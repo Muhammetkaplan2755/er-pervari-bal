@@ -47,9 +47,10 @@ export const db = {
   /* Belirli bir yaştaki "ödeme bekliyor" kart siparişleri (eşleştirme görevi için). */
   pendingPayments: (olderThanIso, newerThanIso) =>
     rest(`orders?select=id,created_at,provider_token&status=eq.odeme_bekliyor&channel=eq.kart&created_at=lt.${encodeURIComponent(olderThanIso)}&created_at=gt.${encodeURIComponent(newerThanIso)}&order=created_at.asc&limit=50`),
-  /* KVKK saklama: tamamlanmamış ve henüz anonimleştirilmemiş eski siparişler. */
+  /* KVKK saklama: tamamlanmamış ve henüz anonimleştirilmemiş eski siparişler.
+     40: Cloudflare ücretsiz planında bir çalışmada en çok 50 dış istek yapılabilir; kalanı ertesi gece. */
   staleUnfinished: (beforeIso) =>
-    rest(`orders?select=id,customer&status=in.(beklemede,basarisiz,iptal,odeme_bekliyor)&created_at=lt.${encodeURIComponent(beforeIso)}&customer->>anonymized=is.null&limit=200`),
+    rest(`orders?select=id,customer&status=in.(beklemede,basarisiz,iptal,odeme_bekliyor)&created_at=lt.${encodeURIComponent(beforeIso)}&customer->>anonymized=is.null&limit=40`),
   /* Yedek için tablonun tamamı (küçük dükkân ölçeği; 10 bin satıra kadar). */
   dump: (table) => rest(`${table}?select=*&limit=10000`),
   /* İşlem kaydı saklama süresi (bakım görevi). */

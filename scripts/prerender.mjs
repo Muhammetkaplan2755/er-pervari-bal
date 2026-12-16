@@ -4,7 +4,7 @@
      canonical URL and (for products) Product + BreadcrumbList JSON-LD
    - dist/404.html, dist/sitemap.xml, robots.txt Sitemap line (when SITE_URL is known)
    - dist/feeds/google-merchant.xml (RSS 2.0 + g: namespace) and dist/feeds/meta-catalog.csv */
-import { mkdirSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, appendFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { CATEGORIES, SHIPPING, catalog } from '../src/data/catalog.js'
@@ -258,6 +258,12 @@ const metaRows = [
   ...feedItems.map((i) => [i.id, i.title, i.description, META_AVAIL[i.availability], 'new', i.price, i.link, i.image, i.extraImages.join(','), BRAND, i.group, i.size, i.type]),
 ]
 writeFileSync(join(dist, 'feeds', 'meta-catalog.csv'), '\uFEFF' + metaRows.map((r) => r.map(csv).join(',')).join('\n') + '\n')
+
+// Video boyutları: cloudflare/worker.js Safari'ye parça parça (Range) gönderirken toplam boyutu buradan okur.
+const film = join(dist, 'film')
+writeFileSync(join(film, 'boyutlar.json'), JSON.stringify(Object.fromEntries(
+  readdirSync(film, { recursive: true }).filter((f) => f.endsWith('.mp4')).map((f) => [`/film/${f.replaceAll('\\', '/')}`, statSync(join(film, f)).size]),
+)))
 
 const missingSeller = Object.entries(SELLER).filter(([, v]) => String(v).includes('[TEYİT')).map(([k]) => k)
 if (missingSeller.length) console.warn(`UYARI: yasal satıcı bilgileri eksik (src/data/legal.js SELLER): ${missingSeller.join(', ')} — canlı satıştan önce doldurun.`)

@@ -1,5 +1,5 @@
 /* Yönetici paneli için sunucu işleri (giriş yapmış admin gerekir):
-     POST /api/yonetim/yayinla        siteyi yeni fiyatlarla yeniden yayınla (Netlify build hook)
+     POST /api/yonetim/yayinla        siteyi yeni fiyatlarla yeniden yayınla (Cloudflare deploy hook)
      POST /api/yonetim/test-bildirim  bildirim numaralarına deneme mesajı
      POST /api/yonetim/haftalik       haftalık raporu şimdi gönder
      POST /api/yonetim/yedek-al | yedekler | yedek-indir   veritabanı yedeği (gizli depo)
@@ -8,7 +8,7 @@
      POST /api/yonetim/kullanicilar | kullanici-ekle | kullanici-rol | kullanici-sil   panel kullanıcıları
    Yetki: "personel" yalnızca kargo işlemini yapabilir; diğerleri "sahip" ister.
    Her işlem yöneticinin e-postasıyla işlem kaydına (audit_log) geçer.
-   Ortam: NETLIFY_BUILD_HOOK (Netlify → Site configuration → Build hooks; GİZLİ). */
+   Ortam: BUILD_HOOK (Cloudflare → Worker → Settings → Builds → Deploy Hooks; GİZLİ). */
 import { buildReport, money } from '../src/admin/report.js'
 import { clientIp, json } from './catalog-live.js'
 import { db, dbEnabled, requireAdmin, runAs } from './db.js'
@@ -77,8 +77,8 @@ async function runAction(action, request, ctx, user) {
   const readBody = async () => { try { return await request.json() } catch { return null } }
   try {
     if (action === 'yayinla') {
-      const hook = env('NETLIFY_BUILD_HOOK')
-      if (!hook) return json(501, { error: 'NETLIFY_BUILD_HOOK tanımlı değil' })
+      const hook = env('BUILD_HOOK') || env('NETLIFY_BUILD_HOOK')
+      if (!hook) return json(501, { error: 'BUILD_HOOK tanımlı değil' })
       const res = await fetch(hook, { method: 'POST' })
       return json(res.ok ? 200 : 502, { ok: res.ok })
     }

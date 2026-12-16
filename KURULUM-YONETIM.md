@@ -106,6 +106,8 @@ WhatsApp'ta otomatik mesaj göndermenin resmi ve hesap kapatılma riski olmayan 
 
 ## 3. Netlify (barındırma) ve ortam değişkenleri
 
+> **Site Cloudflare'a taşınıyor.** Barındırma adımları için bu bölümü değil `YAYIN.md` 2, 4 ve 5. adımları izleyin.
+
 > Güncel ve tam liste (Telegram, CallMeBot, SITE_URL dahil) ve adım adım yayın sırası: **YAYIN.md**.
 
 1. Siteyi Netlify'a bağlayın. Build komutu `npm run build`, yayın klasörü `dist`.
@@ -120,7 +122,7 @@ WhatsApp'ta otomatik mesaj göndermenin resmi ve hesap kapatılma riski olmayan 
 | `SUPABASE_SERVICE_ROLE_KEY` | Supabase service_role anahtarı | **EVET** |
 | `WHATSAPP_TOKEN` | Meta sistem kullanıcısı anahtarı | **EVET** |
 | `WHATSAPP_PHONE_NUMBER_ID` | Meta Phone number ID | hayır |
-| `NETLIFY_BUILD_HOOK` | Build hook adresi | **EVET** |
+| `BUILD_HOOK` | Build hook adresi | **EVET** |
 | `VITE_KART_ODEME` | `1` (kartla ödeme açık) | hayır |
 | `IYZICO_API_KEY`, `IYZICO_SECRET_KEY` | iyzico canlı anahtarları | **EVET** |
 | `IYZICO_BASE_URL` | `https://api.iyzipay.com` (canlı) | hayır |

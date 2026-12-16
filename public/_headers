@@ -1,4 +1,4 @@
-# Netlify güvenlik başlıkları (Vercel karşılığı vercel.json "headers").
+# Cloudflare ve Netlify güvenlik başlıkları (Vercel karşılığı vercel.json "headers").
 # CSP kaynakları: tüm fontlar yerel (Arapça dahil); harita için Google Maps
 # iframe'i; ürün fotoğrafları ve yönetici paneli Supabase. iyzico ödeme sayfasına
 # tam sayfa yönlendirme yapılır (CSP navigasyonu kısıtlamaz). Yeni bir dış kaynak

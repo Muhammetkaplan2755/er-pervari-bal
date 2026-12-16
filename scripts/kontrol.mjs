@@ -186,7 +186,7 @@ if (sbUrl && E.SUPABASE_SERVICE_ROLE_KEY) {
 console.log(`\nYayın şartları${CANLI ? '' : ' (bilgi; yayından önce: npm run kontrol -- --canli)'}`)
 const siteFile = readFileSync('src/data/site.js', 'utf8').match(/SITE_URL\s*=\s*'([^']*)'/)?.[1] || ''
 const siteUrl = (E.SITE_URL || siteFile).replace(/\/$/, '')
-check(/^https:\/\/[^/]+\.[a-z]{2,}$/i.test(siteUrl), `site adresi: ${siteUrl}`, 'SITE_URL yok — Netlify ortam değişkeni SITE_URL=https://alanadi.com (canonical, sitemap, ürün feed\'leri için)', !CANLI)
+check(/^https:\/\/[^/]+\.[a-z]{2,}$/i.test(siteUrl), `site adresi: ${siteUrl}`, 'SITE_URL yok — Cloudflare build değişkeni SITE_URL=https://alanadi.com (canonical, sitemap, ürün feed\'leri için)', !CANLI)
 const teyit = (readFileSync('src/data/legal.js', 'utf8').match(/^export const SELLER = \{[\s\S]*?^\}/m)?.[0].match(/\[TEYİT/g) || []).length
 check(teyit === 0, 'satıcı bilgileri dolu (src/data/legal.js)', `satıcı bilgilerinde ${teyit} TEYİT alanı boş (unvan, vergi no, e-posta…) — yasal sayfalar ve sözleşme için ZORUNLU`, !CANLI)
 if (E.VITE_KART_ODEME === '1') {
@@ -194,7 +194,7 @@ if (E.VITE_KART_ODEME === '1') {
   check(live, 'iyzico CANLI ortam', 'kart ödemesi açık ama iyzico DENEME ortamında — canlıda IYZICO_BASE_URL=https://api.iyzipay.com ve canlı anahtarlar', !CANLI)
 }
 check(/:\S{4,}/.test(E.CALLMEBOT || '') || E.WHATSAPP_TOKEN || (E.TELEGRAM_BOT_TOKEN && E.TELEGRAM_CHAT_IDS),'sipariş bildirimi kanalı tanımlı', 'hiçbir bildirim kanalı yok (CallMeBot / WhatsApp / Telegram) — sipariş gelince haber gelmez', !CANLI)
-check(E.NETLIFY_BUILD_HOOK, 'NETLIFY_BUILD_HOOK tanımlı (panel "Siteye yayınla")', 'NETLIFY_BUILD_HOOK yok — "Siteye yayınla" düğmesi çalışmaz (yerelde normal)', true)
+check(E.BUILD_HOOK, 'BUILD_HOOK tanımlı (panel "Siteye yayınla")', 'BUILD_HOOK yok — "Siteye yayınla" düğmesi çalışmaz (yerelde normal)', true)
 
 /* ---------- canlı site (--site https://alanadi.com) ---------- */
 if (SITE_ARG) {
@@ -219,7 +219,7 @@ if (SITE_ARG) {
     check(adm.status === 200, 'yönetici paneli sayfası açılıyor', `/yonetim HTTP ${adm.status}`)
     // Sipariş ucu çalışıyor ve başka siteden gelen isteği reddediyor mu (hiçbir şey kaydedilmez):
     const fn = await fetch(`${SITE_ARG}/api/siparis`, { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://baska-site.example' }, body: '{}' })
-    check(fn.status === 403, 'sipariş fonksiyonu çalışıyor ve yabancı siteyi reddediyor', `/api/siparis beklenmeyen yanıt (HTTP ${fn.status}; 403 olmalı) — Netlify Functions yayınlanmış mı?`)
+    check(fn.status === 403, 'sipariş fonksiyonu çalışıyor ve yabancı siteyi reddediyor', `/api/siparis beklenmeyen yanıt (HTTP ${fn.status}; 403 olmalı) — Cloudflare Worker yayınlanmış mı?`)
     const pay = await fetch(`${SITE_ARG}/api/odeme-baslat`)
     check(pay.status === 405, 'ödeme fonksiyonu yayında', `/api/odeme-baslat HTTP ${pay.status} (405 olmalı)`)
   } catch (e) {
